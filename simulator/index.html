@@ -127,11 +127,20 @@ const fmtLong = s => s >= 3600 ? Math.floor(s / 3600) + "h " + Math.floor(s % 36
 const isRight = (q, sel) => !!sel && sel.length === q.answer.length && q.answer.every(a => sel.includes(a));
 const TK = q => q.module;
 const TL = k => k;
+// Options are shuffled per attempt (q.order). Answers, stats and backups keep the source letters; only what is shown is relabelled.
+const PIN = /^(both |all of |none of )/i;   // options that only make sense after the others stay last
+const newOrder = q => { const ks = Object.keys(q.options), pin = k => PIN.test(q.options[k]); return shuffle(ks.filter(k => !pin(k))).concat(ks.filter(pin)); };
+const shown = (q, k) => L(q.order.indexOf(k));
+// Letter references in prose: "(C)", "(B is wrong)", "Option A", "Both B and C", or a sentence opening with "A is correct" / "D (MFA)".
+const REFS = /(?<=\()[A-F](?:(?:, and|,| and| &) ?[A-F])*(?=\)| is\b| are\b)|(?<=\b(?:[Oo]ptions?|Both) )[A-F](?:(?:, and|,| and| &) ?[A-F])*\b|^[A-F](?= is (?:correct|wrong)| \()/g;
+const relabel = (q, s) => String(s).replace(REFS, g => { const m = g.match(/[A-F]/g).map(k => shown(q, k)).sort(); let i = 0; return g.replace(/[A-F]/g, () => m[i++]); });
+const optText = (q, k) => PIN.test(q.options[k]) ? relabel(q, q.options[k]) : q.options[k];
 function explHtml(q) {
-  const right = q.answer.map(a => `<li><span class="chip g">${a}</span><span>${esc(q.options[a])}</span></li>`).join("");
-  const why = (q.why || []).map(w => `<li><span>•</span><span>${esc(w)}</span></li>`).join("");
-  const oth = (q.others || []).map(o => `<li><span class="chip">${o.l.join(" ")}</span><span>${esc(o.t)}</span></li>`).join("");
-  if (!right) return `<p>${esc(q.explanation)}</p>`;
+  const right = q.answer.slice().sort((a, b) => q.order.indexOf(a) - q.order.indexOf(b)).map(a => `<li><span class="chip g">${shown(q, a)}</span><span>${esc(optText(q, a))}</span></li>`).join("");
+  const why = (q.why || []).map(w => `<li><span>•</span><span>${esc(relabel(q, w))}</span></li>`).join("");
+  const oth = (q.others || []).map(o => ({ l: o.l.map(k => shown(q, k)).sort(), t: relabel(q, o.t) })).sort((a, b) => a.l[0].localeCompare(b.l[0]))
+    .map(o => `<li><span class="chip">${o.l.join(" ")}</span><span>${esc(o.t)}</span></li>`).join("");
+  if (!right) return `<p>${esc(relabel(q, q.explanation))}</p>`;
   return `<div class="ex"><h4>✅ Correct answer${q.answer.length > 1 ? "s" : ""}</h4><ul>${right}</ul>${why ? `<h4>💡 Why it's right</h4><ul>${why}</ul>` : ""}${oth ? `<h4>❌ Why the other options don't fit</h4><ul>${oth}</ul>` : ""}</div>`;
 }
 const L = i => "ABCDEF"[i];
@@ -195,7 +204,7 @@ function home() {
   </div>`;
   app.querySelectorAll("[data-m]").forEach(b => b.onclick = () => start(b.dataset.m, b.dataset.d));
   const wk = app.querySelector('[data-m=weak]'); if (wk && !wp.ready) wk.disabled = true;
-  if (draft) { document.getElementById("resume").onclick = () => { S = draft; S.paused = false; S.elapsed = S.elapsed || 0; S.qs.forEach(q => q.order = Object.keys(q.options)); runTimer(); render(); };
+  if (draft) { document.getElementById("resume").onclick = () => { S = draft; S.paused = false; S.elapsed = S.elapsed || 0; S.qs.forEach(q => q.order = q.order || Object.keys(q.options)); runTimer(); render(); };
     document.getElementById("discard").onclick = async () => { if (await modal("<h3>Discard unfinished exam?</h3><p>This cannot be undone.</p>", [{ t: "Cancel", v: false }, { t: "Discard", v: true, cls: "danger" }])) { store.del(DRAFT); home(); } }; }
   app.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => reviewAttempt(+b.dataset.rv));
   const ex = document.getElementById("exp"); if (ex) ex.onclick = exportHist;
@@ -225,13 +234,14 @@ function domRow(k, v) {
   return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row"><span><b>${esc(v)}</b></span>${badge}<span class="spacer"></span>${pct != null ? `<b class="${pct >= 72 ? "pass" : "fail"}" title="Average accuracy">${pct}%</b>` : ""}<span class="muted small">${tot} questions</span><button data-m="domain" data-d="${esc(k)}">${done ? "Practice again" : seen ? "Continue" : "Start"}</button></div><div class="bar" style="margin-top:8px;height:6px"><i class="${done ? "g" : "y"}" style="width:${cov}%"></i></div></div>`;
 }
 function aggregate(h) { const agg = {}; h.forEach(r => Object.entries(r.byDomain).forEach(([d, v]) => { (agg[d] ??= [0, 0]); agg[d][0] += v[0]; agg[d][1] += v[1]; })); return agg; }
+const validOrder = (q, o) => { const ks = Object.keys(q.options); return typeof o === "string" && o.length === ks.length && ks.every(k => o.includes(k)) ? [...o] : ks; };
 function reviewAttempt(date) {
   const r = store.get(KEY, []).find(x => x.date === date), rv = store.get(RV, {})[date];
   if (!r || !rv) return;
-  const items = rv.ids.map((id, i) => ({ q: Q.find(q => q.id === id), a: rv.ans[i], f: (rv.flags || []).includes(i) })).filter(x => x.q);
+  const items = rv.ids.map((id, i) => ({ q: Q.find(q => q.id === id), o: (rv.order || [])[i], a: rv.ans[i], f: (rv.flags || []).includes(i) })).filter(x => x.q);
   const ans = {}, flags = []; items.forEach((x, j) => { if (x.a) ans[j] = x.a; if (x.f) flags.push(j); });
   S = { title: r.title + " · " + new Date(r.date).toLocaleDateString(), feedback: false, limit: 0, left: 0, elapsed: r.secs || 0, paused: false, i: 0, flags, ans, revealed: {}, finished: true, date: r.date,
-        qs: items.map(x => ({ ...x.q, order: Object.keys(x.q.options) })), result: { correct: r.correct, total: r.total, pct: r.pct, byDomain: r.byDomain } };
+        qs: items.map(x => ({ ...x.q, order: validOrder(x.q, x.o) })), result: { correct: r.correct, total: r.total, pct: r.pct, byDomain: r.byDomain } };
   results("all");
 }
 function histHtml(h) {
@@ -256,7 +266,7 @@ function importHist() {
       if (d.app !== "saa-c03-simulator" || !Array.isArray(d.history) || !d.history.every(ok)) throw 0;
       const cur = store.get(KEY, []), seen = new Set(cur.map(r => r.date + r.title)), add = d.history.filter(r => !seen.has(r.date + r.title));
       store.set(KEY, cur.concat(add).sort((a, b) => a.date - b.date));
-      if (d.reviews && typeof d.reviews === "object") { const rv = store.get(RV, {}); for (const [k, v] of Object.entries(d.reviews)) if (!rv[k] && v && Array.isArray(v.ids) && v.ids.every(i => typeof i === "string") && v.ans && typeof v.ans === "object") rv[k] = { ids: v.ids, ans: v.ans, flags: Array.isArray(v.flags) ? v.flags.filter(Number.isInteger) : [] }; store.set(RV, rv); }
+      if (d.reviews && typeof d.reviews === "object") { const rv = store.get(RV, {}); for (const [k, v] of Object.entries(d.reviews)) if (!rv[k] && v && Array.isArray(v.ids) && v.ids.every(i => typeof i === "string") && v.ans && typeof v.ans === "object") rv[k] = { ids: v.ids, order: Array.isArray(v.order) ? v.order : [], ans: v.ans, flags: Array.isArray(v.flags) ? v.flags.filter(Number.isInteger) : [] }; store.set(RV, rv); }
       if (d.qstats && typeof d.qstats === "object") { const st = store.get(QS, {}); for (const [id, s] of Object.entries(d.qstats)) if (s && Number.isFinite(s.t) && (!st[id] || st[id].t < s.t)) st[id] = { w: +s.w || 0, c: +s.c || 0, last: s.last ? 1 : 0, t: s.t }; store.set(QS, st); }
       home();
       modal(`<h3>Import complete</h3><p>${add.length} new attempt(s) added.</p>`, [{ t: "OK", v: true, cls: "primary" }]);
@@ -277,7 +287,7 @@ function start(mode, d) {
 }
 function begin(qs, title, feedback = true, limit = 0) {
   S = { title, feedback, limit, left: limit, elapsed: 0, paused: false, i: 0, flags: [], ans: {}, revealed: {}, finished: false, date: Date.now(),
-        qs: qs.map(q => ({ ...q, order: Object.keys(q.options) })) };
+        qs: qs.map(q => ({ ...q, order: newOrder(q) })) };
   runTimer(); render();
 }
 // Weak-area plan: every area (domain/topic) with your latest accuracy and the questions you last got wrong in it.
@@ -388,7 +398,7 @@ function render() {
       <div role="${q.multi ? "group" : "radiogroup"}">${ord.map((k, idx) => {
         let c = sel.includes(k) ? "sel" : "";
         if (rev) c = q.answer.includes(k) ? "ok" : (sel.includes(k) ? "bad" : "");
-        return `<button class="opt ${c}" data-k="${k}" role="${q.multi ? "checkbox" : "radio"}" aria-checked="${sel.includes(k)}"${rev ? " disabled" : ""}><span class="l">${rev && q.answer.includes(k) ? "✓" : rev && sel.includes(k) ? "✗" : L(idx)}</span><span>${esc(q.options[k])}</span></button>`;
+        return `<button class="opt ${c}" data-k="${k}" role="${q.multi ? "checkbox" : "radio"}" aria-checked="${sel.includes(k)}"${rev ? " disabled" : ""}><span class="l">${rev && q.answer.includes(k) ? "✓" : rev && sel.includes(k) ? "✗" : L(idx)}</span><span>${esc(optText(q, k))}</span></button>`;
       }).join("")}</div>
       ${rev ? `<div class="expl ${ok ? "ok" : "bad"}"><b>${ok ? "✅ Correct" : "❌ Incorrect"}</b> · Answer: ${q.answer.map(a => L(ord.indexOf(a))).sort().join(", ")}${explHtml(q)}</div>` : ""}
       <div class="actions row">
@@ -444,7 +454,7 @@ function finish() {
   S.qs.forEach((q, i) => { const ok = isRight(q, S.ans[i]); (byDomain[q.module] ??= [0, 0])[1]++; if (ok) { correct++; byDomain[q.module][0]++; } });
   const total = S.qs.length, pct = Math.round(100 * correct / total);
   const h = store.get(KEY, []); h.push({ date: S.date, title: S.title, correct, total, pct, secs: S.elapsed || 0, byDomain }); store.set(KEY, h);
-  const rvs = store.get(RV, {}); rvs[S.date] = { ids: S.qs.map(q => q.id), ans: S.ans, flags: S.flags };
+  const rvs = store.get(RV, {}); rvs[S.date] = { ids: S.qs.map(q => q.id), order: S.qs.map(q => q.order.join("")), ans: S.ans, flags: S.flags };
   Object.keys(rvs).sort((a, b) => b - a).slice(30).forEach(k => delete rvs[k]); store.set(RV, rvs);
   const st = store.get(QS, {}), now = Date.now();
   S.qs.forEach((q, i) => { if (!S.ans[i]) return; const ok = isRight(q, S.ans[i]), s = st[q.id] || { w: 0, c: 0 }; ok ? s.c++ : s.w++; s.last = ok ? 1 : 0; s.t = now; st[q.id] = s; });
@@ -472,7 +482,7 @@ function results(filter) {
     <div class="pal" style="margin-top:14px;max-height:none">${S.qs.map((q, j) => `<button class="${isRight(q, S.ans[j]) ? "r-ok" : "r-bad"} ${S.flags.includes(j) ? "flag" : ""}" data-j="${j}">${j + 1}</button>`).join("")}</div></div>
   ${items.map(({ q, i, ok }) => { const sel = S.ans[i] || [];
     return `<div class="card" id="q${i}"><span class="tag">Q${i + 1}</span><span class="tag">${esc(q.module)}</span><b class="${ok ? "pass" : "fail"}">${ok ? "✅ Correct" : sel.length ? "❌ Incorrect" : "⚠ Unanswered"}</b>
-    <p class="qtext" style="font-size:1.08rem">${esc(q.q)}</p>${q.order.map((k, idx) => `<div class="opt ${q.answer.includes(k) ? "ok" : sel.includes(k) ? "bad" : ""}"><span class="l">${q.answer.includes(k) ? "✓" : sel.includes(k) ? "✗" : L(idx)}</span><span>${esc(q.options[k])}${sel.includes(k) ? " <i class='muted'>(your answer)</i>" : ""}</span></div>`).join("")}
+    <p class="qtext" style="font-size:1.08rem">${esc(q.q)}</p>${q.order.map((k, idx) => `<div class="opt ${q.answer.includes(k) ? "ok" : sel.includes(k) ? "bad" : ""}"><span class="l">${q.answer.includes(k) ? "✓" : sel.includes(k) ? "✗" : L(idx)}</span><span>${esc(optText(q, k))}${sel.includes(k) ? " <i class='muted'>(your answer)</i>" : ""}</span></div>`).join("")}
     <div class="expl ${ok ? "ok" : "bad"}">${explHtml(q)}</div></div>`; }).join("") || `<div class="card muted">Nothing to show for this filter.</div>`}`;
   const f = document.getElementById("flt"); f.value = filter; f.onchange = () => results(f.value);
   document.getElementById("home").onclick = document.getElementById("home2").onclick = home;
