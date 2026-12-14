@@ -1837,7 +1837,7 @@
     document.body.style.overflow = 'hidden';
     mdTitle.textContent = currentDocTitle;
     mdFilename.textContent = filePath;
-    mdGithubLink.href = 'https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03/blob/main/' + filePath;
+    mdGithubLink.href = 'https://github.com/yopaz-truongnd/learn_aws_2/blob/main/' + filePath;
     updateLangSwitchButton(filePath);
 
     mdContent.innerHTML = '<div style="text-align:center;padding:5rem 0;color:var(--text-secondary);"><i class="fas fa-spinner fa-spin fa-2x"></i><p style="margin-top:1rem;">Đang tải tài liệu offline...</p></div>';
@@ -1878,7 +1878,7 @@
         <div style="background:rgba(248,113,113,0.1);border:1px solid var(--danger);border-radius:8px;padding:1.5rem;margin:2rem 0;color:#fca5a5;">
           <h3><i class="fas fa-exclamation-triangle"></i> Lỗi khi mở tài liệu offline</h3>
           <p style="margin-top:0.5rem;">${err.message}</p>
-          <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--text-secondary);">Gợi ý: Hãy đảm bảo bạn đang chạy qua máy chủ <code>python -m http.server 8000</code> để trình duyệt có quyền đọc file nội bộ.</p>
+          <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--text-secondary);">Gợi ý: Trình duyệt không cho đọc file khi mở trực tiếp <code>index.html</code>. Hãy chạy <code>run_study.bat</code> (hoặc <code>python -m http.server 8000</code> trong thư mục dự án) rồi mở <code>http://127.0.0.1:8000</code>.</p>
           <a href="${mdGithubLink.href}" target="_blank" class="nav-btn primary" style="display:inline-block;margin-top:1rem;color:#fff;">Mở online trên GitHub</a>
         </div>
       `;

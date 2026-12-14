@@ -26,7 +26,7 @@ def stem_of(text):
 def module_parse(path):
     mod = re.sub(r"^\d+-", "", path.parent.name).replace("-", " ")
     out, skipped = [], []
-    chunks = re.split(r"^#{3,4} Question (\d+)[^\n]*\n", path.read_text(), flags=re.M)
+    chunks = re.split(r"^#{3,4} Question (\d+)[^\n]*\n", path.read_text(encoding="utf-8"), flags=re.M)
     for i in range(1, len(chunks) - 1, 2):
         n, body = int(chunks[i]), chunks[i + 1]
         am = re.search(r"\*\*Answers?:\s*([A-F](?:\s*(?:,|and|&)\s*[A-F])*)\b", body)
@@ -44,7 +44,7 @@ CAT = {"Auto Scaling & High Availability": "Compute", "Storage & Data Management
 
 def practice_parse(path):  # 14-Practice: "✓" marks the correct option, category = preceding "## " heading
     out, skipped, cat = [], [], ""
-    for blk in re.split(r"^(?=## |### Question )", path.read_text(), flags=re.M):
+    for blk in re.split(r"^(?=## |### Question )", path.read_text(encoding="utf-8"), flags=re.M):
         if blk.startswith("## "): cat = blk[3:].split("\n")[0].strip(); continue
         m = re.match(r"### Question (\d+)", blk)
         if not m: continue
@@ -64,6 +64,6 @@ for p in sorted(ROOT.glob("[0-9][0-9]-*/PRACTICE-QUESTIONS.md")):
     q, s = (practice_parse if p.parent.name.startswith("14-") else module_parse)(p); allq += q; skipped += s
 for q in allq:
     q["why"], q["others"] = structure(q["explanation"], q["answer"], q["options"][q["answer"][0]])
-(pathlib.Path(__file__).parent / "questions.js").write_text("window.QUESTIONS = " + json.dumps(allq, indent=1, ensure_ascii=False) + ";\n")
+(pathlib.Path(__file__).parent / "questions.js").write_text("window.QUESTIONS = " + json.dumps(allq, indent=1, ensure_ascii=False) + ";\n", encoding="utf-8")
 print(len(allq), "questions;", sum(q["multi"] for q in allq), "multi; skipped", skipped)
 print(sorted(Counter(q["module"] for q in allq).items()))
