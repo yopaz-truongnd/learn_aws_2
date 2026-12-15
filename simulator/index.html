@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAA-C03 Exam Simulator</title>
@@ -460,6 +460,21 @@ function finish() {
   S.qs.forEach((q, i) => { if (!S.ans[i]) return; const ok = isRight(q, S.ans[i]), s = st[q.id] || { w: 0, c: 0 }; ok ? s.c++ : s.w++; s.last = ok ? 1 : 0; s.t = now; st[q.id] = s; });
   store.set(QS, st);
   S.result = { correct, total, pct, byDomain }; results("all");
+  saveToApi();
+}
+// Send the finished attempt to the local study server (server.py) so an AI can analyse it later.
+// Best effort: if the page was not opened through server.py the exam still works from localStorage.
+function saveToApi() {
+  const body = {
+    source: "simulator", title: S.title, mode: S.feedback ? "practice" : "exam", lang: "en", startedAt: S.date, secs: S.elapsed || 0,
+    answers: S.qs.map((q, i) => ({
+      id: q.id, module: q.module, question: q.q, options: q.options, selected: S.ans[i] || [], correct: q.answer,
+      flagged: S.flags.includes(i), explanation: q.explanation || ""
+    }))
+  };
+  fetch("/api/result", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => { if (!r.ok) throw 0; const el = document.createElement("p"); el.className = "muted small"; el.id = "apiNote"; el.textContent = "✓ Result saved to the local study server (/api/analysis)."; app.appendChild(el); })
+    .catch(() => {});
 }
 function results(filter) {
   const { correct, total, pct, byDomain } = S.result, pass = pct >= PASS * 100;

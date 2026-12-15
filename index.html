@@ -1996,8 +1996,36 @@
     const qs = parseQuestions(text);
     if (!qs.length) { mdContent.innerHTML = marked.parse(text); return; }
     let mode = 'instant';
+    let sent = false, startedAt = Date.now();
+
+    // Gửi kết quả lên server.py (/api/result) để AI phân tích sau. Bỏ qua im lặng nếu trang không chạy qua server.py.
+    const sendResult = () => {
+      if (sent) return;
+      sent = true;
+      const mod = (filePath.match(/([^\/]+)\/[^\/]+$/) || [])[1] || '';
+      const body = {
+        source: 'quiz', mode, lang: vi ? 'vi' : 'en', startedAt, secs: Math.round((Date.now() - startedAt) / 1000),
+        title: ((text.match(/^# (.+)$/m) || ['', filePath])[1]).replace(/<[^>]*>/g, '').trim(),
+        answers: [...mdContent.querySelectorAll('.quiz-q')].map(d => {
+          const n = +d.dataset.n, q = qs[n];
+          return {
+            id: mod + '#' + (n + 1), module: mod, question: q.stem,
+            options: Object.fromEntries(q.options.map(o => [o.letter, o.text])),
+            selected: picked(d), correct: q.answers, explanation: q.expl
+          };
+        })
+      };
+      fetch('/api/result', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(r => {
+          if (!r.ok) throw 0;
+          const sc = mdContent.querySelector('#quiz-score');
+          if (sc) sc.insertAdjacentHTML('beforeend', `<div class="quiz-score" style="opacity:.75;font-size:.85em;">${vi ? '✓ Đã lưu kết quả lên server (/api/analysis)' : '✓ Result saved to the local server (/api/analysis)'}</div>`);
+        })
+        .catch(() => { sent = false; });
+    };
 
     const build = () => {
+      sent = false; startedAt = Date.now();
       mdContent.innerHTML = `
         <h1 style="margin-bottom:.6rem;">${(text.match(/^# (.+)$/m) || ['', ''])[1]}</h1>
         <div class="quiz-bar">
@@ -2075,6 +2103,11 @@
         const div = c.closest('.quiz-q');
         if (!picked(div).length) { div.querySelector('.quiz-result').className = 'quiz-result ko'; div.querySelector('.quiz-result').textContent = T.pick; return; }
         grade(div);
+        if (mdContent.querySelectorAll('.quiz-q.quiz-locked').length === qs.length) {
+          const ok = mdContent.querySelectorAll('.quiz-q.correct').length;
+          mdContent.querySelector('#quiz-score').innerHTML = `<div class="quiz-score">${T.score(ok, qs.length)}</div>`;
+          sendResult();
+        }
         return;
       }
       if (e.target.closest('#quiz-submit')) {
@@ -2083,6 +2116,7 @@
         mdContent.querySelector('#quiz-score').innerHTML = `<div class="quiz-score">${T.score(total, qs.length)}</div>`;
         mdContent.querySelector('#quiz-submit').disabled = true;
         mdBody.scrollTop = 0;
+        sendResult();
       }
     };
     mdContent.onchange = updateProgress;
