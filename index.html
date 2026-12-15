@@ -862,6 +862,7 @@
       <div class="sidebar-label">Navigation</div>
       <a class="sidebar-link active" href="#home"><span class="icon">🏠</span> Home</a>
       <a class="sidebar-link" href="simulator/"><span class="icon">🎯</span> Exam Simulator</a>
+      <a class="sidebar-link" href="results.html"><span class="icon">🧠</span> Kết quả &amp; phân tích AI</a>
       <a class="sidebar-link" href="#playbooks"><span class="icon">🎮</span> Interactive Playbooks</a>
       <a class="sidebar-link" href="#learning-paths"><span class="icon">🛤️</span> Learning Paths</a>
       <a class="sidebar-link" href="#modules"><span class="icon">📚</span> Study Modules</a>
@@ -2015,13 +2016,12 @@
           };
         })
       };
-      fetch('/api/result', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-        .then(r => {
-          if (!r.ok) throw 0;
-          const sc = mdContent.querySelector('#quiz-score');
-          if (sc) sc.insertAdjacentHTML('beforeend', `<div class="quiz-score" style="opacity:.75;font-size:.85em;">${vi ? '✓ Đã lưu kết quả lên server (/api/analysis)' : '✓ Result saved to the local server (/api/analysis)'}</div>`);
-        })
-        .catch(() => { sent = false; });
+      try {
+        if (!window.StudyResults) throw 0;
+        StudyResults.save(body);
+        const sc = mdContent.querySelector('#quiz-score');
+        if (sc) sc.insertAdjacentHTML('beforeend', `<div class="quiz-score" style="opacity:.75;font-size:.85em;">${vi ? '✓ Đã lưu kết quả trong trình duyệt — xem phân tích tại' : '✓ Result saved in this browser — see analysis at'} <a href="results.html">results.html</a></div>`);
+      } catch (e) { sent = false; }
     };
 
     const build = () => {
@@ -2163,6 +2163,7 @@
   });
 </script>
 
+<script src="results-store.js"></script>
 </body>
 </html>
 

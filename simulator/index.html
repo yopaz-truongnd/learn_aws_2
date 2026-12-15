@@ -106,6 +106,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 16px 28
 </div></header>
 <main id="app"></main>
 <footer>Unofficial study tool, not affiliated with or endorsed by AWS. Results are stored only in your browser.</footer>
+<script src="../results-store.js"></script>
 <script src="questions.js"></script>
 <script src="affiliates.js"></script>
 <script>
@@ -472,9 +473,10 @@ function saveToApi() {
       flagged: S.flags.includes(i), explanation: q.explanation || ""
     }))
   };
-  fetch("/api/result", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-    .then(r => { if (!r.ok) throw 0; const el = document.createElement("p"); el.className = "muted small"; el.id = "apiNote"; el.textContent = "✓ Result saved to the local study server (/api/analysis)."; app.appendChild(el); })
-    .catch(() => {});
+  if (!window.StudyResults) return;
+  try { StudyResults.save(body); } catch (e) { return; }
+  const el = document.createElement("p"); el.className = "muted small"; el.id = "apiNote";
+  el.innerHTML = '✓ Result saved in this browser — <a href="../results.html">see AI analysis</a>.'; app.appendChild(el);
 }
 function results(filter) {
   const { correct, total, pct, byDomain } = S.result, pass = pct >= PASS * 100;

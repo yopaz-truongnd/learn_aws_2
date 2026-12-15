@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả học tập · AWS SAA-C03</title>
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--ink:#1c2233;--muted:#667085;--line:#e4e7ee;--accent:#3b5bdb;--ok:#2f9e44;--bad:#e03131;--warn:#f08c00}
+  @media (prefers-color-scheme:dark){:root{--bg:#10131c;--card:#1a1f2e;--ink:#e7eaf3;--muted:#9aa3b8;--line:#2a3147;--accent:#7c93ff;--ok:#51cf66;--bad:#ff6b6b;--warn:#ffa94d}}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+  a{color:var(--accent)}
+  h1{font-size:1.5rem;margin:.2rem 0 .3rem}
+  h2{font-size:1.1rem;margin:1.6rem 0 .6rem}
+  .muted{color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .stat b{display:block;font-size:1.6rem}
+  .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+  .bar i{display:block;height:100%}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .mod{display:grid;grid-template-columns:minmax(120px,200px) 1fr 90px;gap:10px;align-items:center;padding:5px 0}
+  button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.danger{color:var(--bad)}
+  button:disabled{opacity:.5;cursor:default}
+  textarea{width:100%;min-height:260px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+  details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0;padding:8px 12px}
+  summary{cursor:pointer;font-weight:600}
+  .pill{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+  .bad{color:var(--bad)} .good{color:var(--ok)}
+  table{width:100%;border-collapse:collapse} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .opt{padding:2px 0}.opt.c{color:var(--ok);font-weight:600}.opt.w{color:var(--bad);font-weight:600}
+  .empty{text-align:center;padding:32px 16px}
+  #msg{min-height:1.4em;margin:8px 0}
+  @media (max-width:560px){.mod{grid-template-columns:1fr 70px}.mod .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="index.html">← Về trang học</a></p>
+  <h1>Kết quả học tập</h1>
+  <p class="muted">Kết quả quiz, game playbook và giả lập thi được lưu <b>ngay trong trình duyệt này</b> (không gửi đi đâu). Bấm “Copy prompt” rồi dán vào Claude để được phân tích chỗ yếu và kế hoạch học.</p>
+
+  <div class="card row" id="controls">
+    <label>Phân tích <select id="last"><option value="5">5 lần gần nhất</option><option value="20" selected>20 lần gần nhất</option><option value="60">tất cả</option></select></label>
+    <label>Tối đa <select id="top"><option value="10">10 câu sai</option><option value="25" selected>25 câu sai</option><option value="50">50 câu sai</option></select></label>
+    <button class="primary" id="copy">📋 Copy prompt cho AI</button>
+  </div>
+  <div id="msg" class="muted" role="status"></div>
+
+  <div id="empty" class="card empty" hidden>
+    <p><b>Chưa có kết quả nào.</b></p>
+    <p class="muted">Hãy làm một bài quiz, game trong playbook hoặc giả lập thi, rồi quay lại đây.</p>
+  </div>
+
+  <div id="main">
+    <div class="grid" id="stats"></div>
+    <h2>Độ chính xác theo module <span class="muted" style="font-weight:400">(thấp → cao)</span></h2>
+    <div class="card" id="mods"></div>
+    <h2>Các lần làm gần đây</h2>
+    <div class="card" style="overflow-x:auto"><table id="hist"></table></div>
+    <h2>Các câu sai nhiều nhất</h2>
+    <div id="weak"></div>
+    <h2>Prompt gửi AI</h2>
+    <textarea id="prompt" readonly aria-label="Prompt gửi AI"></textarea>
+  </div>
+
+  <h2>Dữ liệu</h2>
+  <div class="card row">
+    <button id="export">⬇ Tải file JSON</button>
+    <button id="import">⬆ Nhập file JSON</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+    <span class="spacer" style="flex:1"></span>
+    <button class="danger" id="clear">🗑 Xóa tất cả</button>
+  </div>
+  <p class="muted" style="font-size:.85rem">Dữ liệu chỉ nằm trong localStorage của trình duyệt này; xóa dữ liệu trình duyệt là mất. Dùng “Tải file JSON” để sao lưu hoặc chuyển sang máy khác. Giữ tối đa 60 lần làm gần nhất.</p>
+</div>
+
+<script src="results-store.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var R = window.StudyResults;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function col(p) { return p >= 72 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)'; }
+  function when(t) { var d = new Date(t), p = function (n) { return ('0' + n).slice(-2); }; return p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function say(t, bad) { var m = $('#msg'); m.textContent = t; m.className = bad ? 'bad' : 'muted'; }
+
+  function render() {
+    var recs = R.all(), has = recs.length > 0;
+    $('#empty').hidden = has; $('#main').hidden = !has;
+    $('#copy').disabled = !has; $('#export').disabled = !has; $('#clear').disabled = !has;
+    if (!has) return;
+    var last = +$('#last').value, top = +$('#top').value, a = R.analyse(last, top);
+    $('#stats').innerHTML =
+      '<div class="card stat"><b>' + a.attemptsAnalysed + '</b><span class="muted">lần làm bài</span></div>' +
+      '<div class="card stat"><b>' + a.questionsAnswered + '</b><span class="muted">câu đã trả lời</span></div>' +
+      '<div class="card stat"><b style="color:' + col(a.overallAccuracy || 0) + '">' + (a.overallAccuracy == null ? '–' : a.overallAccuracy + '%') + '</b><span class="muted">độ chính xác chung</span></div>';
+    $('#mods').innerHTML = a.modules.map(function (m) {
+      return '<div class="mod"><span>' + esc(m.module) + '</span><div class="bar"><i style="width:' + m.accuracy + '%;background:' + col(m.accuracy) + '"></i></div><span><b>' + m.accuracy + '%</b> <span class="muted">' + m.correct + '/' + m.answered + '</span></span></div>';
+    }).join('') || '<span class="muted">Chưa có câu nào được trả lời.</span>';
+    $('#hist').innerHTML = '<tr><th>Lúc</th><th>Bài</th><th>Loại</th><th>Điểm</th><th></th></tr>' +
+      recs.slice().sort(function (x, y) { return y.receivedAt - x.receivedAt; }).map(function (r) {
+        return '<tr><td>' + when(r.receivedAt) + '</td><td>' + esc(r.title) + '</td><td>' + esc(r.source) + '</td><td><b style="color:' + col(r.pct) + '">' + r.pct + '%</b> <span class="muted">' + r.correct + '/' + r.total + '</span></td><td><button data-del="' + r.id + '" title="Xóa lần này">✕</button></td></tr>';
+      }).join('');
+    $('#weak').innerHTML = a.weakQuestions.map(function (q, i) {
+      var opts = Object.keys(q.options).sort().map(function (k) {
+        var c = q.correctAnswer.indexOf(k) >= 0, w = q.yourAnswer.indexOf(k) >= 0 && !c;
+        return '<div class="opt' + (c ? ' c' : w ? ' w' : '') + '">' + k + '. ' + esc(q.options[k]) + (c ? ' ✓' : w ? ' ✗ (bạn chọn)' : '') + '</div>';
+      }).join('');
+      return '<details><summary>' + (i + 1) + '. ' + esc(q.question.length > 110 ? q.question.slice(0, 110) + '…' : q.question) +
+        '<span class="pill">' + esc(q.module) + '</span><span class="pill ' + (q.stillWrong ? 'bad' : 'good') + '">sai ' + q.timesWrong + '/' + q.timesSeen + '</span></summary>' +
+        '<p>' + esc(q.question) + '</p>' + opts + (q.explanation ? '<p class="muted">' + esc(q.explanation).replace(/\n/g, '<br>') + '</p>' : '') + '</details>';
+    }).join('') || '<p class="muted">Chưa có câu sai nào. Tốt lắm!</p>';
+    $('#prompt').value = R.prompt(last, top);
+  }
+
+  $('#last').onchange = $('#top').onchange = render;
+  $('#copy').onclick = function () {
+    var t = $('#prompt').value;
+    var done = function () { say('✓ Đã copy. Hãy dán vào Claude.'); };
+    var fallback = function () { var ta = $('#prompt'); ta.focus(); ta.select(); try { document.execCommand('copy') ? done() : say('Không copy được tự động, hãy chọn nội dung ô bên dưới và copy thủ công.', true); } catch (e) { say('Không copy được tự động, hãy chọn nội dung ô bên dưới và copy thủ công.', true); } };
+    navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).then(done, fallback) : fallback();
+  };
+  $('#hist').onclick = function (e) {
+    var b = e.target.closest('[data-del]'); if (!b) return;
+    if (confirm('Xóa lần làm bài này?')) { R.remove(b.dataset.del); render(); say('Đã xóa 1 lần làm bài.'); }
+  };
+  $('#clear').onclick = function () {
+    if (confirm('Xóa TẤT CẢ kết quả đã lưu trong trình duyệt này? Không thể hoàn tác.')) { var n = R.clear(); render(); say('Đã xóa ' + n + ' lần làm bài.'); }
+  };
+  $('#export').onclick = function () {
+    var url = URL.createObjectURL(new Blob([R.exportJSON()], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = 'saa-results-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  };
+  $('#import').onclick = function () { $('#file').click(); };
+  $('#file').onchange = function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () { try { var n = R.importJSON(rd.result); render(); say('Đã nhập ' + n + ' lần làm bài mới.'); } catch (e) { say('Không nhập được: ' + e.message, true); } };
+    rd.readAsText(f);
+  };
+  render();
+})();
+</script>
+</body>
+</html>

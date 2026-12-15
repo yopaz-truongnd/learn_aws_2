@@ -457,6 +457,7 @@ select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;color:
 <nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
 </main>
 
+<script src="../results-store.js"></script>
 <script>
 (function(){
   const store = {
@@ -469,7 +470,7 @@ select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;color:
   /* Gửi kết quả lên server.py (/api/result) để AI phân tích; im lặng nếu trang không chạy qua server.py. */
   const PB_MOD='IAM',PB_ID='iam',LT='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const pbLt=k=>k>=0&&k<26?LT[k]:'';
-  const pbSend=(kind,items)=>{try{fetch('/api/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'playbook',title:document.title+' \u2014 '+kind,mode:kind.toLowerCase(),lang:document.documentElement.lang||'en',answers:items.map((x,i)=>Object.assign({id:PB_ID+'-'+kind.toLowerCase()+'#'+(i+1),module:PB_MOD},x))})}).catch(()=>{})}catch(e){}};
+  const pbSend=(kind,items)=>{try{const body={source:'playbook',title:document.title+' \u2014 '+kind,mode:kind.toLowerCase(),lang:document.documentElement.lang||'en',answers:items.map((x,i)=>Object.assign({id:PB_ID+'-'+kind.toLowerCase()+'#'+(i+1),module:PB_MOD},x))};if(window.StudyResults)StudyResults.save(body);else fetch('/api/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}};
   const pbDone=(k,fn)=>{if(!store.get(k+'sent',false)){store.set(k+'sent',true);fn()}};
   const pbGame=()=>G.map((s,i)=>Array.isArray(s)
     ?{question:s[0],options:Object.fromEntries(SVC.map((v,k)=>[pbLt(k),v])),selected:[pbLt(ga[i])].filter(Boolean),correct:[pbLt(SVC.indexOf(s[1]))],explanation:s[2]}
