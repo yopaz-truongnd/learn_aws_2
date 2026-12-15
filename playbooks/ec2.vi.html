@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA EC2 Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive consoles inside lessons. Same system as the IAM, Security, Networking and Storage playbooks. */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --k2:#1F7F77; --k3:#7150C2;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714;
+  --k2:#4FC1B4; --k3:#B39BFF; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714;
+  --k2:#4FC1B4; --k3:#B39BFF; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+section.lesson>*{min-width:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:10px}
+h3{font-size:1.2rem;font-weight:700}
+.hint{font-size:.85rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;min-width:0}
+.box>*{min-width:0}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c h3{font-size:1.05rem}
+.c p,.c li{font-size:.9rem}
+.c ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.c .kw{font-size:.82rem;color:var(--accent);font-weight:500}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.tag.amb{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+td.y{color:var(--allow);font-weight:600} td.n{color:var(--deny);font-weight:600} td.m{color:var(--amber);font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tg .t{font-size:.88rem;font-weight:500}
+.say{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.say b{font-family:var(--f-display);font-size:1.1rem}
+.ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ctrl input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+.big{font-family:var(--f-mono);font-size:1.2rem;font-weight:500}
+.big b{color:var(--accent)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sliders label{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.85rem;font-weight:500}
+.sliders label span{display:flex;justify-content:space-between;gap:8px}
+.sliders label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.sliders input{accent-color:var(--accent);width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.stat .v{font-family:var(--f-display);font-size:1.45rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .k{font-size:.8rem;color:var(--muted)}
+
+/* decoder */
+.dec-in{display:flex;gap:8px;flex-wrap:wrap}
+.dec-in input{flex:1;min-width:180px;font-family:var(--f-mono);font-size:1.1rem;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-family:var(--f-mono);font-size:.8rem}
+.chip:hover{border-color:var(--accent)}
+.parts{display:flex;flex-wrap:wrap;gap:4px;font-family:var(--f-mono);font-size:1.1rem}
+.parts span{display:grid;gap:4px;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);min-width:52px}
+.parts small{font-family:var(--f-body);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.parts i{font-style:normal;color:var(--muted);align-self:end;padding-bottom:8px}
+.dec-out{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.dec-out li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;font-size:.92rem;padding:6px 10px;border-radius:6px;background:var(--bg)}
+.dec-out li code{color:var(--accent);font-weight:500}
+.err{color:var(--deny);font-size:.9rem}
+
+/* bars */
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:.88rem}
+.bar .track{height:16px;border-radius:4px;background:var(--bg);overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:4px;min-width:2px;transition:width .25s}
+.bar.best .fill{background:var(--allow)}
+.bar.best span:first-child{font-weight:600}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 76px}.bar .track{grid-column:1/-1;grid-row:2}}
+
+/* placement */
+.place{display:flex;flex-wrap:wrap;gap:10px}
+.az{flex:1;min-width:150px;border:1px dashed var(--muted);border-radius:10px;padding:10px;display:grid;gap:8px;align-content:start}
+.az .ah{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.racks{display:flex;flex-wrap:wrap;gap:6px}
+.rack{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px;display:grid;grid-template-columns:repeat(2,12px);gap:4px;align-content:start;min-height:52px}
+.rack.wide{grid-template-columns:repeat(4,12px)}
+.rack .rl{grid-column:1/-1;font-size:.62rem;color:var(--muted);font-family:var(--f-mono)}
+.inst{width:12px;height:12px;border-radius:3px;background:var(--accent)}
+.inst.p2{background:var(--k2)} .inst.p3{background:var(--k3)}
+
+/* asg */
+.azrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.azbox{border:1px dashed var(--muted);border-radius:8px;padding:8px;display:grid;gap:6px;align-content:start;min-height:70px}
+.azbox .ah{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.vms{display:flex;flex-wrap:wrap;gap:4px}
+.vm{width:26px;height:26px;border-radius:5px;background:var(--accent);color:#fff;font-size:.62rem;font-weight:600;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.vm.hot{background:var(--deny)}
+.cpu{height:10px;border-radius:5px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.cpu div{height:100%;background:var(--allow);transition:width .25s}
+.cpu.hot div{background:var(--deny)}
+
+/* router */
+.rules{display:grid;gap:6px}
+.rule{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.88rem}
+.rule .p{font-family:var(--f-mono);color:var(--muted);font-size:.8rem}
+.rule .tgt{font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
+.rule.chk{opacity:.5}
+.rule.win{border-color:var(--allow);background:var(--allow-soft);opacity:1}
+.req{font-family:var(--f-mono);font-size:.85rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);overflow-x:auto;white-space:pre}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.08rem;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.svc button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:.86rem;font-weight:500;text-align:left}
+.svc button:hover:not(:disabled){border-color:var(--accent)}
+.svc button.right{border-color:var(--allow);background:var(--allow-soft)}
+.svc button.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.svc button:disabled{cursor:default}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+.cheat{display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>EC2 <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="ec2.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · instance, giá, placement, Auto Scaling, load balancer</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 INSTANCE TYPES -->
+<section class="lesson" data-id="types" data-name="Loại instance">
+  <div class="eyebrow">Bài 1 · 10 phút</div>
+  <h2>Loại instance là một "công thức" gồm CPU, bộ nhớ, đĩa và mạng</h2>
+  <p class="lede">Cái tên cho bạn biết công thức. Biết đọc nó là một nửa số câu hỏi "chọn instance nào?" tự có đáp án.</p>
+
+  <h3>Giải mã tên instance</h3>
+  <div class="box">
+    <div class="dec-in"><input id="decIn" value="m7g.large" aria-label="Loại instance" spellcheck="false" autocomplete="off"></div>
+    <div class="chips" id="decChips"></div>
+    <div class="parts" id="decParts"></div>
+    <ul class="dec-out" id="decOut"></ul>
+  </div>
+
+  <h3>Các họ instance</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Nhóm</th><th>Các họ</th><th>Dùng cho</th><th>Từ khóa trong đề</th></tr></thead>
+    <tbody>
+      <tr><td>General purpose</td><td><code>M</code>, <code>T</code>, <code>Mac</code></td><td>Web server, DB nhỏ, dev/test</td><td>"cân bằng"</td></tr>
+      <tr><td>Compute optimized</td><td><code>C</code></td><td>Batch, mã hóa video, game server, HPC, ML inference</td><td>"CPU-intensive"</td></tr>
+      <tr><td>Memory optimized</td><td><code>R</code>, <code>X</code>, <code>U</code>, <code>z</code></td><td>In-memory cache, DB quan hệ lớn, SAP HANA, big data thời gian thực</td><td>"in-memory", "dataset lớn trong RAM"</td></tr>
+      <tr><td>Storage optimized</td><td><code>I</code>, <code>D</code>, <code>H</code></td><td>NoSQL, OLTP, data warehouse, Kafka, HDFS</td><td>"IOPS local cao", "đọc tuần tự"</td></tr>
+      <tr><td>Accelerated computing</td><td><code>P</code>, <code>G</code>, <code>Trn</code>, <code>Inf</code>, <code>F</code></td><td>Huấn luyện và suy luận ML, đồ họa, FPGA</td><td>"GPU", "machine learning"</td></tr>
+      <tr><td>HPC optimized</td><td><code>Hpc</code></td><td>Mô phỏng liên kết chặt ở quy mô lớn</td><td>"HPC"</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="cards">
+    <div class="c"><header><h3>T: burstable</h3><span class="tag amb">credit</span></header><p>CPU nền rẻ, tích lũy credit khi rảnh và tiêu chúng để burst. Ở <b>unlimited mode</b> nó có thể burst liên tục với chi phí phụ trội.</p><p class="kw">"đột biến, phần lớn thời gian rảnh" → T. "CPU cao liên tục" → không phải T.</p></div>
+    <div class="c"><header><h3>Graviton</h3><span class="tag ok">hậu tố g</span></header><p>Bộ xử lý Arm của AWS. Hiệu năng trên giá tốt nhất cho đa số workload Linux. Phần mềm phải hỗ trợ Arm.</p></div>
+    <div class="c"><header><h3>Nitro System</h3><span class="tag">nền tảng</span></header><p>Hypervisor và phần cứng hiện đại của AWS. Mạng và EBS nhanh hơn, bảo mật tốt hơn, cần cho nhiều tính năng (io2 Block Express, Multi-Attach).</p></div>
+  </div>
+</section>
+
+<!-- 2 LAUNCH & LIFECYCLE -->
+<section class="lesson" data-id="launch" data-name="Khởi chạy & vòng đời">
+  <div class="eyebrow">Bài 2 · 12 phút</div>
+  <h2>Khởi chạy một instance, và điều gì xảy ra khi bạn dừng nó</h2>
+
+  <div class="cards">
+    <div class="c"><header><h3>AMI</h3><span class="tag">mẫu</span></header><p>Image mà instance khởi động từ đó: OS, phần mềm, cấu hình, ánh xạ EBS snapshot.</p><ul><li><b>Phạm vi Region.</b> Copy AMI để dùng ở Region khác</li><li>Chia sẻ với tài khoản khác hoặc đăng lên Marketplace</li><li>Golden AMI = phần mềm cài sẵn để boot nhanh</li><li><b>EC2 Image Builder</b> tự động hóa việc build và kiểm thử AMI</li></ul></div>
+    <div class="c"><header><h3>User data</h3><span class="tag">script khởi động</span></header><p>Một script chạy với quyền root chỉ ở <b>lần boot đầu tiên</b> (mặc định). Cài package, kéo cấu hình.</p><p class="kw">Boot chậm vì user data? Hãy bake nó vào AMI.</p></div>
+    <div class="c"><header><h3>Instance metadata (IMDS)</h3><span class="tag">169.254.169.254</span></header><p>Instance tự hỏi về chính nó: ID, AZ, IP, credential của role, user data.</p><p class="kw"><b>IMDSv2</b> yêu cầu session token (PUT trước). Hãy bắt buộc dùng để chặn trộm credential qua SSRF.</p></div>
+    <div class="c"><header><h3>Launch template</h3><span class="tag ok">nên dùng</span></header><p>Cấu hình khởi chạy được lưu lại: AMI, loại, key, security group, user data, role. Có phiên bản. Dùng bởi Auto Scaling, EC2 Fleet, Spot Fleet. Launch configuration là phiên bản cũ, đã lỗi thời.</p></div>
+  </div>
+
+  <h3>Stop, hibernate, terminate: cái gì còn lại?</h3>
+  <div class="box">
+    <div class="tg"><span class="t">Hành động</span><div class="seg" id="lcAct"></div></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Hạng mục</th><th>Sau hành động</th></tr></thead>
+      <tbody id="lcBody"></tbody>
+    </table></div>
+    <p class="say" id="lcSay"></p>
+  </div>
+
+  <div class="cards">
+    <div class="c"><h3>Quy tắc Hibernate</h3><ul><li>RAM được ghi vào <b>EBS root volume đã mã hóa</b></li><li>RAM phải vừa với root volume (RAM tối đa 150 GB)</li><li>Hibernate tối đa 60 ngày</li><li>Dùng cho ứng dụng khởi động chậm cần giữ bộ nhớ nóng</li></ul></div>
+    <div class="c"><h3>Termination protection</h3><p>Chặn việc terminate nhầm từ console hoặc API. Không ngăn được Auto Scaling terminate, hay shutdown từ trong OS nếu hành vi đặt là "terminate".</p></div>
+    <div class="c"><h3>Truy cập</h3><p>Key pair cho SSH, <b>EC2 Instance Connect</b> (key tạm thời được đẩy bằng IAM), hoặc <b>Session Manager</b> (không cần port 22, không cần key).</p></div>
+  </div>
+</section>
+
+<!-- 3 PRICING -->
+<section class="lesson" data-id="pricing" data-name="Hình thức mua">
+  <div class="eyebrow">Bài 3 · 15 phút · thi rất nhiều</div>
+  <h2>Bảy cách trả tiền cho cùng một instance</h2>
+  <p class="lede">Bạn đổi sự linh hoạt lấy chiết khấu. Đề thi đưa ra một workload và hỏi phương án rẻ nhất mà vẫn đáp ứng nhu cầu.</p>
+
+  <div class="tablewrap"><table id="payT">
+    <thead><tr><th>Phương án</th><th>Chiết khấu</th><th>Cam kết</th><th>Phù hợp nhất cho</th></tr></thead>
+    <tbody>
+      <tr data-o="od"><td>On-Demand</td><td>—</td><td>Không, trả theo giây (Linux)</td><td>Ngắn hạn, khó đoán, không được gián đoạn</td></tr>
+      <tr data-o="spot"><td>Spot</td><td class="num">tới 90%</td><td>Không. AWS có thể thu hồi với cảnh báo 2 phút</td><td>Chịu lỗi được, linh hoạt: batch, CI, big data, web stateless</td></tr>
+      <tr data-o="ri"><td>Reserved Instances</td><td class="num">tới 72%</td><td>1 hoặc 3 năm, một cấu hình instance cụ thể</td><td>Workload ổn định 24/7</td></tr>
+      <tr data-o="isp"><td>EC2 Instance Savings Plan</td><td class="num">tới 72%</td><td>$/giờ trong 1 hoặc 3 năm, một họ trong một Region</td><td>Dùng ổn định một họ, mọi size, OS hoặc AZ</td></tr>
+      <tr data-o="csp"><td>Compute Savings Plan</td><td class="num">tới 66%</td><td>$/giờ trong 1 hoặc 3 năm, mọi họ, Region, OS</td><td>Instance thay đổi; còn bao phủ Fargate và Lambda</td></tr>
+      <tr data-o="cr"><td>On-Demand Capacity Reservation</td><td>Tự nó không giảm giá</td><td>Không, hủy bất cứ lúc nào; tính phí dù có dùng hay không</td><td>Đảm bảo dung lượng trong một AZ (sự kiện, DR)</td></tr>
+      <tr data-o="dh"><td>Dedicated Host</td><td>—</td><td>On-Demand hoặc reserved</td><td>License BYOL theo socket/core, tuân thủ, nhìn thấy host</td></tr>
+      <tr data-o="di"><td>Dedicated Instance</td><td>—</td><td>On-Demand hoặc reserved</td><td>Phần cứng không dùng chung với khách hàng khác, không kiểm soát host</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Chọn phương án nào?</h3>
+  <div class="chips" id="payPicks"></div>
+  <p class="say" id="paySay"></p>
+
+  <h3>Khi nào cam kết có lời?</h3>
+  <div class="box">
+    <div class="ctrl"><span class="big">chạy <b id="hrsV">24</b> giờ / ngày</span><input type="range" id="hrsR" min="1" max="24" value="24" aria-label="Số giờ mỗi ngày instance chạy"></div>
+    <div class="bars" id="payBars"></div>
+    <p class="hint">Ví dụ một instance giá On-Demand $0,10/giờ, 730 giờ mỗi tháng, dùng mức chiết khấu tối đa của từng phương án. Cam kết bị tính phí mỗi giờ dù instance có chạy hay không. Spot có thể bị gián đoạn.</p>
+  </div>
+
+  <div class="cards">
+    <div class="c"><h3>Chi tiết RI</h3><ul><li><b>Standard</b>: chiết khấu lớn nhất, đổi được AZ và size trong cùng họ; bán lại trên RI Marketplace</li><li><b>Convertible</b>: tới 66%, đổi sang họ, OS hoặc tenancy khác</li><li>Trả toàn bộ, một phần hoặc không trả trước (trả trước càng nhiều, giảm càng nhiều)</li><li>RI <b>zonal</b> còn đặt trước dung lượng trong AZ đó; RI <b>regional</b> thì không</li></ul></div>
+    <div class="c"><h3>Chi tiết Spot</h3><ul><li>Thông báo gián đoạn 2 phút (metadata + EventBridge)</li><li>Khi bị gián đoạn: terminate, stop hoặc hibernate</li><li><b>Spot Fleet / EC2 Fleet</b>: trộn nhiều loại và AZ; dùng chiến lược phân bổ <b>price-capacity-optimized</b></li><li>Hủy một Spot request không terminate các instance đang chạy</li><li>Không bao giờ dùng cho database hay thứ gì có trạng thái mà bạn không được mất</li></ul></div>
+    <div class="c"><h3>Phần bổ sung về dung lượng</h3><ul><li>Capacity Reservation + RI regional hoặc Savings Plan = có dung lượng <i>và</i> có chiết khấu</li><li><b>Capacity Blocks for ML</b>: đặt trước GPU instance cho một khoảng ngày trong tương lai</li></ul></div>
+  </div>
+</section>
+
+<!-- 4 PLACEMENT & NETWORKING -->
+<section class="lesson" data-id="placement" data-name="Placement & mạng">
+  <div class="eyebrow">Bài 4 · 10 phút</div>
+  <h2>Placement group: quyết định các instance nằm gần nhau cỡ nào</h2>
+  <p class="lede">Gần nhau = mạng nhanh, chung rủi ro. Xa nhau = lỗi được cô lập.</p>
+
+  <div class="box">
+    <div class="tg"><span class="t">Chiến lược placement</span><div class="seg" id="pgSeg"></div></div>
+    <div class="place" id="pgDraw"></div>
+    <p class="say" id="pgSay"></p>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Cluster</th><th>Spread</th><th>Partition</th></tr></thead>
+    <tbody>
+      <tr><td>Bố trí</td><td>Gần nhau, một AZ</td><td>Mỗi instance trên phần cứng riêng</td><td>Các nhóm rack ("partition") không dùng chung gì</td></tr>
+      <tr><td>Phạm vi</td><td>Một AZ</td><td>Nhiều AZ</td><td>Nhiều AZ</td></tr>
+      <tr><td>Giới hạn</td><td>Dung lượng của AZ</td><td class="num">7 instance đang chạy mỗi AZ mỗi group</td><td class="num">7 partition mỗi AZ, hàng trăm instance</td></tr>
+      <tr><td>Ưu điểm</td><td>Độ trễ thấp nhất, thông lượng cao nhất</td><td>Giảm tối đa lỗi tương quan</td><td>Hệ phân tán lớn, nhận biết rack</td></tr>
+      <tr><td>Nhược điểm</td><td>Rack hoặc AZ hỏng thì hỏng hết</td><td>Chỉ cho nhóm nhỏ</td><td>Các instance trong một partition chung rủi ro</td></tr>
+      <tr><td>Dùng trong đề</td><td>HPC, job liên kết chặt</td><td>Vài instance quan trọng</td><td>HDFS, HBase, Cassandra, Kafka</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Mạng của instance</h3>
+  <div class="cards">
+    <div class="c"><h3>ENI</h3><p>Card mạng ảo: IP private, MAC, security group. Chuyển một ENI phụ sang instance dự phòng trong cùng AZ để failover nhanh.</p></div>
+    <div class="c"><h3>Public IP và Elastic IP</h3><p>Public IPv4 tự gán <b>đổi khi stop/start</b>. Elastic IP là tĩnh cho tới khi bạn giải phóng nó. Mọi public IPv4 đều tính phí theo giờ.</p></div>
+    <div class="c"><h3>ENA (enhanced networking)</h3><p>Mạng SR-IOV, băng thông cao hơn (100 Gbps trở lên), độ trễ thấp hơn, nhiều packet mỗi giây hơn. Bật mặc định trên các instance hiện tại.</p></div>
+    <div class="c"><h3>EFA</h3><p>Elastic Fabric Adapter: ENA cộng OS-bypass cho HPC và ML dùng MPI hoặc NCCL. Kết hợp với cluster placement group.</p><p class="kw">"HPC, liên kết chặt, MPI" → EFA</p></div>
+  </div>
+</section>
+
+<!-- 5 AUTO SCALING -->
+<section class="lesson" data-id="asg" data-name="Auto Scaling">
+  <div class="eyebrow">Bài 5 · 15 phút</div>
+  <h2>Auto Scaling group tự thêm và bớt instance cho bạn</h2>
+  <p class="lede">Bạn đặt min, max và một policy. Group giữ số lượng desired khỏe mạnh, trải trên các AZ.</p>
+
+  <h3>Mô phỏng target tracking</h3>
+  <div class="box">
+    <div class="sliders">
+      <label for="aTarget"><span>CPU trung bình mục tiêu <b id="aTargetV"></b></span><input type="range" id="aTarget" min="30" max="90" step="5" value="50"></label>
+      <label for="aMin"><span>Tối thiểu <b id="aMinV"></b></span><input type="range" id="aMin" min="1" max="6" value="2"></label>
+      <label for="aMax"><span>Tối đa <b id="aMaxV"></b></span><input type="range" id="aMax" min="3" max="12" value="9"></label>
+      <label for="aLoad"><span>Tổng lưu lượng (khối lượng CPU) <b id="aLoadV"></b></span><input type="range" id="aLoad" min="0" max="900" step="10" value="230"></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="aDes"></div><div class="k">Số instance desired</div></div>
+      <div class="stat"><div class="v" id="aCpu"></div><div class="k">CPU trung bình mỗi instance</div></div>
+    </div>
+    <div class="azrow" id="aAz"></div>
+    <p class="say" id="aSay"></p>
+    <p class="hint">Lưu lượng 230 = khối lượng công việc của 2,3 instance chạy ở 100% CPU. Desired = lưu lượng ÷ mục tiêu, làm tròn lên, giữ trong khoảng min–max.</p>
+  </div>
+
+  <h3>Scaling policy</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Policy</th><th>Cách hoạt động</th><th>Từ khóa trong đề</th></tr></thead>
+    <tbody>
+      <tr><td>Target tracking</td><td>Giữ một metric ở một giá trị, như bộ điều nhiệt. AWS tự tạo các alarm</td><td>"giữ CPU trung bình ở 50%"</td></tr>
+      <tr><td>Step scaling</td><td>Ngưỡng của CloudWatch alarm thêm hoặc bớt các lượng khác nhau</td><td>"thêm 2 ở 70%, thêm 4 ở 90%"</td></tr>
+      <tr><td>Simple scaling</td><td>Một điều chỉnh cho mỗi alarm, rồi chờ cooldown</td><td>Cũ hơn, hiếm khi là đáp án tốt nhất</td></tr>
+      <tr><td>Scheduled</td><td>Đổi min/max/desired vào những thời điểm đặt sẵn</td><td>"mỗi thứ Hai lúc 9:00"</td></tr>
+      <tr><td>Predictive</td><td>Dự báo bằng ML từ lịch sử, scale trước theo mẫu hằng ngày/hằng tuần</td><td>"mẫu lặp lại, scale trước khi tải tới"</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Metric tốt: CPUUtilization, ALB RequestCountPerTarget, network in/out, hoặc metric tùy chỉnh như backlog SQS trên mỗi instance.</p>
+
+  <div class="cards">
+    <div class="c"><h3>Health check</h3><p>Mặc định: chỉ dùng EC2 status check. Hãy bật <b>ELB health check</b> để ASG thay thế các instance mà ứng dụng lỗi phía sau load balancer. Grace period cho instance mới thời gian boot trước.</p></div>
+    <div class="c"><h3>Cooldown và warm-up</h3><p>Cooldown mặc định 300 s ngăn scale thêm khi instance mới đang khởi động. Instance warm-up loại instance mới khỏi metric cho tới khi sẵn sàng.</p></div>
+    <div class="c"><h3>Lifecycle hook</h3><p>Tạm dừng một instance ở <code>Pending:Wait</code> hoặc <code>Terminating:Wait</code> để chạy script: cài phần mềm, hoặc copy log trước khi terminate.</p></div>
+    <div class="c"><h3>Thứ tự terminate</h3><p>Mặc định: trước hết cân bằng AZ (gỡ từ AZ có nhiều instance nhất), rồi tới launch template hoặc configuration cũ nhất.</p></div>
+    <div class="c"><h3>Mixed instances policy</h3><p>Một ASG với nhiều loại instance và hỗn hợp On-Demand và Spot (ví dụ nền 2 On-Demand, phần còn lại 70% Spot).</p></div>
+    <div class="c"><h3>Warm pool và instance refresh</h3><p><b>Warm pool</b>: các instance đã khởi tạo sẵn ở trạng thái stopped để scale-out nhanh. <b>Instance refresh</b>: triển khai dần AMI hoặc launch template mới.</p></div>
+  </div>
+  <div class="remember"><b>ASG có phạm vi Region, không phải global.</b> Chúng trải trên các AZ trong một Region. Muốn multi-Region, hãy chạy một ASG ở mỗi Region và định tuyến bằng Route 53 hoặc Global Accelerator.</div>
+</section>
+
+<!-- 6 LOAD BALANCERS -->
+<section class="lesson" data-id="elb" data-name="Load balancer">
+  <div class="eyebrow">Bài 6 · 15 phút</div>
+  <h2>Elastic Load Balancing: phân tán lưu lượng, sống sót khi lỗi</h2>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>ALB</th><th>NLB</th><th>GWLB</th></tr></thead>
+    <tbody>
+      <tr><td>Tầng OSI</td><td>7 (HTTP, HTTPS, gRPC, WebSocket)</td><td>4 (TCP, UDP, TLS)</td><td>3 (gói IP, GENEVE cổng 6081)</td></tr>
+      <tr><td>Định tuyến</td><td>Path, host, header, method, query string, source IP</td><td>Port</td><td>Tới đội appliance</td></tr>
+      <tr><td>Target</td><td>Instance, IP, Lambda, container</td><td>Instance, IP, ALB</td><td>Appliance firewall / IDS</td></tr>
+      <tr><td>IP tĩnh</td><td class="n">Không, chỉ có tên DNS</td><td class="y">Một IP mỗi AZ, dùng được Elastic IP</td><td>—</td></tr>
+      <tr><td>IP client</td><td>Trong header <code>X-Forwarded-For</code></td><td>Được giữ nguyên</td><td>Được giữ nguyên</td></tr>
+      <tr><td>Hiệu năng</td><td>Rất cao</td><td>Hàng triệu request/giây, độ trễ cực thấp</td><td>—</td></tr>
+      <tr><td>Tính năng thêm</td><td>WAF, xác thực Cognito/OIDC, redirect, fixed response</td><td>PrivateLink endpoint service</td><td>Kiểm tra trong suốt</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Classic Load Balancer (CLB) là bản cũ. Trong đề thi nó gần như không bao giờ là đáp án đúng.</p>
+
+  <h3>Listener rule của ALB</h3>
+  <div class="box">
+    <div class="tg"><span class="t">Request đến</span><div class="seg" id="rReq"></div></div>
+    <div class="req" id="rShow"></div>
+    <div class="rules" id="rRules"></div>
+    <p class="hint">Rule được kiểm tra theo thứ tự ưu tiên. Rule khớp đầu tiên thắng; không rule nào khớp → default action.</p>
+  </div>
+
+  <h3>Cross-zone load balancing</h3>
+  <div class="box">
+    <div class="sliders">
+      <label for="xA"><span>Số instance ở AZ-a <b id="xAV"></b></span><input type="range" id="xA" min="1" max="10" value="2"></label>
+      <label for="xB"><span>Số instance ở AZ-b <b id="xBV"></b></span><input type="range" id="xB" min="1" max="10" value="8"></label>
+    </div>
+    <div class="tg"><span class="t">Cross-zone load balancing</span><div class="seg" id="xSeg"></div></div>
+    <div class="bars" id="xBars"></div>
+    <p class="say" id="xSay"></p>
+  </div>
+
+  <div class="cards">
+    <div class="c"><h3>Health check</h3><p>LB gửi request tới một path (ví dụ <code>/health</code>). Target không khỏe không nhận lưu lượng cho tới khi qua kiểm tra trở lại.</p></div>
+    <div class="c"><h3>Deregistration delay</h3><p>(Connection draining.) Một target đang bị gỡ sẽ hoàn tất các request đang xử lý trước. Mặc định 300 s, phạm vi 0–3600.</p></div>
+    <div class="c"><h3>Sticky session</h3><p>Cùng một user → cùng một target. ALB dùng cookie (theo thời lượng hoặc app cookie). Có thể gây tải không đều. Tốt hơn: lưu session trong ElastiCache hoặc DynamoDB.</p></div>
+    <div class="c"><h3>SSL/TLS và SNI</h3><p>Kết thúc HTTPS ngay trên LB bằng chứng chỉ ACM. <b>SNI</b> cho phép ALB và NLB phục vụ nhiều domain với nhiều chứng chỉ trên một listener.</p></div>
+    <div class="c"><h3>Security group</h3><p>Cho phép 80/443 từ internet tới ALB. Instance chỉ cho phép lưu lượng <b>từ security group của ALB</b>.</p></div>
+    <div class="c"><h3>Cần IP tĩnh cho ALB?</h3><p>Đặt Global Accelerator (hoặc một NLB) phía trước nó.</p></div>
+  </div>
+</section>
+
+<!-- 7 GAME -->
+<section class="lesson" data-id="practice" data-name="Chọn phương án">
+  <div class="eyebrow">Bài 7 · trò chơi</div>
+  <h2>Chọn đúng phương án</h2>
+  <p class="lede">18 tình huống về giá, placement, scaling và load balancing.</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 8 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 8 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA về EC2</h2>
+  <p class="lede">20 câu theo phong cách đề thi thật.</p>
+  <div class="card" id="quizBox"></div>
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store={
+    get(k,d){try{const v=localStorage.getItem('ec2pb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('ec2pb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const seg=(el,opts,cur)=>{el.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('')};
+
+  /* tabs */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;rail.appendChild(li)});
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur)});
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+(next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab','types'));
+
+  /* 1 decoder */
+  const FAM={t:'General purpose, CPU burstable',m:'General purpose, cân bằng',mac:'macOS trên phần cứng Apple',c:'Compute optimized',r:'Memory optimized',x:'Memory optimized, RAM cực lớn',u:'High memory (RAM cỡ terabyte)',z:'Memory optimized, xung nhịp CPU cao',i:'Storage optimized, SSD NVMe local nhanh',d:'Storage optimized, HDD local mật độ cao',h:'Storage optimized, thông lượng HDD',p:'Accelerated: GPU cho huấn luyện ML và HPC',g:'Accelerated: GPU cho đồ họa và inference',inf:'Accelerated: chip AWS Inferentia cho ML inference',trn:'Accelerated: chip AWS Trainium cho huấn luyện ML',f:'Accelerated: FPGA',hpc:'HPC optimized',vt:'Accelerated: chuyển mã video'};
+  const ATT={g:'Bộ xử lý AWS Graviton (Arm)',a:'Bộ xử lý AMD',i:'Bộ xử lý Intel',d:'Đĩa instance store NVMe local',n:'Băng thông mạng cao hơn',e:'Thêm bộ nhớ hoặc dung lượng lưu trữ',z:'Xung nhịp CPU cao',b:'Hiệu năng EBS cao hơn',q:'Bộ tăng tốc inference của Qualcomm'};
+  const EX=['t3.micro','m7g.large','c7gn.xlarge','r6id.2xlarge','i4i.4xlarge','x2idn.metal','p5.48xlarge','inf2.xlarge','m7i-flex.large','hpc7g.16xlarge'];
+  $('#decChips').innerHTML=EX.map(e=>`<button type="button" class="chip">${e}</button>`).join('');
+  $('#decChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){$('#decIn').value=b.textContent;decode()}});
+  function sizeTxt(s){if(s==='metal')return 'Bare metal: nguyên một server vật lý, không có hypervisor';const m={nano:'nhỏ nhất',micro:'rất nhỏ',small:'nhỏ',medium:'trung bình',large:'2 vCPU ở đa số họ (bộ nhớ tùy họ)',xlarge:'2× large'};if(m[s])return 'Size '+s+': '+m[s];const n=s.match(/^(\d+)xlarge$/);return n?`${n[1]}× xlarge, khoảng ${n[1]*4} vCPU ở đa số họ`:'Size'}
+  function decode(){
+    const v=$('#decIn').value.trim().toLowerCase();
+    const m=v.match(/^(mac|inf|trn|hpc|vt|[a-z])(\d+)([a-z]*)(-flex)?\.([a-z0-9]+)$/);
+    if(!m||!FAM[m[1]]){$('#decParts').innerHTML='';$('#decOut').innerHTML='<li class="err" style="display:block">Hãy thử một tên như m7g.large hoặc c6in.2xlarge.</li>';return}
+    const [,f,g,a,flex,s]=m;
+    $('#decParts').innerHTML=`<span><small>family</small>${f}</span><span><small>generation</small>${g}</span>${a?`<span><small>attributes</small>${a}</span>`:''}${flex?`<span><small>variant</small>${flex.slice(1)}</span>`:''}<i>.</i><span><small>size</small>${s}</span>`;
+    const rows=[[f,FAM[f]],[g,`Thế hệ ${g}. Càng cao càng mới và thường có hiệu năng trên giá tốt hơn`]];
+    [...a].forEach(ch=>rows.push([ch,ATT[ch]||'Thuộc tính']));
+    if(flex)rows.push(['flex','Flex: rẻ hơn, có thể chạy full CPU phần lớn thời gian; phù hợp workload tổng quát']);
+    rows.push([s,sizeTxt(s)]);
+    $('#decOut').innerHTML=rows.map(r=>`<li><code>${esc(r[0])}</code><span>${r[1]}</span></li>`).join('');
+  }
+  $('#decIn').addEventListener('input',decode);decode();
+
+  /* 2 lifecycle */
+  const ROWS=['Tính phí compute','Dữ liệu EBS root volume','Các EBS volume bổ sung','Dữ liệu instance store','Nội dung RAM','Private IPv4','Public IPv4 tự gán','Elastic IP'];
+  const ACT={
+    'Reboot':[['m','Vẫn tiếp tục'],['y','Được giữ'],['y','Được giữ'],['y','Được giữ'],['n','Mất'],['y','Được giữ'],['y','Được giữ'],['y','Được giữ']],
+    'Stop':[['y','Dừng (EBS vẫn tính phí)'],['y','Được giữ'],['y','Được giữ'],['n','Mất'],['n','Mất'],['y','Được giữ'],['n','Bị giải phóng; có IP mới khi start'],['y','Vẫn gắn']],
+    'Hibernate':[['y','Dừng (EBS vẫn tính phí)'],['y','Được giữ'],['y','Được giữ'],['n','Mất'],['y','Lưu vào EBS root, khôi phục khi start'],['y','Được giữ'],['n','Bị giải phóng; có IP mới khi start'],['y','Vẫn gắn']],
+    'Terminate':[['y','Dừng'],['n','Bị xóa (mặc định DeleteOnTermination = true)'],['y','Được giữ (mặc định DeleteOnTermination = false)'],['n','Mất'],['n','Mất'],['n','Bị giải phóng'],['n','Bị giải phóng'],['m','Bị gỡ liên kết; vẫn của bạn và vẫn tính phí']]
+  };
+  const SAYS={Reboot:'Cùng host, mọi thứ giữ nguyên. Chỉ bộ nhớ bị xóa.',Stop:'Instance có thể khởi động trên host khác, đó là lý do dữ liệu instance store mất. Dùng Elastic IP nếu địa chỉ phải giữ nguyên.',Hibernate:'Giống gập nắp laptop: boot lại với ứng dụng và bộ nhớ đúng như trước.',Terminate:'Mất hẳn. Đặt DeleteOnTermination = false trên root volume nếu bạn phải giữ nó.'};
+  let act='Stop';
+  function lc(){seg($('#lcAct'),Object.keys(ACT),act);$('#lcBody').innerHTML=ROWS.map((r,i)=>`<tr><td>${r}</td><td class="${ACT[act][i][0]}">${ACT[act][i][1]}</td></tr>`).join('');$('#lcSay').textContent=SAYS[act]}
+  $('#lcAct').addEventListener('click',e=>{const b=e.target.closest('button');if(b){act=b.textContent;lc()}});lc();
+
+  /* 3 pay picker */
+  const PP=[
+    ['Web app ổn định 24/7 trong 3 năm, cùng loại instance','ri','Reserved Instances (Standard, 3 năm) hoặc EC2 Instance Savings Plan: giảm tới 72%.'],
+    ['Dùng ổn định nhưng họ instance, Region và Fargate/Lambda sẽ thay đổi','csp','Compute Savings Plan: tới 66%, áp dụng xuyên họ, Region, Fargate và Lambda.'],
+    ['Job batch có thể chạy lại nếu bị dừng','spot','Spot: giảm tới 90%. Thiết kế để chịu được gián đoạn 2 phút.'],
+    ['Đợt test 3 tuần với mức dùng khó đoán','od','On-Demand: không cam kết, chỉ trả cho phần chạy thật.'],
+    ['License tính theo từng physical CPU core (BYOL)','dh','Dedicated Host: bạn thấy được socket và core, và giữ được instance trên cùng host.'],
+    ['Quy định tuân thủ cấm dùng chung phần cứng, không có nhu cầu license','di','Dedicated Instances: phần cứng chỉ dành cho tài khoản bạn, rẻ và đơn giản hơn host.'],
+    ['Phải chắc chắn có dung lượng trong một AZ vào Black Friday','cr','On-Demand Capacity Reservation, không cam kết dài hạn. Thêm Savings Plan để được chiết khấu.'],
+    ['Database chạy 24/7 và không được gián đoạn','ri','Reserved Instances hoặc Savings Plan. Không bao giờ dùng Spot cho database có trạng thái.']
+  ];
+  $('#payPicks').innerHTML=PP.map((p,i)=>`<button type="button" class="chip" data-i="${i}" style="font-family:var(--f-body)">${p[0]}</button>`).join('');
+  function pay(i){$('#payPicks').querySelectorAll('.chip').forEach(b=>{const on=+b.dataset.i===i;b.style.background=on?'var(--accent)':'';b.style.color=on?'#fff':'';b.style.borderColor=on?'var(--accent)':''});
+    document.querySelectorAll('#payT tbody tr').forEach(r=>r.classList.toggle('hi',r.dataset.o===PP[i][1]||(PP[i][1]==='ri'&&r.dataset.o==='isp')));$('#paySay').innerHTML='<b>Đáp án:</b> '+PP[i][2]}
+  $('#payPicks').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pay(+b.dataset.i)});pay(0);
+
+  /* 3 cost bars */
+  function bars(){
+    const hpd=+$('#hrsR').value;$('#hrsV').textContent=hpd;
+    const used=hpd*730/24,p=.10;
+    const B=[['On-Demand',p*used],['Spot (giảm tới 90%)',p*.10*used],['Compute SP, 3 năm (66%)',p*.34*730],['RI / EC2 Instance SP, 3 năm (72%)',p*.28*730]];
+    const max=Math.max(...B.map(b=>b[1])),min=Math.min(...B.slice(0,1).concat(B.slice(2)).map(b=>b[1]));
+    $('#payBars').innerHTML=B.map((b,i)=>`<div class="bar${i!==1&&b[1]===min?' best':''}"><span>${b[0]}</span><div class="track"><div class="fill" style="width:${(b[1]/max*100).toFixed(1)}%"></div></div><span class="val">$${fmt(b[1],2)}</span></div>`).join('')+
+      `<p class="hint">${hpd*1<24*.28?'Ở mức dùng này On-Demand rẻ hơn mọi cam kết.':hpd<24*.34?'Cam kết 72% vừa đủ thắng; gói 66% vẫn thua On-Demand.':'Cam kết thắng. Điểm hòa vốn: khoảng 6,7 giờ/ngày với giảm 72%, 8,2 giờ/ngày với giảm 66%.'}</p>`;
+  }
+  $('#hrsR').addEventListener('input',bars);bars();
+
+  /* 4 placement */
+  const PG={
+    Cluster:'Mọi instance được dồn vào một khu rack trong một AZ. 10–100 Gbps giữa chúng, độ trễ thấp nhất. Nếu phần cứng đó hỏng, tất cả cùng hỏng.',
+    Spread:'Mỗi instance nằm trên rack riêng với nguồn điện và mạng riêng. Tối đa 7 instance đang chạy mỗi AZ mỗi group.',
+    Partition:'Instance được chia thành các partition; mỗi partition có rack riêng. Một rack hỏng chỉ ảnh hưởng một partition. Instance đọc được số partition của mình từ metadata, nên Kafka hay HDFS đặt replica thông minh được.'
+  };
+  let pg='Cluster';
+  function place(){
+    seg($('#pgSeg'),Object.keys(PG),pg);
+    const inst=(n,c='')=>Array(n).fill(`<span class="inst ${c}"></span>`).join('');
+    let html='';
+    if(pg==='Cluster')html=`<div class="az"><span class="ah">AZ-a</span><div class="racks"><div class="rack wide"><span class="rl">rack 1</span>${inst(12)}</div></div></div><div class="az"><span class="ah">AZ-b</span><div class="racks"></div></div>`;
+    if(pg==='Spread')html=['a','b'].map(z=>`<div class="az"><span class="ah">AZ-${z}</span><div class="racks">${[1,2,3,4,5,6,7].map(r=>`<div class="rack"><span class="rl">r${r}</span>${inst(1)}</div>`).join('')}</div></div>`).join('');
+    if(pg==='Partition')html=['a','b'].map(z=>`<div class="az"><span class="ah">AZ-${z}</span><div class="racks">${[1,2,3].map(p=>`<div class="rack wide"><span class="rl">partition ${z==='a'?p:p+3}</span>${inst(8,'p'+p)}</div>`).join('')}</div></div>`).join('');
+    $('#pgDraw').innerHTML=html;$('#pgSay').textContent=PG[pg];
+  }
+  $('#pgSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pg=b.textContent;place()}});place();
+
+  /* 5 ASG */
+  function asg(){
+    let t=+$('#aTarget').value,mn=+$('#aMin').value,mx=+$('#aMax').value,ld=+$('#aLoad').value;
+    if(mx<mn){mx=mn;$('#aMax').value=mx}
+    $('#aTargetV').textContent=t+'%';$('#aMinV').textContent=mn;$('#aMaxV').textContent=mx;$('#aLoadV').textContent=ld;
+    const raw=Math.ceil(ld/t)||0,des=Math.min(mx,Math.max(mn,raw)),cpu=des?ld/des:0,hot=cpu>t+0.5;
+    $('#aDes').textContent=des;$('#aCpu').textContent=fmt(Math.min(cpu,100),0)+'%'+(cpu>100?' (quá tải)':'');
+    const per=[0,0,0];for(let i=0;i<des;i++)per[i%3]++;
+    $('#aAz').innerHTML=per.map((n,i)=>`<div class="azbox"><span class="ah">AZ-${'abc'[i]}</span><div class="vms">${Array(n).fill(`<span class="vm${hot?' hot':''}">${Math.round(Math.min(cpu,100))}</span>`).join('')}</div><div class="cpu${hot?' hot':''}"><div style="width:${Math.min(cpu,100)}%"></div></div></div>`).join('');
+    let s;
+    if(raw>mx)s=`<b>Bị kẹt ở mức tối đa.</b> Cần ${raw} instance để giữ ${t}%, nhưng max là ${mx}. CPU chạy nóng. Hãy tăng mức tối đa.`;
+    else if(raw<mn)s=`<b>Bị giữ ở mức tối thiểu.</b> Lưu lượng thấp, nhưng group không bao giờ xuống dưới ${mn}. Đó là ngưỡng sẵn sàng tối thiểu của bạn.`;
+    else s=`<b>Đúng mục tiêu.</b> ${des} instance giữ CPU trung bình ở hoặc dưới ${t}%. Các instance được cân bằng giữa các AZ.`;
+    $('#aSay').innerHTML=s;
+  }
+  ['#aTarget','#aMin','#aMax','#aLoad'].forEach(id=>$(id).addEventListener('input',asg));asg();
+
+  /* 6 ALB router */
+  const RULES=[
+    {p:1,c:'Host là api.shop.example',t:'tg-api',m:r=>r.host==='api.shop.example'},
+    {p:2,c:'Path là /images/*',t:'tg-images',m:r=>r.path.startsWith('/images/')},
+    {p:3,c:'Header X-Beta: true',t:'tg-beta',m:r=>r.beta},
+    {p:4,c:'Query string platform=mobile',t:'tg-mobile',m:r=>/[?&]platform=mobile/.test(r.path)},
+    {p:'def',c:'Default action',t:'tg-web',m:()=>true}
+  ];
+  const REQ={
+    'Trang chủ':{host:'shop.example',path:'/'},
+    'Ảnh sản phẩm':{host:'shop.example',path:'/images/shoe.jpg'},
+    'Gọi API':{host:'api.shop.example',path:'/images/list'},
+    'Người thử beta':{host:'shop.example',path:'/cart',beta:true},
+    'App mobile':{host:'shop.example',path:'/home?platform=mobile'}
+  };
+  let rq='Ảnh sản phẩm';
+  function route(){
+    seg($('#rReq'),Object.keys(REQ),rq);const r=REQ[rq];
+    $('#rShow').textContent=`GET ${r.path} HTTP/1.1\nHost: ${r.host}${r.beta?'\nX-Beta: true':''}`;
+    const win=RULES.findIndex(x=>x.m(r));
+    $('#rRules').innerHTML=RULES.map((x,i)=>`<div class="rule ${i===win?'win':i<win?'chk':''}"><span class="p">${x.p==='def'?'cuối':'#'+x.p}</span><span>${x.c}${i<win?' · không khớp':''}${i===win?' · <b>khớp</b>':''}</span><span class="tgt">→ ${x.t}</span></div>`).join('');
+  }
+  $('#rReq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rq=b.textContent;route()}});route();
+
+  /* 6 cross-zone */
+  let xz='Tắt';
+  function cross(){
+    const a=+$('#xA').value,b=+$('#xB').value;$('#xAV').textContent=a;$('#xBV').textContent=b;
+    seg($('#xSeg'),['Tắt','Bật'],xz);
+    const pa=xz==='Bật'?100/(a+b):50/a,pb=xz==='Bật'?100/(a+b):50/b,max=Math.max(pa,pb);
+    $('#xBars').innerHTML=`<div class="bar"><span>Mỗi instance ở AZ-a</span><div class="track"><div class="fill" style="width:${pa/max*100}%"></div></div><span class="val">${fmt(pa,1)}%</span></div><div class="bar"><span>Mỗi instance ở AZ-b</span><div class="track"><div class="fill" style="width:${pb/max*100}%"></div></div><span class="val">${fmt(pb,1)}%</span></div>`;
+    $('#xSay').innerHTML=xz==='Bật'?'<b>Bật:</b> mọi target nhận phần bằng nhau, bất kể AZ nào. Mặc định bật cho ALB (miễn phí). Mặc định tắt cho NLB và GWLB, hai loại này tính phí dữ liệu giữa các AZ khi bật.':`<b>Tắt:</b> mỗi AZ nhận 50% lưu lượng, chia riêng cho các instance của AZ đó. ${a!==b?'Các instance của AZ nhỏ hơn bị quá tải.':'Ở đây vẫn đều, vì hai AZ có số instance bằng nhau.'}`;
+  }
+  ['#xA','#xB'].forEach(id=>$(id).addEventListener('input',cross));
+  $('#xSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){xz=b.textContent;cross()}});cross();
+
+  /* 7 game */
+  const SVC=['On-Demand','Spot','Reserved Instances','Compute Savings Plan','Dedicated Host','Capacity Reservation','Cluster placement','Spread placement','Partition placement','Hibernate','Elastic IP','ALB','NLB','GWLB','Target tracking','Scheduled scaling','Lifecycle hook','Cross-zone LB'];
+  const G=[
+    ['Render hình ảnh hằng đêm, có thể chạy lại từ checkpoint. Chi phí thấp nhất.','Spot','Batch chịu gián đoạn được = Spot.'],
+    ['Một database production chạy 24/7 trên cùng một instance r7g trong 3 năm.','Reserved Instances','Ổn định, cấu hình đã biết, dài hạn.'],
+    ['Công ty chuyển qua lại giữa các họ instance và cũng dùng Fargate. Muốn được chiết khấu.','Compute Savings Plan','Linh hoạt xuyên họ, Region, Fargate, Lambda.'],
+    ['Windows Server tính license theo physical core phải được mang lên AWS.','Dedicated Host','BYOL theo socket/core.'],
+    ['Đảm bảo dung lượng cho 10 instance lớn ở eu-south-1a trong đợt ra mắt 2 tuần.','Capacity Reservation','Có dung lượng, không cam kết dài hạn.'],
+    ['Mô phỏng CFD liên kết chặt cần độ trễ giữa các node thấp nhất.','Cluster placement','Cùng khu rack, băng thông cao.'],
+    ['Năm instance quan trọng không bao giờ được hỏng cùng lúc.','Spread placement','Mỗi instance một phần cứng riêng.'],
+    ['Một vòng Cassandra 300 node phải nhận biết rack.','Partition placement','Partition + số partition trong metadata.'],
+    ['Một ứng dụng mất 15 phút nạp cache khi khởi động. Restart phải nhanh.','Hibernate','RAM được lưu vào EBS root.'],
+    ['Firewall của đối tác cần một IP cố định cho một web server EC2.','Elastic IP','Public IPv4 tĩnh.'],
+    ['Định tuyến /api và /web tới các microservice khác nhau.','ALB','Định tuyến theo path, layer 7.'],
+    ['Game server UDP, hàng triệu packet mỗi giây, một IP tĩnh mỗi AZ.','NLB','Layer 4, UDP, IP tĩnh.'],
+    ['Kiểm tra toàn bộ lưu lượng bằng appliance firewall của bên thứ ba.','GWLB','GENEVE, đội appliance.'],
+    ['Giữ CPU trung bình của tầng web ở 50%.','Target tracking','Policy kiểu bộ điều nhiệt.'],
+    ['Lưu lượng tăng vọt mỗi ngày làm việc đúng 08:00.','Scheduled scaling','Thời điểm đã biết = lịch.'],
+    ['Copy log ứng dụng sang S3 trước khi Auto Scaling terminate một instance.','Lifecycle hook','Trạng thái Terminating:Wait.'],
+    ['NLB có 2 instance ở AZ-a và 6 instance ở AZ-b; các instance AZ-a bị quá tải.','Cross-zone LB','Phân phối đều giữa mọi target.'],
+    ['Một PoC 2 tuần với mức dùng khó đoán và không được gián đoạn.','On-Demand','Ngắn hạn, không cam kết, không gián đoạn.']
+  ];
+  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=15?'Rất tốt. Bạn biết nên kéo cần gạt nào.':'Xem lại Bài 3–6, rồi chơi lại.'}</p><div class="choices"><button class="btn primary" id="gR">Chơi lại</button></div>`;
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
+    game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Tiếp →</button></div>`;
+      $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* 8 quiz */
+  const Q=[
+    {q:'Một công ty chạy workload ổn định 24/7 trên instance m6i trong một Region trong 3 năm tới. Họ muốn mức chiết khấu lớn nhất.',o:['On-Demand Instances','Spot Instances','Reserved Instances Standard 3 năm (hoặc EC2 Instance Savings Plan), trả trước toàn bộ','Compute Savings Plan, 1 năm'],c:2,e:'Ổn định + họ cố định + dài hạn = tới 72%.'},
+    {q:'Các job xử lý dữ liệu có thể bị dừng và chạy lại bất cứ lúc nào. Công ty muốn chi phí THẤP NHẤT.',o:['On-Demand','Spot Instances','Reserved Instances','Dedicated Hosts'],c:1,e:'Chịu lỗi được, linh hoạt = Spot, giảm tới 90%.'},
+    {q:'Một công ty dự kiến đổi họ instance và Region, đồng thời chạy cả Fargate và Lambda. Họ muốn chiết khấu cho mức chi tiêu ổn định.',o:['EC2 Instance Savings Plan','Compute Savings Plan','Convertible Reserved Instances','Spot Fleet'],c:1,e:'Compute Savings Plans bao phủ mọi họ, Region, OS, cộng thêm Fargate và Lambda.'},
+    {q:'License phần mềm gắn với physical socket và core. Công ty phải mang chúng lên AWS.',o:['Dedicated Instances','Dedicated Hosts','Spot Instances','Reserved Instances trên shared tenancy'],c:1,e:'Chỉ Dedicated Hosts mới cho thấy physical socket và core.'},
+    {q:'Một công ty phải chắc chắn có thể launch 20 instance trong một AZ cụ thể cho một sự kiện 2 tuần, không cam kết dài hạn.',o:['Zonal Reserved Instances 1 năm','On-Demand Capacity Reservation','Spot Instances','Compute Savings Plan'],c:1,e:'Capacity Reservation: không kỳ hạn, hủy bất cứ lúc nào, đảm bảo dung lượng trong AZ đó.'},
+    {q:'Một ứng dụng HPC cần độ trễ mạng thấp nhất có thể và thông lượng cao nhất giữa các instance.',o:['Spread placement group','Cluster placement group với instance hỗ trợ EFA','Partition placement group','Instance trải trên nhiều AZ'],c:1,e:'Cluster + EFA cho HPC liên kết chặt.'},
+    {q:'Một nhóm nhỏ instance quan trọng phải được cô lập sao cho một lỗi phần cứng đơn lẻ chỉ ảnh hưởng tối đa một instance.',o:['Cluster placement group','Spread placement group','Partition placement group','Một Dedicated Host duy nhất'],c:1,e:'Spread đặt mỗi instance trên phần cứng riêng (tối đa 7 mỗi AZ).'},
+    {q:'Một cụm HDFS lớn phải nhận biết rack và trải trên các failure domain.',o:['Partition placement group','Cluster placement group','Spread placement group','Không dùng placement group'],c:0,e:'Partition group cung cấp số partition để replicate có nhận biết topology.'},
+    {q:'Một ứng dụng mất nhiều thời gian nạp dữ liệu vào bộ nhớ khi khởi động. Công ty muốn nó tiếp tục nhanh sau khi bị dừng.',o:['Stop rồi start instance','Dùng EC2 hibernation','Dùng loại instance lớn hơn','Dùng instance store volume'],c:1,e:'Hibernate lưu RAM vào EBS root đã mã hóa và khôi phục nó.'},
+    {q:'Public IP của một instance đổi mỗi lần nó được stop rồi start. IP đó phải giữ nguyên.',o:['Dùng private IP','Gắn một Elastic IP','Bật termination protection','Dùng IMDSv2'],c:1,e:'Public IP tự gán bị giải phóng khi stop. Elastic IP thì ở lại.'},
+    {q:'Các instance trong private subnet cần lấy instance ID và credential của IAM role, đồng thời phải chống tấn công SSRF.',o:['Hard-code giá trị trong user data','Bắt buộc IMDSv2 trên các instance','Lưu credential trong S3','Dùng EC2 Instance Connect'],c:1,e:'IMDSv2 dùng session token, chặn được các request SSRF đơn giản.'},
+    {q:'Một Auto Scaling group phải giữ CPU trung bình của các instance ở 60%.',o:['Simple scaling','Target tracking scaling','Scheduled scaling','Step scaling với một step'],c:1,e:'"Giữ ở X" = target tracking.'},
+    {q:'Lưu lượng tăng mỗi ngày làm việc lúc 9:00 và giảm lúc 18:00. Instance phải sẵn sàng trước 9:00.',o:['Chỉ target tracking','Scheduled scaling action','Simple scaling','Instance lớn hơn'],c:1,e:'Thời điểm cố định, đã biết = scheduled scaling. Predictive scaling cũng hợp với các mẫu đã học được.'},
+    {q:'Các instance phía sau ALB qua được EC2 status check nhưng ứng dụng đang lỗi. ASG không thay thế chúng.',o:['Bật ELB health check trên Auto Scaling group','Bật detailed monitoring','Tăng cooldown','Dùng Spread placement group'],c:0,e:'Mặc định ASG chỉ dùng EC2 status check.'},
+    {q:'Một ASG phải chạy script sao lưu log trước khi một instance bị terminate.',o:['User data','Một lifecycle hook khi terminate','Cooldown dài hơn','Termination protection'],c:1,e:'Lifecycle hook tạm dừng instance ở Terminating:Wait.'},
+    {q:'Một web app cần gửi request /api tới một nhóm instance và /images tới nhóm khác, qua một endpoint duy nhất.',o:['Network Load Balancer','Application Load Balancer với rule theo path','Gateway Load Balancer','Classic Load Balancer'],c:1,e:'Định tuyến path ở layer 7 là tính năng của ALB.'},
+    {q:'Một ứng dụng TCP cần hiệu năng cực cao và địa chỉ IP tĩnh để đối tác đưa vào allowlist.',o:['ALB','NLB với Elastic IP','CloudFront','Classic Load Balancer'],c:1,e:'NLB cho một IP tĩnh (hoặc EIP) mỗi AZ. ALB không có IP tĩnh.'},
+    {q:'Một công ty phải định tuyến toàn bộ lưu lượng VPC qua một đội appliance firewall của bên thứ ba có thể scale.',o:['Gateway Load Balancer','Application Load Balancer','NAT gateway','Network ACL'],c:0,e:'GWLB + GENEVE được xây cho các đội appliance inline.'},
+    {q:'Backend phía sau ALB thấy IP của load balancer thay vì IP của client.',o:['Bật cross-zone load balancing','Đọc header X-Forwarded-For','Dùng sticky session','Chuyển sang IMDSv2'],c:1,e:'ALB truyền IP của client trong X-Forwarded-For.'},
+    {q:'Khi scale-in, người dùng gặp lỗi vì các instance bị gỡ trong lúc đang xử lý request.',o:['Bật deregistration delay (connection draining)','Tắt health check','Dùng Spot Instances','Giảm max size'],c:0,e:'Deregistration delay cho các request đang xử lý hoàn tất (mặc định 300 s).'}
+  ];
+  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Bạn đã sẵn sàng cho phần EC2.':pct>=65?'Gần đạt. Nhắm 75–80%. Làm lại các câu sai.':'Xem lại các bài học rồi làm lại.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Làm lại bài thi</button></div>`;
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+    const s=Q[qi];
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* cheat */
+  const C=[
+    ['CPU-intensive','Họ C'],['In-memory / RAM lớn','Họ R hoặc X'],['IOPS local cao','Họ I'],['GPU / huấn luyện ML','Họ P (hoặc Trn)'],['Đột biến, phần lớn rảnh','Họ T (burstable)'],
+    ['Cùng AMI ở Region khác','Copy AMI'],['Boot chậm vì user data','Bake golden AMI'],['Thông tin instance, an toàn','IMDSv2'],['Resume nhanh kèm trạng thái RAM','Hibernate'],['IP public cố định','Elastic IP'],
+    ['Ổn định 24/7, dài hạn','Reserved Instances / EC2 Instance SP (tới 72%)'],['Linh hoạt họ/Region + Fargate/Lambda','Compute Savings Plan (tới 66%)'],['Chịu gián đoạn, rẻ nhất','Spot (tới 90%)'],['Ngắn hạn, khó đoán','On-Demand'],['BYOL theo core/socket','Dedicated Host'],['Không dùng chung phần cứng','Dedicated Instances'],['Dung lượng trong một AZ, không kỳ hạn','On-Demand Capacity Reservation'],
+    ['HPC, độ trễ thấp nhất','Cluster placement + EFA'],['Vài instance quan trọng, cô lập lỗi','Spread placement (7/AZ)'],['Kafka / HDFS / Cassandra','Partition placement'],
+    ['Giữ metric ở một giá trị','Target tracking'],['Thời điểm đã biết','Scheduled scaling'],['Mẫu lặp lại, scale trước','Predictive scaling'],['Thay instance mà app không khỏe','ELB health check trên ASG'],['Script trước khi launch/terminate','Lifecycle hook'],['On-Demand + Spot trong một group','Mixed instances policy'],
+    ['Định tuyến HTTP theo path/host','ALB'],['TCP/UDP, IP tĩnh, tốc độ cực cao','NLB'],['Appliance bên thứ ba inline','GWLB'],['IP client phía sau ALB','X-Forwarded-For'],['Hoàn tất request trước khi gỡ','Deregistration delay'],['AZ không đều nhau','Cross-zone load balancing'],['Nhiều chứng chỉ trên một listener','SNI'],['IP tĩnh cho ALB','Đặt Global Accelerator phía trước']
+  ];
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA Networking Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive consoles inside lessons. Same system as the IAM and Security playbooks. */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:10px}
+h3{font-size:1.2rem;font-weight:700}
+.hint{font-size:.85rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c h3{font-size:1.05rem}
+.c p,.c li{font-size:.9rem}
+.c ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.c .kw{font-size:.82rem;color:var(--accent);font-weight:500}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.tag.amb{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+tr.hi td{background:var(--accent-soft)}
+td.y{color:var(--allow);font-weight:600} td.n{color:var(--deny);font-weight:600}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:r}
+.steps li{counter-increment:r;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(r);font-family:var(--f-display);font-weight:800;font-size:1.05rem;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:#fff}
+.steps li div{padding-top:4px}
+
+/* CIDR calculator */
+.calc{display:grid;gap:14px}
+.calc .ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.calc input[type=range]{flex:1;min-width:180px;accent-color:var(--accent)}
+.cidr{font-family:var(--f-mono);font-size:1.5rem;font-weight:500}
+.cidr b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.stat .v{font-family:var(--f-display);font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .k{font-size:.78rem;color:var(--muted)}
+.reserved{display:grid;gap:4px;font-size:.88rem}
+.reserved div{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr);gap:12px;padding:6px 10px;border-radius:6px;background:var(--bg)}
+.reserved code{color:var(--deny)}
+
+/* segmented + picks */
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
+.pick{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.86rem;text-align:left}
+.pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.say{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+
+/* route sim */
+.tg{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tg .t{font-size:.88rem;font-weight:500}
+.rsim{display:grid;gap:12px}
+.rsim .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+tr.match td{background:var(--amber-soft)}
+tr.win td{background:var(--allow-soft)}
+tr.win td:first-child{box-shadow:inset 3px 0 0 var(--allow)}
+.mt{font-size:.78rem;font-weight:600;white-space:nowrap}
+.verdict{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r)}
+.verdict .big{font-family:var(--f-display);font-size:1.3rem;font-weight:800;white-space:nowrap}
+.verdict.allow{background:var(--allow-soft);color:var(--allow)}
+.verdict.deny{background:var(--deny-soft);color:var(--deny)}
+.verdict .why{color:var(--ink);font-size:.9rem}
+
+/* mesh */
+.mesh{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mesh figure{margin:0;display:grid;gap:6px;justify-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.mesh svg{width:100%;max-width:260px;height:auto}
+.mesh figcaption{font-size:.9rem;text-align:center}
+.mesh figcaption b{font-family:var(--f-display);font-size:1.4rem;display:block;font-variant-numeric:tabular-nums}
+.edge{stroke:var(--muted);stroke-width:1;opacity:.55}
+.spoke{stroke:var(--accent);stroke-width:1.6}
+.node{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.hub{fill:var(--accent)}
+.hubt{fill:#fff;font:700 11px var(--f-body)}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.08rem;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.svc button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:.88rem;font-weight:500;text-align:left}
+.svc button:hover:not(:disabled){border-color:var(--accent)}
+.svc button.right{border-color:var(--allow);background:var(--allow-soft)}
+.svc button.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.svc button:disabled{cursor:default}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+.cheat{display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Networking <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="networking.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · VPC, hybrid, Route 53, CloudFront, Global Accelerator</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 VPC BASICS -->
+<section class="lesson" data-id="vpc" data-name="VPC cơ bản">
+  <div class="eyebrow">Bài 1 · 10 phút</div>
+  <h2>VPC là mạng riêng của bạn bên trong AWS</h2>
+  <p class="lede">Bạn chọn một dải IP, chia nó thành các subnet, và quyết định traffic được đi đâu bằng route table.</p>
+
+  <div class="cards">
+    <div class="c"><header><h3>VPC</h3><span class="tag">một Region</span></header><p>Nằm trong một Region, trải trên mọi AZ của nó. Kích thước IPv4 từ <code>/16</code> (65.536 IP) tới <code>/28</code> (16 IP). Có thể thêm CIDR block sau này.</p></div>
+    <div class="c"><header><h3>Subnet</h3><span class="tag">một AZ</span></header><p>Một lát của dải VPC, nằm trong <b>đúng một AZ</b>. Để có high availability, dùng subnet ở ít nhất 2 AZ.</p></div>
+    <div class="c"><header><h3>Route table</h3><span class="tag">tấm bản đồ</span></header><p>Mỗi subnet dùng một route table. Mọi table đều có một route <code>local</code> để các subnet trong VPC thấy được nhau.</p></div>
+    <div class="c"><header><h3>Internet gateway (IGW)</h3><span class="tag ok">highly available</span></header><p>Một cái mỗi VPC. Cho traffic vào và ra internet. AWS tự scale; không có giới hạn băng thông để quản lý.</p></div>
+  </div>
+
+  <div class="remember"><b>Điều gì làm một subnet thành "public"?</b> Chỉ một thứ: route table của nó có <code>0.0.0.0/0 → igw-…</code>. Instance cũng cần một public IPv4 hoặc Elastic IP để truy cập được.</div>
+
+  <h3>Công cụ tính CIDR</h3>
+  <div class="box calc">
+    <div class="ctrl"><span class="cidr" id="cidrTxt"></span><input type="range" id="cidrR" min="16" max="28" value="24" aria-label="Độ dài prefix"></div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="cTotal"></div><div class="k">Tổng số địa chỉ</div></div>
+      <div class="stat"><div class="v" id="cUse"></div><div class="k">Dùng được trong AWS (trừ 5)</div></div>
+      <div class="stat"><div class="v" id="cFit"></div><div class="k">Số lượng nằm vừa trong VPC 10.0.0.0/16</div></div>
+    </div>
+    <div class="reserved" id="cRes"></div>
+    <p class="hint">Số prefix càng nhỏ = mạng càng lớn. Mỗi bước lên là giảm một nửa kích thước. Câu hay thi: một <code>/24</code> có 251 địa chỉ dùng được.</p>
+  </div>
+
+  <h3>Các khối xây dựng khác</h3>
+  <div class="cards">
+    <div class="c"><h3>ENI</h3><p>Elastic Network Interface: một card mạng ảo có private IP, MAC, security group. Có thể chuyển sang instance khác trong cùng AZ.</p></div>
+    <div class="c"><h3>Elastic IP</h3><p>Một public IPv4 tĩnh bạn sở hữu cho tới khi release. Mọi public IPv4 đều bị tính phí theo giờ.</p></div>
+    <div class="c"><h3>Default VPC</h3><p>Một cái mỗi Region, dựng sẵn: <code>/16</code>, một subnet public <code>/20</code> ở mỗi AZ, một IGW.</p></div>
+    <div class="c"><h3>Cài đặt DNS</h3><p><code>enableDnsSupport</code> và <code>enableDnsHostnames</code> phải bật thì private hosted zone và interface endpoint mới hoạt động.</p></div>
+    <div class="c"><h3>IPv6</h3><p>Mọi địa chỉ IPv6 đều là public và duy nhất toàn cầu. VPC được một /56, subnet được /64.</p></div>
+    <div class="c"><h3>Flow Logs</h3><p>Ghi metadata traffic được chấp nhận/bị từ chối cho một VPC, subnet hoặc ENI. Gửi tới CloudWatch Logs, S3 hoặc Firehose.</p></div>
+  </div>
+</section>
+
+<!-- 2 ROUTING & NAT -->
+<section class="lesson" data-id="routing" data-name="Routing & NAT">
+  <div class="eyebrow">Bài 2 · 12 phút</div>
+  <h2>Một gói tin tìm đường như thế nào</h2>
+  <p class="lede">Route table chọn route khớp <b>cụ thể nhất</b> (longest prefix). Hãy thử bên dưới.</p>
+
+  <div class="box rsim">
+    <div class="row">
+      <div class="tg"><span class="t">Loại subnet</span><div class="seg" data-k="sub"><button type="button">Private</button><button type="button">Public</button></div></div>
+      <div class="tg"><span class="t">Có S3 gateway endpoint trong route table không?</span><div class="seg" data-k="vpce"><button type="button">Có</button><button type="button">Không</button></div></div>
+    </div>
+    <div class="tg"><span class="t">Gửi một gói tin tới…</span><div class="seg" data-k="dst" id="dstSeg"></div></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Đích</th><th>Target</th><th>Ý nghĩa</th><th></th></tr></thead>
+      <tbody id="rtBody"></tbody>
+    </table></div>
+    <div class="verdict" id="rtVerdict"></div>
+  </div>
+
+  <h3>Đưa private instance ra internet</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>NAT gateway</th><th>NAT instance</th></tr></thead>
+    <tbody>
+      <tr><td>Ai quản lý</td><td>AWS</td><td>Bạn (một EC2 instance)</td></tr>
+      <tr><td>Nằm ở đâu</td><td>Public subnet, kèm Elastic IP</td><td>Public subnet, kèm public IP</td></tr>
+      <tr><td>Availability</td><td>Bền vững trong một AZ → <b>một cái mỗi AZ</b> để có HA</td><td>Một instance đơn, bạn tự dựng failover</td></tr>
+      <tr><td>Băng thông</td><td>Tự scale (tới 100 Gbps)</td><td>Phụ thuộc kích thước instance</td></tr>
+      <tr><td>Security group</td><td class="n">Không (dùng NACL)</td><td class="y">Có</td></tr>
+      <tr><td>Thiết lập đặc biệt</td><td>—</td><td>Tắt source/destination check</td></tr>
+      <tr><td>Đề thi</td><td>Đáp án đúng mặc định</td><td>Chỉ cho "rẻ nhất, nhỏ, có thể làm luôn bastion"</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cards">
+    <div class="c"><h3>Egress-only internet gateway</h3><p>Chỉ IPv6. Cho phép outbound ra internet, chặn inbound từ internet. Là phiên bản IPv6 của NAT gateway.</p></div>
+    <div class="c"><h3>Bastion host</h3><p>Một EC2 ở public subnet để bạn SSH vào, rồi nhảy tới các private instance. Đáp án hiện đại: dùng Session Manager.</p></div>
+    <div class="c"><h3>VPC endpoint</h3><p><b>Gateway</b> (S3, DynamoDB): miễn phí, một mục trong route table. <b>Interface</b> (PrivateLink): một ENI có private IP, đa số dịch vụ, tính phí. Cả hai giữ traffic khỏi internet và tránh chi phí NAT.</p></div>
+  </div>
+  <div class="remember"><b>Bẫy chi phí:</b> private instance kéo nhiều dữ liệu từ S3 qua NAT gateway sẽ trả phí xử lý dữ liệu của NAT. Hãy thêm S3 gateway endpoint: miễn phí, và route cụ thể hơn sẽ thắng.</div>
+</section>
+
+<!-- 3 VPC TO VPC -->
+<section class="lesson" data-id="connect" data-name="VPC tới VPC">
+  <div class="eyebrow">Bài 3 · 10 phút</div>
+  <h2>Kết nối các VPC với nhau</h2>
+  <p class="lede">Ba công cụ: peering cho vài VPC, Transit Gateway cho nhiều VPC, PrivateLink để chia sẻ một dịch vụ.</p>
+
+  <h3>Mesh peering so với hub Transit Gateway</h3>
+  <div class="box calc">
+    <div class="ctrl"><span class="cidr"><b id="mN">6</b> VPC</span><input type="range" id="meshR" min="2" max="20" value="6" aria-label="Số lượng VPC"></div>
+    <div class="mesh">
+      <figure><svg id="svgMesh" viewBox="0 0 260 260" role="img" aria-label="Full mesh các kết nối peering"></svg><figcaption><b id="mPeer"></b>kết nối peering (full mesh)</figcaption></figure>
+      <figure><svg id="svgHub" viewBox="0 0 260 260" role="img" aria-label="Transit gateway hub and spoke"></svg><figcaption><b id="mTgw"></b>attachment Transit Gateway</figcaption></figure>
+    </div>
+    <p class="hint">Full mesh = n × (n − 1) ÷ 2 kết nối, và route table của mọi VPC phải liệt kê mọi VPC khác. Hub chỉ cần một attachment cho mỗi VPC.</p>
+  </div>
+
+  <div class="cards">
+    <div class="c"><header><h3>VPC peering</h3><span class="tag">1-1</span></header><ul><li><b>Không transitive</b>: A↔B và B↔C không cho A↔C</li><li>Không được trùng CIDR</li><li>Hoạt động xuyên tài khoản và Region</li><li>Không dùng được IGW, NAT hay VPN của bên kia ("không có edge-to-edge routing")</li><li>Không tốn phí theo giờ; trả phí truyền dữ liệu</li><li>Cập nhật route table ở cả hai phía</li></ul></div>
+    <div class="c"><header><h3>Transit Gateway</h3><span class="tag ok">hub</span></header><ul><li>Hub theo Region, routing <b>transitive</b></li><li>Gắn VPC, Site-to-Site VPN, Direct Connect (qua DX gateway)</li><li>Có route table riêng → tách prod và dev</li><li>Peer TGW xuyên Region</li><li>ECMP trên nhiều VPN tunnel để tăng băng thông</li><li>Chia sẻ xuyên tài khoản bằng AWS RAM</li></ul></div>
+    <div class="c"><header><h3>PrivateLink</h3><span class="tag amb">một dịch vụ</span></header><ul><li>Provider: dịch vụ đặt sau một NLB → endpoint service</li><li>Consumer: interface endpoint trong VPC của họ</li><li>Chỉ một chiều, consumer → dịch vụ</li><li><b>Trùng CIDR vẫn được</b></li><li>Điển hình: SaaS cho hàng trăm VPC khách hàng</li></ul></div>
+    <div class="c"><header><h3>VPC sharing</h3><span class="tag">RAM</span></header><p>Một tài khoản sở hữu VPC và chia sẻ subnet cho các tài khoản khác trong Organization. Họ launch tài nguyên vào các subnet dùng chung. Ít VPC phải quản lý hơn.</p></div>
+  </div>
+</section>
+
+<!-- 4 HYBRID -->
+<section class="lesson" data-id="hybrid" data-name="Hybrid: VPN & DX">
+  <div class="eyebrow">Bài 4 · 12 phút</div>
+  <h2>Kết nối data center của bạn với AWS</h2>
+  <p class="lede">VPN = thiết lập nhanh, qua internet, được mã hóa. Direct Connect = một đường cáp riêng, ổn định, thiết lập chậm.</p>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Site-to-Site VPN</th><th>Direct Connect (DX)</th></tr></thead>
+    <tbody>
+      <tr><td>Đường đi</td><td>Qua internet công cộng</td><td>Đường riêng chuyên dụng tới một DX location của AWS</td></tr>
+      <tr><td>Mã hóa</td><td class="y">Có, IPsec</td><td class="n">Mặc định không (thêm VPN hoặc MACsec)</td></tr>
+      <tr><td>Thời gian thiết lập</td><td>Vài phút tới vài giờ</td><td>Vài tuần (thường hơn một tháng)</td></tr>
+      <tr><td>Tốc độ</td><td>Tới 1,25 Gbps mỗi tunnel</td><td>Dedicated 1 / 10 / 100 Gbps (và 400); hosted từ 50 Mbps</td></tr>
+      <tr><td>Độ trễ</td><td>Thay đổi theo internet</td><td>Ổn định, dự đoán được</td></tr>
+      <tr><td>Chi phí</td><td>Thấp</td><td>Cao hơn; truyền dữ liệu ra rẻ hơn khi khối lượng lớn</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid2">
+    <div class="box" style="display:grid;gap:10px"><h3>Các phần của VPN</h3>
+      <ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:.92rem">
+        <li><b>Customer gateway</b>: router on-prem của bạn (AWS cần public IP của nó)</li>
+        <li><b>Virtual private gateway</b> trên một VPC, hoặc một <b>Transit Gateway</b></li>
+        <li>Luôn có <b>2 tunnel</b> tới hai endpoint AWS để dự phòng</li>
+        <li>Static route hoặc BGP động</li>
+        <li><b>Accelerated VPN</b>: đi qua Global Accelerator tới AWS (chỉ TGW)</li>
+      </ul>
+    </div>
+    <div class="box" style="display:grid;gap:10px"><h3>Các phần của Direct Connect</h3>
+      <ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:.92rem">
+        <li><b>Private VIF</b>: tới các VPC (qua VGW hoặc DX gateway)</li>
+        <li><b>Public VIF</b>: tới các dịch vụ AWS công cộng như S3, qua DX</li>
+        <li><b>Transit VIF</b>: tới Transit Gateway qua một DX gateway</li>
+        <li><b>DX gateway</b>: một DX tới các VPC ở nhiều Region</li>
+        <li><b>LAG</b>: gộp nhiều đường thành một</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Đáp án hybrid nào?</h3>
+  <div class="picks" id="hyPicks"></div>
+  <p class="say" id="hySay"></p>
+
+  <div class="cards">
+    <div class="c"><h3>Client VPN</h3><p>Từng người dùng trên laptop kết nối vào VPC (dựa trên OpenVPN). Không dành cho cả văn phòng.</p></div>
+    <div class="c"><h3>VPN CloudHub</h3><p>Nhiều chi nhánh có VPN tới cùng một VGW có thể liên lạc với nhau qua AWS. Hub and spoke, qua internet.</p></div>
+    <div class="c"><h3>DX resiliency</h3><p>High: 2 kết nối ở 2 DX location. Maximum: 2 kết nối ở mỗi trong 2 location, trên các thiết bị riêng biệt.</p></div>
+  </div>
+</section>
+
+<!-- 5 ROUTE 53 -->
+<section class="lesson" data-id="dns" data-name="Route 53">
+  <div class="eyebrow">Bài 5 · 12 phút</div>
+  <h2>Route 53: DNS và điều hướng traffic</h2>
+  <p class="lede">Đổi tên thành IP. Routing policy quyết định <i>IP nào</i> mỗi người dùng nhận được.</p>
+
+  <div class="cards">
+    <div class="c"><h3>Hosted zone</h3><p><b>Public</b>: trả lời cho internet. <b>Private</b>: chỉ trả lời bên trong các VPC bạn liên kết.</p></div>
+    <div class="c"><h3>Loại record</h3><p><code>A</code> IPv4 · <code>AAAA</code> IPv6 · <code>CNAME</code> tên → tên · <code>NS</code> name server · <code>MX</code> mail · <code>TXT</code> văn bản</p></div>
+    <div class="c"><h3>TTL</h3><p>Resolver cache một câu trả lời trong bao lâu. Hạ xuống trước khi migration để thay đổi lan nhanh.</p></div>
+  </div>
+
+  <h3>Alias so với CNAME</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Alias</th><th>CNAME</th></tr></thead>
+    <tbody>
+      <tr><td>Zone apex (<code>example.com</code>)</td><td class="y">Có</td><td class="n">Không, chỉ subdomain</td></tr>
+      <tr><td>Trỏ tới</td><td>Tài nguyên AWS: ELB, CloudFront, S3 website, API Gateway, Global Accelerator, một record khác trong zone</td><td>Hostname bất kỳ</td></tr>
+      <tr><td>Chi phí truy vấn</td><td>Miễn phí với đích AWS</td><td>Bị tính phí</td></tr>
+      <tr><td>Không trỏ được tới</td><td>Tên DNS của EC2</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Routing policy</h3>
+  <p class="prose">Chọn một yêu cầu. Policy đúng sẽ sáng lên.</p>
+  <div class="picks" id="r53Picks"></div>
+  <div class="tablewrap"><table id="r53t">
+    <thead><tr><th>Policy</th><th>Làm gì</th><th>Health check</th></tr></thead>
+    <tbody>
+      <tr data-o="simple"><td>Simple</td><td>Một record; nhiều giá trị trả về theo thứ tự ngẫu nhiên</td><td class="n">Không</td></tr>
+      <tr data-o="weighted"><td>Weighted</td><td>Chia traffic theo phần trăm (ví dụ 90 / 10)</td><td class="y">Có</td></tr>
+      <tr data-o="latency"><td>Latency</td><td>Gửi người dùng tới Region có độ trễ thấp nhất với họ</td><td class="y">Có</td></tr>
+      <tr data-o="failover"><td>Failover</td><td>Active-passive: primary khi còn khỏe, nếu không thì secondary</td><td class="y">Bắt buộc ở primary</td></tr>
+      <tr data-o="geolocation"><td>Geolocation</td><td>Theo châu lục, quốc gia hoặc bang Hoa Kỳ của người dùng. Cần một default record</td><td class="y">Có</td></tr>
+      <tr data-o="geoproximity"><td>Geoproximity</td><td>Theo khoảng cách tới tài nguyên; một <b>bias</b> mở rộng hoặc thu hẹp một vùng</td><td class="y">Có</td></tr>
+      <tr data-o="multivalue"><td>Multivalue answer</td><td>Trả về tới 8 record khỏe; client chọn một</td><td class="y">Có</td></tr>
+      <tr data-o="ip"><td>IP-based</td><td>Theo dải IP của client (ví dụ một ISP cụ thể)</td><td class="y">Có</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say" id="r53Say"></p>
+
+  <div class="cards">
+    <div class="c"><h3>Health check</h3><p>Kiểm tra một endpoint (HTTP/HTTPS/TCP), các health check khác (calculated), hoặc một CloudWatch alarm. Bộ kiểm tra chạy trên internet, nên với <b>tài nguyên private hãy dùng CloudWatch alarm</b>.</p></div>
+    <div class="c"><h3>Resolver: DNS hybrid</h3><p><b>Inbound endpoint</b>: server on-prem phân giải tên private của AWS. <b>Outbound endpoint</b> + forwarding rule: tài nguyên AWS phân giải tên on-prem.</p></div>
+    <div class="c"><h3>Registrar ≠ DNS host</h3><p>Bạn có thể mua domain ở nơi khác và host DNS trên Route 53: trỏ name server của registrar tới các NS record của hosted zone.</p></div>
+  </div>
+</section>
+
+<!-- 6 EDGE -->
+<section class="lesson" data-id="edge" data-name="CloudFront & GA">
+  <div class="eyebrow">Bài 6 · 12 phút</div>
+  <h2>Tiến gần tới người dùng toàn cầu</h2>
+  <p class="lede">CloudFront cache nội dung ở edge. Global Accelerator đưa người dùng lên backbone của AWS nhanh, không cache.</p>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>CloudFront</th><th>Global Accelerator</th></tr></thead>
+    <tbody>
+      <tr><td>Là gì</td><td>CDN: cache ở các edge location</td><td>Bộ tăng tốc mạng: 2 anycast IP tĩnh</td></tr>
+      <tr><td>Giao thức</td><td>HTTP / HTTPS / WebSocket</td><td><b>TCP và UDP</b>, ứng dụng bất kỳ</td></tr>
+      <tr><td>Caching</td><td class="y">Có</td><td class="n">Không</td></tr>
+      <tr><td>IP tĩnh</td><td class="n">Không</td><td class="y">Có, 2 IP cố định</td></tr>
+      <tr><td>Endpoint</td><td>S3, ALB, EC2, origin HTTP bất kỳ, VPC origin</td><td>ALB, NLB, EC2, Elastic IP ở một hoặc nhiều Region</td></tr>
+      <tr><td>Failover</td><td>Origin group (origin primary/secondary)</td><td>Health check, failover cấp Region dưới một phút</td></tr>
+      <tr><td>Từ khóa trong đề</td><td>"nội dung tĩnh", "cache", "giảm tải origin", "video"</td><td>"game", "UDP", "VoIP", "IoT", "IP tĩnh", "allowlist"</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Chi tiết về CloudFront</h3>
+  <div class="cards">
+    <div class="c"><h3>Cache behavior</h3><p>Quy tắc khác nhau theo đường dẫn: <code>/images/*</code> tới S3 với TTL dài, <code>/api/*</code> tới ALB không cache.</p></div>
+    <div class="c"><h3>Invalidation</h3><p>Xóa file khỏi cache trước khi TTL hết. Thói quen rẻ hơn: đặt tên file có version (<code>app.v2.js</code>).</p></div>
+    <div class="c"><h3>Bảo vệ origin</h3><p>S3: Origin Access Control (OAC). ALB: custom header bí mật hoặc prefix list của CloudFront. Chứng chỉ HTTPS từ ACM ở us-east-1.</p></div>
+    <div class="c"><h3>Code ở edge</h3><p><b>CloudFront Functions</b>: JS nhỏ, chỉ viewer request/response, dưới mili-giây, rẻ nhất (header, redirect). <b>Lambda@Edge</b>: Node/Python, cả 4 sự kiện, chạy lâu hơn, gọi mạng được.</p></div>
+    <div class="c"><h3>Kiểm soát truy cập</h3><p>Signed URL (một file) hoặc signed cookie (nhiều file). Geo restriction theo quốc gia.</p></div>
+    <div class="c"><h3>Price class</h3><p>Dùng ít edge location hơn để giảm chi phí (ví dụ chỉ Bắc Mỹ và châu Âu).</p></div>
+  </div>
+
+  <div class="cards">
+    <div class="c"><h3>S3 Transfer Acceleration</h3><p><b>Upload</b> đường xa nhanh hơn lên một S3 bucket qua các edge location. Khác với CloudFront (phân phối).</p></div>
+    <div class="c"><h3>Edge location so với Region</h3><p>Hàng trăm edge location trên thế giới phục vụ CloudFront, Route 53 và Global Accelerator. Tài nguyên của bạn vẫn nằm trong các Region.</p></div>
+  </div>
+</section>
+
+<!-- 7 PRACTICE -->
+<section class="lesson" data-id="practice" data-name="Chọn công cụ">
+  <div class="eyebrow">Bài 7 · trò chơi</div>
+  <h2>Chọn công cụ networking</h2>
+  <p class="lede">14 tình huống. Tìm từ khóa, chọn dịch vụ.</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 8 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 8 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA về networking</h2>
+  <p class="lede">18 câu theo phong cách đề thi thật.</p>
+  <div class="card" id="quizBox"></div>
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store={
+    get(k,d){try{const v=localStorage.getItem('netpb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('netpb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=n=>n.toLocaleString('en-US');
+
+  /* tabs */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;rail.appendChild(li)});
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur)});
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+(next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab','vpc'));
+
+  /* IP helpers */
+  const ip2i=ip=>ip.split('.').reduce((a,o)=>a*256+(+o),0);
+  const i2ip=n=>[24,16,8,0].map(s=>Math.floor(n/2**s)%256).join('.');
+  const inCidr=(ip,c)=>{const [b,p]=c.split('/');const size=2**(32-p);return Math.floor(ip2i(ip)/size)===Math.floor(ip2i(b)/size)};
+
+  /* 1 CIDR */
+  function cidr(){
+    const p=+$('#cidrR').value,total=2**(32-p),base=ip2i('10.0.0.0'),last=base+total-1;
+    $('#cidrTxt').innerHTML=`10.0.0.0<b>/${p}</b>`;
+    $('#cTotal').textContent=fmt(total);
+    $('#cUse').textContent=fmt(total-5);
+    $('#cFit').textContent=fmt(2**(p-16))+(p===16?' (cả VPC)':'');
+    const R=[[base,'Network address'],[base+1,'Router của VPC'],[base+2,'Amazon DNS'],[base+3,'Dành cho tương lai'],[last,'Broadcast (không hỗ trợ, vẫn bị giữ chỗ)']];
+    $('#cRes').innerHTML='<span class="hint">AWS giữ chỗ trong subnet này:</span>'+R.map(r=>`<div><code>${i2ip(r[0])}</code><span>${r[1]}</span></div>`).join('')+`<div><code style="color:var(--allow)">${i2ip(base+4)} – ${i2ip(last-1)}</code><span>Dành cho bạn dùng</span></div>`;
+  }
+  $('#cidrR').addEventListener('input',cidr);cidr();
+
+  /* 2 route sim */
+  /* rs.sub: 'Private'/'Public' (giữ tiếng Anh); rs.vpce: 'Có'/'Không' */
+  const DST=[
+    ['10.0.2.15','App server, subnet khác'],
+    ['8.8.8.8','Internet công cộng'],
+    ['52.95.130.10','Amazon S3 (cùng Region)'],
+    ['172.16.4.9','VPC B (đã peer)'],
+    ['192.168.10.5','Văn phòng on-prem (VPN)'],
+    ['10.50.3.3','VPC C (chỉ peer với B)']
+  ];
+  const rs={sub:'Private',vpce:'Có',dst:0};
+  $('#dstSeg').innerHTML=DST.map((d,i)=>`<button type="button" data-i="${i}">${d[1]}</button>`).join('');
+  function routes(){
+    const r=[['10.0.0.0/16','local','Bên trong VPC này']];
+    r.push(['172.16.0.0/16','pcx-0b12 (peering)','VPC B']);
+    r.push(['192.168.0.0/16','vgw-07aa (VPN)','Mạng on-prem']);
+    if(rs.vpce==='Có')r.push(['pl-s3 (52.95.128.0/21…)','vpce-0s3 (gateway endpoint)','Dải IP của S3, qua prefix list']);
+    r.push(['0.0.0.0/0',rs.sub==='Public'?'igw-01 (internet gateway)':'nat-0a1 (NAT gateway)','Mọi thứ còn lại']);
+    return r;
+  }
+  function rsim(){
+    document.querySelectorAll('.rsim .seg').forEach(s=>{const k=s.dataset.k;s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',k==='dst'?(+b.dataset.i===rs.dst):b.textContent===rs[k]))});
+    const [ip,label]=DST[rs.dst];
+    const R=routes().map(x=>{const c=x[0].startsWith('pl-')?'52.95.128.0/21':x[0];return {x,c,len:+c.split('/')[1],m:inCidr(ip,c)}});
+    const best=R.filter(r=>r.m).sort((a,b)=>b.len-a.len)[0];
+    $('#rtBody').innerHTML=R.map(r=>`<tr class="${r===best?'win':r.m?'match':''}"><td><code>${esc(r.x[0])}</code></td><td><code>${esc(r.x[1])}</code></td><td>${r.x[2]}</td><td class="mt">${r===best?'✓ được chọn /'+r.len:r.m?'khớp /'+r.len:''}</td></tr>`).join('');
+    const t=best.x[1];let ok=true,why='';
+    if(t==='local')why='Route local /16 khớp. Các subnet trong một VPC luôn thấy được nhau.';
+    else if(t.startsWith('pcx'))why='Route peering /16 cụ thể hơn 0.0.0.0/0, nên traffic đi qua kết nối peering.';
+    else if(t.startsWith('vgw'))why='Khớp route on-prem. Traffic đi qua VPN tunnel.';
+    else if(t.startsWith('vpce'))why='Prefix list của S3 (/21) cụ thể hơn 0.0.0.0/0. Traffic đi riêng tư qua gateway endpoint, không tốn phí NAT.';
+    else if(rs.dst===5){ok=false;why='Không có route cho VPC C. Nó rơi vào 0.0.0.0/0 và bị drop, vì IP private không route được trên internet. Peering không transitive: hãy peer trực tiếp với C hoặc dùng Transit Gateway.'}
+    else if(t.startsWith('igw'))why=rs.dst===2?'Không có endpoint, nên traffic S3 đi ra qua internet gateway. Vẫn chạy, nhưng qua đường công cộng.':'Subnet public: đi ra qua internet gateway. Instance cần một public IP.';
+    else why=rs.dst===2?'Không có endpoint, nên traffic S3 đi qua NAT gateway. Vẫn chạy nhưng bạn trả phí xử lý dữ liệu của NAT theo GB.':'Subnet private: đi ra qua NAT gateway. Phản hồi quay về được; internet không thể chủ động mở kết nối vào.';
+    const v=$('#rtVerdict');v.className='verdict '+(ok?'allow':'deny');
+    v.innerHTML=`<span class="big">${ok?'ĐÃ GỬI TỚI':'BỊ DROP'}</span><span class="why"><b>${ip}</b> · ${why}</span>`;
+  }
+  document.querySelector('.rsim').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.dataset.k;rs[k]=k==='dst'?+b.dataset.i:b.textContent;rsim()});
+  rsim();
+
+  /* 3 mesh */
+  function mesh(){
+    const n=+$('#meshR').value,cx=130,cy=130,R=105,ns=n>12?6:9;
+    const pts=[...Array(n)].map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+    let e='';for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)e+=`<line class="edge" x1="${pts[i][0].toFixed(1)}" y1="${pts[i][1].toFixed(1)}" x2="${pts[j][0].toFixed(1)}" y2="${pts[j][1].toFixed(1)}"/>`;
+    const nodes=pts.map(p=>`<circle class="node" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${ns}"/>`).join('');
+    $('#svgMesh').innerHTML=e+nodes;
+    $('#svgHub').innerHTML=pts.map(p=>`<line class="spoke" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`).join('')+`<circle class="hub" cx="${cx}" cy="${cy}" r="22"/><text class="hubt" x="${cx}" y="${cy+4}" text-anchor="middle">TGW</text>`+nodes;
+    $('#mN').textContent=n;$('#mPeer').textContent=fmt(n*(n-1)/2);$('#mTgw').textContent=n;
+  }
+  $('#meshR').addEventListener('input',mesh);mesh();
+
+  /* picks helper */
+  function picker(boxSel,saySel,items,tableSel){
+    const box=$(boxSel);
+    box.innerHTML=items.map((p,i)=>`<button type="button" class="pick" data-i="${i}" aria-pressed="false">${p[0]}</button>`).join('');
+    function go(i){box.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+      if(tableSel)document.querySelectorAll(tableSel+' tbody tr').forEach(r=>r.classList.toggle('hi',r.dataset.o===items[i][1]));
+      $(saySel).innerHTML='<b>Đáp án:</b> '+items[i][2];}
+    box.addEventListener('click',e=>{const b=e.target.closest('.pick');if(b)go(+b.dataset.i)});go(0);
+  }
+  picker('#hyPicks','#hySay',[
+    ['Kết nối văn phòng ngay hôm nay, có mã hóa, chi phí thấp','','Site-to-Site VPN. Chạy trong vài giờ, IPsec qua internet.'],
+    ['Độ trễ ổn định, băng thông cao, không đi qua internet','','Direct Connect.'],
+    ['Cần một đường link ngay, DX đã đặt nhưng mất vài tuần','','Site-to-Site VPN ngay bây giờ, chuyển sang Direct Connect khi nó sẵn sàng.'],
+    ['Traffic DX phải được mã hóa','','IPsec VPN chạy trên đường Direct Connect, hoặc MACsec trên các kết nối dedicated.'],
+    ['Dự phòng rẻ nhất cho một kết nối DX','','Site-to-Site VPN làm dự phòng. DX thứ hai bền vững hơn nhưng tốn hơn.'],
+    ['Một DX tới các VPC ở nhiều Region','','Direct Connect gateway với private VIF (hoặc transit VIF tới các Transit Gateway).'],
+    ['Truy cập endpoint công cộng của S3 qua DX','','Một public VIF.'],
+    ['On-prem + 50 VPC, routing tập trung đơn giản','','Transit Gateway với VPC attachment và một attachment VPN hoặc DX (transit VIF).'],
+    ['Nhân viên làm việc từ xa trên laptop','','AWS Client VPN.'],
+    ['Các chi nhánh phải liên lạc với nhau qua AWS','','VPN CloudHub.']
+  ]);
+  picker('#r53Picks','#r53Say',[
+    ['Gửi 10% người dùng tới phiên bản mới','weighted','Weighted. Đặt trọng số như 90 và 10. Rất hợp cho canary và blue/green.'],
+    ['Người dùng phải tới Region nhanh nhất','latency','Latency-based routing.'],
+    ['Site chính, site DR dự phòng','failover','Failover routing kèm health check trên primary.'],
+    ['Người dùng Đức phải nhận site của Đức (luật / nội dung)','geolocation','Geolocation. Thêm một default record cho những người còn lại.'],
+    ['Dồn thêm người dùng về một Region theo khoảng cách','geoproximity','Geoproximity kèm bias.'],
+    ['Trả về nhiều IP khỏe, cân bằng tải cơ bản phía client','multivalue','Multivalue answer. Không thay thế được ELB.'],
+    ['Điều hướng khách hàng của một ISP tới một endpoint cụ thể','ip','IP-based routing dùng CIDR collection.'],
+    ['Một web server, không có gì phức tạp','simple','Simple routing.']
+  ],'#r53t');
+
+  /* game */
+  const SVC=['VPC peering','Transit Gateway','PrivateLink','Site-to-Site VPN','Direct Connect','Client VPN','NAT gateway','Egress-only IGW','Gateway endpoint','Route 53 Resolver','CloudFront','Global Accelerator'];
+  const G=[
+    ['Hai VPC trong cùng tài khoản phải liên lạc riêng tư. Chỉ hai cái này, chi phí thấp nhất.','VPC peering','Ít VPC, không phí theo giờ.'],
+    ['40 VPC ở nhiều tài khoản cộng với on-prem cần routing transitive và quản lý đơn giản.','Transit Gateway','Nhiều VPC + transitive = TGW.'],
+    ['Một nhà cung cấp SaaS phải mở một ứng dụng cho hàng trăm VPC của khách hàng. Một số CIDR trùng nhau.','PrivateLink','Một dịch vụ, nhiều consumer, trùng CIDR vẫn được.'],
+    ['Các instance IPv4 private cần tải bản vá OS từ internet.','NAT gateway','IPv4 chỉ outbound cho subnet private.'],
+    ['Các instance IPv6 phải ra được internet nhưng không được truy cập từ internet.','Egress-only IGW','IPv6 chỉ outbound.'],
+    ['Instance private phải đọc DynamoDB không qua internet và không tốn thêm chi phí.','Gateway endpoint','Miễn phí, cho S3 và DynamoDB.'],
+    ['Một game multiplayer UDP cần IP tĩnh và failover nhanh giữa các Region.','Global Accelerator','UDP + IP tĩnh + failover cấp Region.'],
+    ['Người dùng toàn cầu cần ảnh và video được phân phối nhanh và rẻ.','CloudFront','Cache ở edge.'],
+    ['Server on-prem phải phân giải tên trong một Route 53 private hosted zone.','Route 53 Resolver','Inbound Resolver endpoint.'],
+    ['Các EC2 instance phải phân giải tên như db.corp.local từ DNS on-prem.','Route 53 Resolver','Outbound endpoint + forwarding rule.'],
+    ['Cần một kết nối được mã hóa tới data center ngay hôm nay.','Site-to-Site VPN','Nhanh và mã hóa IPsec.'],
+    ['Một đường riêng dedicated 10 Gbps với độ trễ ổn định cho việc truyền dữ liệu lớn.','Direct Connect','Riêng tư, ổn định, băng thông cao.'],
+    ['Developer ở nhà phải truy cập tài nguyên private từ laptop.','Client VPN','VPN theo từng người dùng.'],
+    ['Firewall của một đối tác chỉ cho phép 2 IP cố định cho API multi-Region của bạn.','Global Accelerator','2 anycast IP tĩnh đặt trước các endpoint cấp Region.']
+  ];
+  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=12?'Rất tốt. Bạn chọn đúng được công cụ.':'Xem lại Bài 2–6, rồi chơi lại.'}</p><div class="choices"><button class="btn primary" id="gR">Chơi lại</button></div>`;
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
+    game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Tiếp →</button></div>`;
+      $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* quiz */
+  const Q=[
+    {q:'Bạn có thể gán bao nhiêu địa chỉ IP cho các instance trong một subnet có CIDR 10.0.1.0/24?',o:['256','254','251','250'],c:2,e:'256 trừ 5 địa chỉ AWS giữ chỗ.'},
+    {q:'Điều gì làm một subnet thành public subnet?',o:['Nó có một NAT gateway','Route table của nó có route 0.0.0.0/0 tới một internet gateway','Các instance của nó có Elastic IP','NACL của nó cho phép mọi traffic'],c:1,e:'Public = có route tới một IGW. Instance cũng cần public IP, nhưng route mới xác định subnet.'},
+    {q:'Các private subnet ở 3 AZ cần truy cập internet outbound với high availability. Kiến trúc sư nên làm gì?',o:['Một NAT gateway ở một public subnet','Một NAT gateway ở mỗi AZ, mỗi private subnet route tới NAT trong AZ của nó','Một NAT instance ở mỗi private subnet','Một internet gateway cho mỗi AZ'],c:1,e:'NAT gateway chỉ bền vững trong AZ của nó. Một cái mỗi AZ loại bỏ điểm lỗi đơn.'},
+    {q:'VPC A được peer với VPC B, và VPC B với VPC C. Instance trong A không tới được C. Vì sao?',o:['Security group chặn','VPC peering không transitive','Peering không hoạt động xuyên tài khoản','CIDR phải trùng nhau'],c:1,e:'Peer A với C trực tiếp, hoặc chuyển sang Transit Gateway.'},
+    {q:'Một công ty có 100 VPC ở nhiều tài khoản và một mạng on-prem. Họ muốn cách đơn giản nhất để kết nối mọi thứ.',o:['VPC peering full mesh','AWS Transit Gateway','PrivateLink cho mọi VPC','Một VPN từ on-prem tới từng VPC'],c:1,e:'Hub-and-spoke, routing transitive, chia sẻ được bằng RAM.'},
+    {q:'Một công ty đã đặt Direct Connect, mất vài tuần. Họ cần kết nối được mã hóa tới AWS ngay lập tức.',o:['Đợi Direct Connect','Dùng Site-to-Site VPN ngay bây giờ','Dùng VPC peering','Dùng S3 Transfer Acceleration'],c:1,e:'VPN thiết lập trong vài giờ và được mã hóa IPsec.'},
+    {q:'Traffic qua Direct Connect phải được mã hóa. Giải pháp là gì?',o:['Direct Connect luôn được mã hóa','Chạy một IPsec Site-to-Site VPN trên kết nối Direct Connect','Dùng một public VIF','Bật mã hóa trên VPC'],c:1,e:'DX riêng tư nhưng không mã hóa. Thêm IPsec VPN chạy trên nó, hoặc MACsec trên các đường dedicated được hỗ trợ.'},
+    {q:'Đâu là phương án dự phòng HIỆU QUẢ CHI PHÍ NHẤT cho một kết nối Direct Connect đơn?',o:['Một Direct Connect thứ hai ở cùng location','Một kết nối Site-to-Site VPN','Một NAT gateway','VPC peering'],c:1,e:'VPN dự phòng tốn rất ít. Một DX thứ hai cho độ bền cao hơn nhưng chi phí cao hơn.'},
+    {q:'Người dùng toàn thế giới phải được gửi tới Region AWS cho thời gian phản hồi tốt nhất.',o:['Geolocation routing','Latency-based routing','Weighted routing','Simple routing'],c:1,e:'Hiệu năng tốt nhất = latency. Geolocation dành cho quy tắc theo vị trí, không phải tốc độ.'},
+    {q:'example.com (zone apex) phải trỏ tới một Application Load Balancer.',o:['CNAME record','Alias record','MX record','A record với địa chỉ IP của ALB'],c:1,e:'CNAME không được phép ở apex, và IP của ALB thay đổi. Hãy dùng Alias.'},
+    {q:'Một đội muốn 5% người dùng dùng phiên bản app mới trước khi triển khai đầy đủ, dùng DNS.',o:['Failover routing','Weighted routing','Multivalue answer routing','Latency routing'],c:1,e:'Trọng số chia traffic theo phần trăm.'},
+    {q:'Vì lý do pháp lý, người dùng ở Pháp chỉ được phục vụ từ các server ở EU.',o:['Latency routing','Geolocation routing','Weighted routing','Geoproximity không có bias'],c:1,e:'Geolocation điều hướng theo vị trí thực của người dùng. Latency có thể gửi họ đi nơi khác.'},
+    {q:'Disaster recovery active-passive: traffic phải chuyển sang Region DR khi primary không khỏe.',o:['Failover routing kèm health check','Simple routing','Weighted routing 50/50','Multivalue answer'],c:0,e:'Failover routing là active-passive theo thiết kế.'},
+    {q:'Một game multiplayer thời gian thực dùng UDP, cần địa chỉ IP tĩnh và failover nhanh giữa các Region.',o:['Amazon CloudFront','AWS Global Accelerator','Route 53 latency routing','Một NLB trong một Region'],c:1,e:'UDP + IP tĩnh + failover cấp Region = Global Accelerator.'},
+    {q:'Nội dung website tĩnh chậm với người dùng ở xa và origin bị quá tải. Cái gì giúp nhiều nhất?',o:['Amazon CloudFront','AWS Global Accelerator','Một EC2 instance lớn hơn','Direct Connect'],c:0,e:'CloudFront cache ở edge và giảm tải cho origin.'},
+    {q:'Một dịch vụ phải được mở cho các VPC của các đội khác. Một số VPC đó dùng cùng dải CIDR.',o:['VPC peering','Transit Gateway','AWS PrivateLink (endpoint service sau một NLB)','Site-to-Site VPN'],c:2,e:'PrivateLink hoạt động với CIDR trùng nhau. Peering và TGW thì không.'},
+    {q:'Bạn cần thêm hoặc đổi một header trên mọi CloudFront viewer request ở quy mô rất lớn, với chi phí thấp nhất.',o:['Lambda@Edge','CloudFront Functions','Một ALB rule','AWS Lambda ở Region của origin'],c:1,e:'Logic nhẹ cho viewer request/response = CloudFront Functions.'},
+    {q:'Route 53 phải failover dựa trên tình trạng của một tài nguyên trong private subnet, không truy cập được từ internet.',o:['Một HTTP health check trên IP private','Một health check dựa trên CloudWatch alarm','Multivalue answer routing','Simple routing'],c:1,e:'Bộ kiểm tra health chạy trên internet. Với tài nguyên private, hãy giám sát bằng một CloudWatch alarm và kiểm tra alarm đó.'}
+  ];
+  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Bạn đã sẵn sàng cho phần networking.':pct>=65?'Gần đạt. Nhắm 75–80%. Làm lại các câu sai.':'Xem lại các bài học rồi làm lại.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Làm lại bài thi</button></div>`;
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+    const s=Q[qi];
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* cheat */
+  const C=[
+    ['Số IP dùng được trong một subnet','Tổng − 5'],
+    ['Public subnet','Route 0.0.0.0/0 → internet gateway'],
+    ['Private subnet cần internet (IPv4)','NAT gateway, một cái mỗi AZ'],
+    ['IPv6 chỉ outbound','Egress-only internet gateway'],
+    ['Truy cập riêng tư tới S3 / DynamoDB','Gateway endpoint (miễn phí)'],
+    ['Truy cập riêng tư tới các dịch vụ AWS khác','Interface endpoint (PrivateLink)'],
+    ['Giảm chi phí NAT cho traffic S3','Thêm một S3 gateway endpoint'],
+    ['Kết nối 2–3 VPC','VPC peering'],
+    ['Nhiều VPC, routing transitive','Transit Gateway'],
+    ['Chia sẻ một dịch vụ, CIDR trùng nhau','PrivateLink'],
+    ['Chia sẻ subnet xuyên tài khoản','VPC sharing (RAM)'],
+    ['Link hybrid nhanh, có mã hóa','Site-to-Site VPN'],
+    ['Riêng tư, ổn định, băng thông cao','Direct Connect'],
+    ['Mã hóa DX','VPN over DX / MACsec'],
+    ['Dự phòng DX rẻ','Site-to-Site VPN'],
+    ['Một DX, nhiều Region','Direct Connect gateway'],
+    ['Thêm băng thông VPN','Transit Gateway + ECMP trên nhiều tunnel'],
+    ['Người dùng trên laptop','Client VPN'],
+    ['Zone apex tới tài nguyên AWS','Alias record'],
+    ['Canary / blue-green qua DNS','Weighted routing'],
+    ['Region nhanh nhất cho người dùng','Latency routing'],
+    ['Nội dung theo quốc gia / tuân thủ','Geolocation routing'],
+    ['DR active-passive','Failover routing'],
+    ['Health check cho tài nguyên private','Health check dựa trên CloudWatch alarm'],
+    ['On-prem phân giải tên private của AWS','Resolver inbound endpoint'],
+    ['AWS phân giải tên on-prem','Resolver outbound endpoint'],
+    ['Cache nội dung tĩnh toàn cầu','CloudFront'],
+    ['TCP/UDP, IP tĩnh, failover nhanh','Global Accelerator'],
+    ['Logic edge nhẹ, rẻ nhất','CloudFront Functions'],
+    ['Upload đường xa nhanh lên S3','S3 Transfer Acceleration']
+  ];
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+
+</body></html>

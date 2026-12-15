@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA Storage Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive consoles inside lessons. Same system as the IAM, Security and Networking playbooks. */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --k-std:#2446C6; --k-ia:#1F7F77; --k-gl:#7150C2; --k-da:#3A4766; --seg-fg:#FFFFFF;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714;
+  --k-std:#8299FF; --k-ia:#4FC1B4; --k-gl:#B39BFF; --k-da:#9AA8C7; --seg-fg:#0C111E; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714;
+  --k-std:#8299FF; --k-ia:#4FC1B4; --k-gl:#B39BFF; --k-da:#9AA8C7; --seg-fg:#0C111E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:10px}
+h3{font-size:1.2rem;font-weight:700}
+.hint{font-size:.85rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c h3{font-size:1.05rem}
+.c p,.c li{font-size:.9rem}
+.c ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.c .kw{font-size:.82rem;color:var(--accent);font-weight:500}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.tag.amb{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+td.y{color:var(--allow);font-weight:600} td.n{color:var(--deny);font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:r}
+.steps li{counter-increment:r;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(r);font-family:var(--f-display);font-weight:800;font-size:1.05rem;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:#fff}
+.steps li div{padding-top:4px}
+
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.tg{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tg .t{font-size:.88rem;font-weight:500}
+.tg.dim{opacity:.45}
+.say{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.say b{font-family:var(--f-display);font-size:1.15rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.stat .v{font-family:var(--f-display);font-size:1.45rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .k{font-size:.8rem;color:var(--muted)}
+
+/* cost bars */
+.ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ctrl input[type=range]{flex:1;min-width:180px;accent-color:var(--accent)}
+.big{font-family:var(--f-mono);font-size:1.3rem;font-weight:500}
+.big b{color:var(--accent)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:.88rem}
+.bar .track{height:16px;border-radius:4px;background:var(--bg);overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:4px;min-width:2px;transition:width .25s}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 76px}.bar .track{grid-column:1/-1;grid-row:2}}
+
+/* lifecycle */
+.lc{display:grid;gap:14px;min-width:0}
+.lc>*{min-width:0}
+section.lesson>*{min-width:0}
+.lcin{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.lcin label{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.86rem;font-weight:500}
+.lcin .h{display:flex;align-items:center;gap:8px}
+.lcin .sw{width:12px;height:12px;border-radius:3px;flex:none}
+.lcin input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-variant-numeric:tabular-nums}
+.lcin input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.timeline{display:flex;height:40px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.timeline div{flex:none;min-width:0;display:flex;align-items:center;padding:0 8px;font-size:.78rem;font-weight:600;color:var(--seg-fg);white-space:nowrap;overflow:hidden}
+.timeline .gone{background:repeating-linear-gradient(45deg,var(--bg),var(--bg) 6px,var(--line) 6px,var(--line) 12px);color:var(--muted)}
+.ticks{position:relative;height:20px;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.msgs{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.msgs li{font-size:.9rem;padding:8px 12px;border-radius:8px}
+.msgs .err{background:var(--deny-soft);color:var(--deny);font-weight:500}
+.msgs .warn{background:var(--amber-soft)}
+.msgs .ok{background:var(--allow-soft)}
+
+/* versioning */
+.vsim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:720px){.vsim{grid-template-columns:1fr}}
+.vstack{display:grid;gap:6px}
+.ver{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.88rem}
+.ver code{color:var(--muted)}
+.ver .ico{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.ver.mk .ico{background:var(--deny-soft);color:var(--deny)}
+.ver.top{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.ver .lt{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:.9rem;text-align:center}
+.get{font-family:var(--f-mono);font-size:.86rem;padding:10px 12px;border-radius:8px}
+.get.okg{background:var(--allow-soft);color:var(--allow)}
+.get.nf{background:var(--deny-soft);color:var(--deny)}
+.log{font-size:.9rem;padding:10px 12px;border-radius:8px;background:var(--amber-soft)}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.08rem;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.svc button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:.86rem;font-weight:500;text-align:left}
+.svc button:hover:not(:disabled){border-color:var(--accent)}
+.svc button.right{border-color:var(--allow);background:var(--allow-soft)}
+.svc button.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.svc button:disabled{cursor:default}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:7px 12px;font-size:.88rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+.cheat{display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Storage <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="storage.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · S3, EBS, EFS, FSx, Storage Gateway, DataSync, Snow</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 BASICS -->
+<section class="lesson" data-id="basics" data-name="Cơ bản về S3">
+  <div class="eyebrow">Bài 1 · 8 phút</div>
+  <h2>S3 là một kho key → file khổng lồ</h2>
+  <p class="lede">Không có thư mục, không có ổ đĩa. Bạn đặt một object (một file) vào một bucket dưới một key (tên đầy đủ của nó), và lấy lại bằng một HTTP request.</p>
+
+  <div class="cards">
+    <div class="c"><header><h3>Bucket</h3><span class="tag">một Region</span></header><p>Một vật chứa. Tên là <b>duy nhất toàn cầu</b> giữa mọi tài khoản AWS (3–63 ký tự, chữ thường). Dữ liệu ở lại trong Region bạn chọn.</p></div>
+    <div class="c"><header><h3>Object</h3><span class="tag">tối đa 5 TB</span></header><p>File cùng metadata, tag và version ID. Bất kỳ loại dữ liệu nào.</p></div>
+    <div class="c"><header><h3>Key</h3><span class="tag">tên đầy đủ</span></header><p><code>reports/2026/q3.pdf</code>. "Thư mục" trong console chỉ là các <b>prefix</b> của key. Không gian tên là phẳng.</p></div>
+  </div>
+
+  <h3>Các con số cần thuộc</h3>
+  <div class="stats">
+    <div class="stat"><div class="v">5 TB</div><div class="k">Kích thước object tối đa</div></div>
+    <div class="stat"><div class="v">5 GB</div><div class="k">PUT đơn lẻ tối đa. Lớn hơn cần multipart</div></div>
+    <div class="stat"><div class="v">100 MB</div><div class="k">Từ mức này nên dùng multipart upload</div></div>
+    <div class="stat"><div class="v">11 số 9</div><div class="k">Độ bền (durability), 99,999999999%</div></div>
+    <div class="stat"><div class="v">3.500</div><div class="k">PUT/COPY/POST/DELETE mỗi giây mỗi prefix</div></div>
+    <div class="stat"><div class="v">5.500</div><div class="k">GET/HEAD mỗi giây mỗi prefix</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box prose"><h3>Strong consistency</h3><p>Sau một thao tác ghi, ghi đè hoặc xóa thành công, lần đọc tiếp theo trả về dữ liệu mới nhất, ở mọi nơi. Không còn đáp án "eventual consistency" nữa.</p></div>
+    <div class="box prose"><h3>Durability ≠ availability</h3><p><b>Durability</b>: dữ liệu của tôi có bị mất không? (11 số 9 cho mọi class.) <b>Availability</b>: tôi đọc được nó ngay lúc này không? (99,99% cho Standard, thấp hơn cho các class IA.)</p></div>
+  </div>
+
+  <div class="remember"><b>Truyền dữ liệu.</b> Upload vào S3 là miễn phí. Bạn trả tiền cho lưu trữ, request, truy xuất (IA và Glacier) và truyền dữ liệu <i>ra</i> internet hoặc sang Region khác.</div>
+</section>
+
+<!-- 2 CLASSES -->
+<section class="lesson" data-id="classes" data-name="Storage class">
+  <div class="eyebrow">Bài 2 · 15 phút · thi rất nhiều</div>
+  <h2>Storage class: trả ít hơn cho dữ liệu ít đụng tới</h2>
+  <p class="lede">Lưu trữ rẻ hơn luôn đi kèm một điều kiện: phí truy xuất, thời gian lưu tối thiểu, truy cập chậm hơn, hoặc chỉ nằm trong một AZ.</p>
+
+  <div class="tablewrap"><table id="classT">
+    <thead><tr><th>Class</th><th>Phù hợp nhất cho</th><th>Byte đầu tiên</th><th>AZ</th><th>Số ngày tối thiểu</th><th>Phí truy xuất</th></tr></thead>
+    <tbody>
+      <tr data-o="std"><td>S3 Standard</td><td>Truy cập thường xuyên, mặc định</td><td>ms</td><td>≥ 3</td><td>—</td><td class="y">Không</td></tr>
+      <tr data-o="it"><td>Intelligent-Tiering</td><td>Truy cập không rõ hoặc thay đổi</td><td>ms*</td><td>≥ 3</td><td>—</td><td class="y">Không (có phí giám sát nhỏ mỗi object)</td></tr>
+      <tr data-o="sia"><td>Standard-IA</td><td>Truy cập hằng tháng, cần ms</td><td>ms</td><td>≥ 3</td><td class="num">30</td><td class="n">Theo GB</td></tr>
+      <tr data-o="oz"><td>One Zone-IA</td><td>Ít truy cập, dễ tạo lại</td><td>ms</td><td>1</td><td class="num">30</td><td class="n">Theo GB</td></tr>
+      <tr data-o="gir"><td>Glacier Instant Retrieval</td><td>Truy cập hằng quý, vẫn cần ms</td><td>ms</td><td>≥ 3</td><td class="num">90</td><td class="n">Theo GB (cao hơn)</td></tr>
+      <tr data-o="gfr"><td>Glacier Flexible Retrieval</td><td>Lưu trữ, 1–2 lần một năm</td><td>Vài phút tới 12 giờ</td><td>≥ 3</td><td class="num">90</td><td>Bulk miễn phí</td></tr>
+      <tr data-o="gda"><td>Glacier Deep Archive</td><td>Giữ 7–10 năm, hiếm khi đọc</td><td>12–48 giờ</td><td>≥ 3</td><td class="num">180</td><td class="n">Theo GB</td></tr>
+      <tr data-o="exp"><td>Express One Zone</td><td>Tốc độ cao nhất, ML / analytics đặt cạnh compute</td><td>một chữ số ms</td><td>1</td><td>—</td><td class="y">Không</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">* Các tier tùy chọn Archive Access và Deep Archive Access của Intelligent-Tiering không truy cập tức thì. IA và Glacier IR tính các object nhỏ hơn 128 KB như 128 KB. Express One Zone dùng một "directory bucket" đặc biệt.</p>
+
+  <h3>Tốc độ truy xuất Glacier</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Class</th><th>Expedited</th><th>Standard</th><th>Bulk</th></tr></thead>
+    <tbody>
+      <tr><td>Glacier Flexible Retrieval</td><td class="num">1–5 phút</td><td class="num">3–5 giờ</td><td class="num">5–12 giờ (miễn phí)</td></tr>
+      <tr><td>Glacier Deep Archive</td><td>—</td><td class="num">trong vòng 12 giờ</td><td class="num">trong vòng 48 giờ</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Một object Glacier được khôi phục là một bản sao tạm thời trong số ngày bạn yêu cầu. Cần đảm bảo expedited retrieval? Hãy mua provisioned capacity.</p>
+
+  <h3>Tìm class phù hợp</h3>
+  <div class="box" style="display:grid;gap:10px">
+    <div class="tg"><span class="t">Dữ liệu được đọc thường xuyên cỡ nào?</span><div class="seg" data-k="acc"></div></div>
+    <div class="tg" id="tgSpeed"><span class="t">Nó phải trả về nhanh cỡ nào?</span><div class="seg" data-k="spd"></div></div>
+    <div class="tg" id="tgRec"><span class="t">Bạn có tạo lại được nếu mất một AZ không?</span><div class="seg" data-k="rec"></div></div>
+    <p class="say" id="finderSay"></p>
+  </div>
+
+  <h3>1 TB tốn bao nhiêu mỗi tháng (chỉ tính lưu trữ)</h3>
+  <div class="box" style="display:grid;gap:14px">
+    <div class="ctrl"><span class="big">đã lưu <b id="tbV">10</b> TB</span><input type="range" id="tbR" min="1" max="500" value="10" aria-label="Số terabyte đã lưu"></div>
+    <div class="bars" id="bars"></div>
+    <p class="hint">Giá niêm yết xấp xỉ ở us-east-1 theo GB-tháng. Chưa gồm phí request, truy xuất và truyền dữ liệu, đó là chỗ IA và Glacier đắt hơn nếu bạn đọc thường xuyên.</p>
+  </div>
+</section>
+
+<!-- 3 LIFECYCLE -->
+<section class="lesson" data-id="lifecycle" data-name="Lifecycle rule">
+  <div class="eyebrow">Bài 3 · 12 phút</div>
+  <h2>Lifecycle rule tự di chuyển và xóa dữ liệu cho bạn</h2>
+  <p class="lede">Hai loại hành động: <b>transition</b> (chuyển sang class rẻ hơn sau N ngày) và <b>expiration</b> (xóa sau N ngày). Dữ liệu chỉ di chuyển xuống các class "lạnh" hơn.</p>
+
+  <h3>Tạo một rule</h3>
+  <div class="box lc">
+    <div class="lcin" id="lcin"></div>
+    <div><div class="timeline" id="tl"></div><div class="ticks" id="ticks"></div></div>
+    <ul class="msgs" id="lcMsgs"></ul>
+  </div>
+
+  <div class="cards">
+    <div class="c"><h3>Bộ lọc</h3><p>Một rule có thể nhắm vào cả bucket, một prefix (<code>logs/</code>), tag của object, hoặc kích thước object.</p></div>
+    <div class="c"><h3>Bucket có versioning</h3><p>Có hành động riêng cho <b>noncurrent version</b>: chuyển hoặc xóa các version cũ N ngày sau khi chúng bị thay thế. Đồng thời xóa các delete marker đã hết hạn.</p></div>
+    <div class="c"><h3>Rule dọn dẹp</h3><p>"Hủy các multipart upload chưa hoàn tất sau N ngày." Các phần dở dang tốn tiền và không hiện trong console.</p></div>
+    <div class="c"><h3>Không chắc số ngày?</h3><p><b>Storage Class Analysis</b> theo dõi mức truy cập và đề xuất khi nào nên chuyển dữ liệu sang Standard-IA.</p></div>
+  </div>
+
+  <h3>Intelligent-Tiering: tự động, không cần rule</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Tier</th><th>Object chuyển vào đây sau</th><th>Truy cập</th></tr></thead>
+    <tbody>
+      <tr><td>Frequent Access</td><td>Upload, hoặc bất kỳ lần truy cập nào</td><td>ms</td></tr>
+      <tr><td>Infrequent Access</td><td class="num">30 ngày không truy cập</td><td>ms</td></tr>
+      <tr><td>Archive Instant Access</td><td class="num">90 ngày không truy cập</td><td>ms</td></tr>
+      <tr><td>Archive Access (opt-in)</td><td class="num">90+ ngày, do bạn chọn</td><td>Vài phút tới vài giờ</td></tr>
+      <tr><td>Deep Archive Access (opt-in)</td><td class="num">180+ ngày, do bạn chọn</td><td>Vài giờ</td></tr>
+    </tbody>
+  </table></div>
+  <div class="remember"><b>Đọc một object ở tier ít truy cập thì nó tự chuyển về Frequent, không mất phí truy xuất.</b> Đó là lý do "mẫu truy cập không rõ" + "không gánh nặng vận hành" = Intelligent-Tiering.</div>
+</section>
+
+<!-- 4 VERSIONING -->
+<section class="lesson" data-id="versioning" data-name="Versioning & replication">
+  <div class="eyebrow">Bài 4 · 15 phút</div>
+  <h2>Versioning giữ mọi bản sao. Replication sao chép sang bucket khác.</h2>
+
+  <h3>Mô phỏng versioning</h3>
+  <p class="prose">Một object, <code>report.pdf</code>. Hãy upload, xóa, và xem S3 thực sự lưu gì.</p>
+  <div class="vsim">
+    <div style="display:grid;gap:10px;min-width:0">
+      <div class="tg"><span class="t">Bucket versioning</span><div class="seg" id="vMode"></div></div>
+      <div class="choices" id="vBtns"></div>
+      <div class="log" id="vLog"></div>
+    </div>
+    <div style="display:grid;gap:8px;min-width:0">
+      <div class="get" id="vGet"></div>
+      <div class="vstack" id="vStack"></div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="c"><h3>Ba trạng thái</h3><p>Unversioned → Enabled ⇄ Suspended. <b>Đã bật rồi thì không bao giờ quay lại unversioned.</b> Suspend vẫn giữ các version cũ.</p></div>
+    <div class="c"><h3>Delete marker</h3><p>Một lần xóa thông thường trên bucket có versioning sẽ thêm một marker. Các version cũ vẫn còn đó. Gỡ marker để "hoàn tác xóa".</p></div>
+    <div class="c"><h3>Chi phí</h3><p>Mỗi version được tính như một object đầy đủ. Dùng lifecycle rule cho noncurrent version để dọn dẹp.</p></div>
+    <div class="c"><h3>MFA Delete</h3><p>Cần MFA để xóa vĩnh viễn một version hoặc suspend versioning. Chỉ root user, qua CLI.</p></div>
+  </div>
+
+  <h3>Replication: CRR và SRR</h3>
+  <div class="grid2">
+    <div class="box prose"><h3>Cross-Region (CRR)</h3><p>Bản sao để tuân thủ, độ trễ thấp hơn cho người dùng ở Region khác, DR.</p></div>
+    <div class="box prose"><h3>Same-Region (SRR)</h3><p>Gộp log vào một bucket, copy dữ liệu prod sang tài khoản test, giữ một bản sao dưới tài khoản khác.</p></div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Quy tắc</th><th>Chi tiết</th></tr></thead>
+    <tbody>
+      <tr><td>Versioning</td><td>Phải <b>bật ở cả</b> nguồn và đích</td></tr>
+      <tr><td>Quyền</td><td>Một IAM role mà S3 assume để copy object</td></tr>
+      <tr><td>Object đã có</td><td>Không được copy tự động. Dùng <b>S3 Batch Replication</b></td></tr>
+      <tr><td>Xóa</td><td>Delete marker có thể được replicate (tùy chọn). Xóa một version cụ thể thì không bao giờ được replicate</td></tr>
+      <tr><td>Nối chuỗi</td><td>Không. A → B → C không copy object của A sang C</td></tr>
+      <tr><td>Tài khoản</td><td>Cross-account được; đích có thể dùng storage class và chủ sở hữu khác</td></tr>
+      <tr><td>SLA tốc độ</td><td><b>Replication Time Control (RTC)</b>: 99,99% object trong vòng 15 phút</td></tr>
+    </tbody>
+  </table></div>
+  <div class="c"><h3>Multi-Region Access Point</h3><p>Một endpoint global cho các bucket ở nhiều Region. Request đi tới bucket gần nhất; kết hợp với replication để có active-active và failover.</p></div>
+</section>
+
+<!-- 5 FEATURES -->
+<section class="lesson" data-id="features" data-name="Tốc độ & tính năng">
+  <div class="eyebrow">Bài 5 · 12 phút</div>
+  <h2>Hiệu năng và các tính năng thường dùng</h2>
+
+  <h3>Làm S3 nhanh hơn</h3>
+  <div class="cards">
+    <div class="c"><header><h3>Multipart upload</h3><span class="tag">upload</span></header><p>Chia thành các phần (tối đa 10.000), upload song song, chỉ retry các phần lỗi. Khuyến nghị trên 100 MB, bắt buộc trên 5 GB.</p></div>
+    <div class="c"><header><h3>Transfer Acceleration</h3><span class="tag">upload, ở xa</span></header><p>Người dùng upload tới edge location gần nhất; AWS chở nó tới bucket qua mạng backbone của mình.</p></div>
+    <div class="c"><header><h3>Byte-range fetch</h3><span class="tag">download</span></header><p>Tải các phần của một object song song, hoặc chỉ các byte header bạn cần.</p></div>
+    <div class="c"><header><h3>Nhiều prefix hơn</h3><span class="tag">tốc độ request</span></header><p>Giới hạn tính theo prefix. 4 prefix ≈ 22.000 GET/s. Gặp 503 Slow Down? Hãy rải key ra nhiều prefix.</p></div>
+    <div class="c"><header><h3>CloudFront</h3><span class="tag">đọc nhiều</span></header><p>Cache các object phổ biến ở edge và giảm tải cho bucket.</p></div>
+    <div class="c"><header><h3>Throttling của SSE-KMS</h3><span class="tag warn">bẫy</span></header><p>Mỗi object = một lần gọi KMS. Ở tốc độ cao hãy bật S3 Bucket Keys.</p></div>
+  </div>
+
+  <h3>Các tính năng đề thi hay nhắc</h3>
+  <div class="cards">
+    <div class="c"><h3>Event notification</h3><p>Với sự kiện create/delete/restore, gửi tới <b>SQS, SNS hoặc Lambda</b>. Gửi tới <b>EventBridge</b> để có bộ lọc nâng cao và nhiều target.</p><p class="kw">"Tạo thumbnail khi một ảnh được upload"</p></div>
+    <div class="c"><h3>Static website hosting</h3><p>Endpoint <code>http://bucket.s3-website-region.amazonaws.com</code>. Chỉ HTTP, cần quyền public read. Muốn HTTPS và domain riêng: CloudFront + ACM + OAC.</p></div>
+    <div class="c"><h3>CORS</h3><p>Một trang trên trình duyệt từ origin này tải file từ bucket ở origin khác cần một CORS rule trên bucket đó.</p></div>
+    <div class="c"><h3>Pre-signed URL</h3><p>Link tạm thời để GET hoặc PUT một object, dùng quyền của người ký. Tới 7 ngày với SDK/CLI.</p></div>
+    <div class="c"><h3>Requester Pays</h3><p>Người tải trả phí request và truyền dữ liệu, không phải chủ bucket. Người yêu cầu phải là user AWS đã xác thực.</p></div>
+    <div class="c"><h3>Batch Operations</h3><p>Một job trên hàng tỷ object: copy, tag, đổi ACL, khôi phục từ Glacier, invoke Lambda. Đầu vào từ S3 Inventory.</p></div>
+    <div class="c"><h3>Inventory & Storage Lens</h3><p><b>Inventory</b>: danh sách object và cài đặt của chúng theo ngày/tuần dạng CSV hoặc Parquet. <b>Storage Lens</b>: dashboard mức sử dụng và hoạt động xuyên tài khoản.</p></div>
+    <div class="c"><h3>Access Point & Object Lambda</h3><p>Access Point: endpoint có tên với policy riêng. Object Lambda: biến đổi dữ liệu khi GET (ví dụ che PII).</p></div>
+    <div class="c"><h3>Truy vấn tại chỗ</h3><p>Dùng <b>Athena</b> để chạy SQL trên file trong S3. S3 Select đã đóng với khách hàng mới nhưng có thể xuất hiện trong các câu hỏi cũ.</p></div>
+  </div>
+  <p class="hint">Kiểm soát truy cập, mã hóa, Object Lock và Block Public Access nằm trong Security Playbook, bài 3 và 7.</p>
+</section>
+
+<!-- 6 BLOCK & FILE -->
+<section class="lesson" data-id="blockfile" data-name="EBS, EFS, FSx">
+  <div class="eyebrow">Bài 6 · 15 phút</div>
+  <h2>Lưu trữ block và file</h2>
+  <p class="lede">S3 = object qua HTTP. EBS = một ổ đĩa cho một instance. EFS và FSx = file system dùng chung.</p>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>S3</th><th>EBS</th><th>EFS</th><th>FSx</th></tr></thead>
+    <tbody>
+      <tr><td>Loại</td><td>Object</td><td>Block (một ổ đĩa)</td><td>File (NFS)</td><td>File (SMB, Lustre, NFS, iSCSI)</td></tr>
+      <tr><td>Gắn vào</td><td>Bất cứ thứ gì qua HTTPS</td><td>Một EC2 trong cùng AZ</td><td>Hàng nghìn client Linux</td><td>Nhiều client</td></tr>
+      <tr><td>Phạm vi</td><td>Regional</td><td>Một AZ</td><td>Regional (multi-AZ) hoặc One Zone</td><td>Single- hoặc Multi-AZ</td></tr>
+      <tr><td>Dung lượng</td><td>Không giới hạn</td><td>Bạn tự provision</td><td>Tự tăng giảm</td><td>Bạn tự provision</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Các loại EBS volume</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Loại</th><th>Đĩa</th><th>Dùng cho</th><th>Cần nhớ</th></tr></thead>
+    <tbody>
+      <tr><td>gp3</td><td>SSD</td><td>Mặc định: boot, đa số ứng dụng</td><td>Nền 3.000 IOPS và 125 MiB/s ở mọi kích thước; tăng IOPS và throughput riêng biệt</td></tr>
+      <tr><td>gp2</td><td>SSD</td><td>Mặc định cũ</td><td>IOPS gắn với kích thước (3 mỗi GB), có burst credit</td></tr>
+      <tr><td>io2 Block Express / io1</td><td>SSD</td><td>Database cần IOPS cao bền vững</td><td>io2 BX tới 256.000 IOPS, độ bền 99,999%; Multi-Attach</td></tr>
+      <tr><td>st1</td><td>HDD</td><td>Dữ liệu tuần tự lớn: log, Kafka, data warehouse</td><td>Tối ưu throughput, <b>không làm boot volume được</b></td></tr>
+      <tr><td>sc1</td><td>HDD</td><td>Dữ liệu lạnh, rẻ nhất</td><td>Chi phí thấp nhất, không làm boot volume được</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cards">
+    <div class="c"><h3>Snapshot</h3><p>Tăng dần (incremental), lưu trong S3 (do AWS quản lý). Copy sang Region khác để DR. Tự động hóa bằng Data Lifecycle Manager. Recycle Bin bảo vệ khỏi xóa nhầm. Archive tier rẻ hơn khoảng 75%.</p></div>
+    <div class="c"><h3>Multi-Attach</h3><p>Chỉ io1/io2, cùng AZ, tới 16 Nitro instance. Cần cluster-aware file system.</p></div>
+    <div class="c"><h3>Instance store</h3><p>Đĩa gắn vật lý trên host. IOPS cao nhất, miễn phí kèm instance. <b>Mất dữ liệu khi stop, terminate hoặc phần cứng hỏng.</b> Dùng cho cache, buffer, scratch.</p></div>
+    <div class="c"><h3>Fast Snapshot Restore</h3><p>Volume tạo từ snapshot nhanh hoàn toàn ngay từ lần đọc đầu, không cần làm nóng.</p></div>
+  </div>
+
+  <h3>EFS: file system Linux dùng chung</h3>
+  <div class="cards">
+    <div class="c"><h3>Cơ bản</h3><ul><li>NFS v4, <b>chỉ Linux</b> (không phải Windows)</li><li>Một mount target ở mỗi AZ, được bảo vệ bằng security group</li><li>Dùng được với EC2, ECS, EKS, Lambda, on-prem qua VPN/DX</li></ul></div>
+    <div class="c"><h3>Storage class</h3><ul><li>Standard, Infrequent Access, Archive</li><li>Lifecycle tự chuyển các file không dùng</li><li>Regional hoặc One Zone (rẻ hơn)</li></ul></div>
+    <div class="c"><h3>Hiệu năng</h3><ul><li>Throughput: <b>Elastic</b> (mặc định, scale theo tải), Provisioned, Bursting</li><li>Performance mode: General Purpose (mặc định), Max I/O (cũ hơn, song song hóa cao)</li></ul></div>
+  </div>
+
+  <h3>FSx: bốn file system được quản lý</h3>
+  <div class="cards">
+    <div class="c"><header><h3>FSx for Windows File Server</h3><span class="tag">SMB</span></header><p>Windows share với Active Directory, quyền NTFS, DFS. Có tùy chọn Multi-AZ.</p><p class="kw">"Windows", "SMB", "tích hợp AD"</p></div>
+    <div class="c"><header><h3>FSx for Lustre</h3><span class="tag">HPC</span></header><p>File system song song rất nhanh cho HPC, ML, render video. Liên kết với một S3 bucket: đọc nó như file, ghi kết quả ngược lại. <b>Scratch</b> (tạm thời, rẻ) hoặc <b>Persistent</b> (có nhân bản).</p><p class="kw">"HPC", "dưới mili-giây", "xử lý dữ liệu S3"</p></div>
+    <div class="c"><header><h3>FSx for NetApp ONTAP</h3><span class="tag">đa giao thức</span></header><p>NFS, SMB và iSCSI cùng lúc. Snapshot, clone, nén. Chuyển workload NetApp lên AWS.</p></div>
+    <div class="c"><header><h3>FSx for OpenZFS</h3><span class="tag">NFS</span></header><p>Chuyển workload ZFS hoặc Linux NFS. Độ trễ thấp, snapshot, clone.</p></div>
+  </div>
+
+  <div class="c"><h3>AWS Backup</h3><p>Một nơi để lên lịch và quản lý sao lưu cho EBS, EC2, EFS, FSx, RDS, Aurora, DynamoDB, S3 và nhiều hơn. Copy xuyên Region và xuyên tài khoản. <b>Backup Vault Lock</b> khiến bản sao lưu không thể bị xóa (WORM).</p></div>
+</section>
+
+<!-- 7 MOVE DATA -->
+<section class="lesson" data-id="move" data-name="Di chuyển dữ liệu">
+  <div class="eyebrow">Bài 7 · 12 phút</div>
+  <h2>Đưa dữ liệu từ on-prem lên AWS</h2>
+  <p class="lede">Online cho lượng liên tục hoặc vừa phải. Offline (một thiết bị gửi qua đường chuyển phát) khi đường mạng sẽ mất quá lâu.</p>
+
+  <h3>Mạng hay Snowball?</h3>
+  <div class="box" style="display:grid;gap:14px">
+    <div class="ctrl"><span class="big"><b id="mvTb">100</b> TB</span><input type="range" id="mvR" min="0" max="9" value="5" aria-label="Kích thước dữ liệu"></div>
+    <div class="tg"><span class="t">Đường truyền internet của bạn</span><div class="seg" id="mvBw"></div></div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="mvDays"></div><div class="k">Qua mạng ở 80% đường truyền</div></div>
+      <div class="stat"><div class="v">≈ 1 tuần</div><div class="k">Snowball, từ cửa tới cửa</div></div>
+    </div>
+    <p class="say" id="mvSay"></p>
+  </div>
+
+  <div class="cards">
+    <div class="c"><header><h3>DataSync</h3><span class="tag ok">online</span></header><p>Di chuyển file online, nhanh. Một agent đọc NFS, SMB, HDFS hoặc object storage và ghi vào S3, EFS hoặc FSx. Cũng dùng giữa các dịch vụ lưu trữ của AWS.</p><ul><li>Lên lịch, giới hạn băng thông</li><li>Giữ metadata và quyền</li><li>Mã hóa và xác minh dữ liệu</li></ul><p class="kw">"migrate", "đồng bộ theo lịch", "NFS sang EFS"</p></div>
+    <div class="c"><header><h3>Snowball Edge</h3><span class="tag amb">offline</span></header><p>Một thiết bị chắc chắn được gửi tới bạn. Copy dữ liệu tại chỗ, gửi trả, AWS import vào S3. Storage Optimized hoặc Compute Optimized (xử lý ở edge, không có kết nối).</p><p class="kw">"mạng chậm / không có", "petabyte", "mất hàng tuần thì quá lâu"</p></div>
+    <div class="c"><header><h3>Transfer Family</h3><span class="tag">SFTP</span></header><p>Server SFTP, FTPS, FTP và AS2 được quản lý, lưu vào S3 hoặc EFS. Đối tác giữ nguyên công cụ hiện có.</p></div>
+  </div>
+  <p class="hint">Snowcone và Snowmobile đã ngừng nhưng vẫn có thể xuất hiện trong các câu luyện tập cũ. Snowmobile dành cho việc di chuyển cỡ exabyte.</p>
+
+  <h3>Storage Gateway: lưu trữ hybrid vẫn tiếp tục được dùng</h3>
+  <p class="prose">Một VM (hoặc thiết bị phần cứng) on-prem cung cấp cho ứng dụng cục bộ các giao thức lưu trữ thông thường, phía sau là AWS. Khác với DataSync, nó dành cho việc dùng <b>liên tục</b>, không phải di chuyển một lần.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Loại</th><th>Giao thức on-prem</th><th>Được lưu ở AWS dưới dạng</th><th>Trường hợp dùng</th></tr></thead>
+    <tbody>
+      <tr><td>S3 File Gateway</td><td>NFS / SMB</td><td>S3 object (một file = một object)</td><td>File share dựa trên S3, cache cục bộ các file gần đây</td></tr>
+      <tr><td>Volume Gateway: cached</td><td>iSCSI</td><td>S3, dữ liệu gần đây được cache cục bộ</td><td>Mở rộng lưu trữ block cục bộ lên AWS</td></tr>
+      <tr><td>Volume Gateway: stored</td><td>iSCSI</td><td>Toàn bộ bản sao ở local, sao lưu bất đồng bộ lên S3 (EBS snapshot)</td><td>Truy cập độ trễ thấp mọi dữ liệu, sao lưu trên AWS</td></tr>
+      <tr><td>Tape Gateway</td><td>Thư viện băng ảo iSCSI</td><td>S3, lưu trữ tới Glacier / Deep Archive</td><td>Thay băng từ vật lý, giữ nguyên phần mềm sao lưu</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">FSx File Gateway (cache SMB cho FSx for Windows) đã đóng với khách hàng mới nhưng có thể xuất hiện trong câu hỏi.</p>
+  <div class="remember"><b>Di chuyển một lần</b> → DataSync (online) hoặc Snowball (offline). <b>Vẫn dùng on-prem với kho lưu trữ cloud phía sau</b> → Storage Gateway. <b>Lưu lượng lớn liên tục, độ trễ ổn định</b> → Direct Connect.</div>
+</section>
+
+<!-- 8 GAME -->
+<section class="lesson" data-id="practice" data-name="Chọn kho lưu trữ">
+  <div class="eyebrow">Bài 8 · trò chơi</div>
+  <h2>Chọn kho lưu trữ</h2>
+  <p class="lede">16 tình huống. Tìm từ khóa, chọn class hoặc dịch vụ.</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 9 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 9 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA về storage</h2>
+  <p class="lede">20 câu theo phong cách đề thi thật.</p>
+  <div class="card" id="quizBox"></div>
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store={
+    get(k,d){try{const v=localStorage.getItem('stopb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('stopb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+  /* tabs */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;rail.appendChild(li)});
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur)});
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+(next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab','basics'));
+
+  /* 2 class finder */
+  const F={acc:['Mỗi ngày','Không rõ / thay đổi','Khoảng mỗi tháng','Vài lần mỗi năm','Một lần mỗi năm hoặc ít hơn'],spd:['Mili-giây','Vài phút tới vài giờ','12–48 giờ cũng được'],rec:['Có, dễ tạo lại','Không, phải tồn tại được']};
+  const fs={acc:'Khoảng mỗi tháng',spd:'Mili-giây',rec:'Không, phải tồn tại được'};
+  const NAMES={std:'S3 Standard',it:'S3 Intelligent-Tiering',sia:'S3 Standard-IA',oz:'S3 One Zone-IA',gir:'S3 Glacier Instant Retrieval',gfr:'S3 Glacier Flexible Retrieval',gda:'S3 Glacier Deep Archive'};
+  function finder(){
+    document.querySelectorAll('.seg[data-k]').forEach(s=>{const k=s.dataset.k;s.innerHTML=F[k].map(o=>`<button type="button" aria-pressed="${fs[k]===o}">${o}</button>`).join('')});
+    const a=fs.acc,s=fs.spd,r=fs.rec;let k,why;
+    const dimS=(a==='Mỗi ngày'||a==='Không rõ / thay đổi'||a==='Khoảng mỗi tháng'),dimR=a!=='Khoảng mỗi tháng';
+    $('#tgSpeed').classList.toggle('dim',dimS);$('#tgRec').classList.toggle('dim',dimR);
+    if(a==='Mỗi ngày'){k='std';why='Truy cập thường xuyên: không phí truy xuất, không thời gian tối thiểu. (Cần độ trễ một chữ số ms cạnh compute? S3 Express One Zone.)'}
+    else if(a==='Không rõ / thay đổi'){k='it';why='S3 tự chuyển từng object giữa các tier. Không phí truy xuất, không phải viết rule.'}
+    else if(a==='Khoảng mỗi tháng'){k=r.startsWith('Có')?'oz':'sia';why=k==='oz'?'Ít truy cập, và mất một AZ là chấp nhận được vì bạn tạo lại được. Rẻ hơn Standard-IA khoảng 20%.':'Ít truy cập nhưng phải nằm trong 3+ AZ và trả về trong mili-giây.'}
+    else{
+      if(s==='Mili-giây'){k='gir';why='Hiếm khi truy cập nhưng vẫn tức thì. Giá lưu trữ, tối thiểu 90 ngày.'}
+      else if(s==='Vài phút tới vài giờ'||a==='Vài lần mỗi năm'){k='gfr';why='Lưu trữ rẻ. Expedited 1–5 phút, standard 3–5 giờ, bulk miễn phí trong 5–12 giờ.'}
+      else{k='gda';why='Lưu trữ rẻ nhất trong AWS. Khôi phục trong 12 giờ (standard) hoặc 48 giờ (bulk). Tối thiểu 180 ngày.'}
+    }
+    $('#finderSay').innerHTML=`<b>${NAMES[k]}</b><br>${why}`;
+    document.querySelectorAll('#classT tbody tr').forEach(tr=>tr.classList.toggle('hi',tr.dataset.o===k));
+  }
+  document.querySelectorAll('.seg[data-k]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fs[s.dataset.k]=b.textContent;finder()}));
+  finder();
+
+  /* 2 cost bars */
+  const PR=[['Standard',.023],['Intelligent-Tiering*',.023],['Standard-IA',.0125],['One Zone-IA',.01],['Glacier Instant',.004],['Glacier Flexible',.0036],['Glacier Deep Archive',.00099]];
+  function bars(){
+    const tb=+$('#tbR').value;$('#tbV').textContent=fmt(tb);
+    const max=PR[0][1];
+    $('#bars').innerHTML=PR.map(p=>{const v=p[1]*1024*tb;return `<div class="bar"><span>${p[0]}</span><div class="track"><div class="fill" style="width:${(p[1]/max*100).toFixed(2)}%"></div></div><span class="val">$${fmt(v,v<100?2:0)}</span></div>`}).join('')+`<p class="hint">* Intelligent-Tiering bắt đầu ở giá Standard, rồi giảm xuống giá IA và archive khi các object không được dùng, cộng thêm phí giám sát mỗi object.</p>`;
+  }
+  $('#tbR').addEventListener('input',bars);bars();
+
+  /* 3 lifecycle */
+  const ST=[
+    {k:'ia',n:'Standard-IA',c:'--k-ia',d:30,min:30},
+    {k:'gl',n:'Glacier Flexible',c:'--k-gl',d:90,min:90},
+    {k:'da',n:'Deep Archive',c:'--k-da',d:180,min:180},
+    {k:'ex',n:'Expire (xóa)',c:'',d:365}
+  ];
+  const lcs=store.get('lc',{ia:[1,30],gl:[1,90],da:[1,180],ex:[1,365]});
+  $('#lcin').innerHTML=ST.map(s=>`<label><span class="h"><input type="checkbox" id="lc-${s.k}-on" ${lcs[s.k][0]?'checked':''}>${s.c?`<span class="sw" style="background:var(${s.c})"></span>`:''}${s.n}</span><input type="number" id="lc-${s.k}" min="0" max="3650" value="${lcs[s.k][1]}" aria-label="${s.n} sau số ngày"><span class="hint">ngày sau khi upload</span></label>`).join('');
+  function lifecycle(){
+    ST.forEach(s=>{lcs[s.k]=[$('#lc-'+s.k+'-on').checked?1:0,Math.max(0,Math.round(+$('#lc-'+s.k).value||0))]});
+    store.set('lc',lcs);
+    const msgs=[],seq=[{n:'Standard',c:'--k-std',d:0,min:0}];
+    ST.slice(0,3).forEach(s=>{if(lcs[s.k][0])seq.push({n:s.n,c:s.c,d:lcs[s.k][1],min:s.min,k:s.k})});
+    const ex=lcs.ex[0]?lcs.ex[1]:null;
+    let bad=false;
+    for(let i=1;i<seq.length;i++){
+      if(seq[i].k==='ia'&&seq[i].d<30){msgs.push(['err','Một lifecycle rule không thể chuyển object sang Standard-IA trước ngày 30.']);bad=true}
+      if(seq[i].d<=seq[i-1].d&&i>1){msgs.push(['err',`${seq[i].n} phải đứng sau ${seq[i-1].n}.`]);bad=true}
+    }
+    if(ex!==null&&ex<=seq[seq.length-1].d&&seq.length>1){msgs.push(['err','Expiration phải đứng sau transition cuối cùng.']);bad=true}
+    if(!bad){
+      for(let i=1;i<seq.length;i++){
+        const end=i+1<seq.length?seq[i+1].d:ex;
+        if(end!==null&&end-seq[i].d<seq[i].min)msgs.push(['warn',`Object chỉ ở trong ${seq[i].n} ${end-seq[i].d} ngày. Bạn vẫn bị tính phí cho mức tối thiểu ${seq[i].min} ngày của nó.`]);
+      }
+      if(seq.length===1&&ex===null)msgs.push(['warn','Không có hành động nào. Object ở lại Standard mãi mãi.']);
+      if(!msgs.length)msgs.push(['ok','Rule hợp lệ, không có phí xóa sớm.']);
+    }
+    $('#lcMsgs').innerHTML=msgs.map(m=>`<li class="${m[0]}">${m[1]}</li>`).join('');
+    const last=seq[seq.length-1].d,total=ex!==null?Math.max(ex,last)+Math.round(Math.max(ex,last)*.12+20):last+Math.max(180,seq[seq.length-1].min);
+    if(bad){$('#tl').innerHTML='';$('#ticks').innerHTML='';return}
+    let html='',ticks='<span style="left:0">ngày 0</span>';
+    seq.forEach((s,i)=>{const end=i+1<seq.length?seq[i+1].d:(ex!==null?ex:total);const w=(end-s.d)/total*100;html+=`<div style="width:${w}%;background:var(${s.c})" title="${s.n}: ngày ${s.d}–${end}">${s.n}</div>`;if(i>0)ticks+=`<span style="left:${s.d/total*100}%">${s.d}</span>`});
+    if(ex!==null){html+=`<div class="gone" style="width:${(total-ex)/total*100}%">đã xóa</div>`;ticks+=`<span style="left:${ex/total*100}%">${ex}</span>`}
+    $('#tl').innerHTML=html;$('#ticks').innerHTML=ticks;
+  }
+  $('#lcin').addEventListener('input',lifecycle);lifecycle();
+
+  /* 4 versioning */
+  /* Nhãn trạng thái (Unversioned/Enabled/Suspended) giữ nguyên tiếng Anh vì là thuật ngữ của S3. */
+  let vs={mode:'Unversioned',left:false,list:[{id:'null',mk:false,ed:1}],ed:1};
+  const rid=()=>Math.random().toString(36).slice(2,10).replace(/^./,c=>c.toUpperCase());
+  let vlog='Bucket chưa bật versioning. Một object được lưu với version ID null.';
+  function vDraw(){
+    $('#vMode').innerHTML=['Unversioned','Enabled','Suspended'].map(m=>`<button type="button" aria-pressed="${vs.mode===m}" ${m==='Unversioned'&&vs.left?'disabled':''}>${m}</button>`).join('');
+    const top=vs.list[0];
+    $('#vBtns').innerHTML=`<button class="btn sm primary" data-a="up">Upload version mới</button><button class="btn sm" data-a="del">Xóa report.pdf</button><button class="btn sm" data-a="unm" ${top&&top.mk?'':'disabled'}>Gỡ delete marker</button><button class="btn sm" data-a="old" ${vs.mode!=='Unversioned'&&vs.list.length>1?'':'disabled'}>Xóa vĩnh viễn version cũ nhất</button><button class="btn sm" data-a="reset">Đặt lại</button>`;
+    $('#vLog').textContent=vlog;
+    const g=$('#vGet');
+    if(!top){g.className='get nf';g.textContent='GET report.pdf → 404 Not Found (không có gì được lưu)'}
+    else if(top.mk){g.className='get nf';g.textContent='GET report.pdf → 404 Not Found (bản mới nhất là delete marker)'}
+    else{g.className='get okg';g.textContent=`GET report.pdf → 200 OK · edit ${top.ed} · version ${top.id}`}
+    $('#vStack').innerHTML=vs.list.length?vs.list.map((v,i)=>`<div class="ver${v.mk?' mk':''}${i===0?' top':''}"><span class="ico">${v.mk?'✕':'v'}</span><span>${v.mk?'Delete marker':'report.pdf · edit '+v.ed}<br><code>${v.id}</code></span>${i===0?'<span class="lt">mới nhất</span>':''}</div>`).join(''):'<div class="empty">Không có version nào. Object đã mất vĩnh viễn.</div>';
+  }
+  $('#vMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const m=b.textContent;if(m===vs.mode)return;
+    if(m!=='Unversioned')vs.left=true;vs.mode=m;
+    vlog=m==='Enabled'?'Đã bật versioning. Các object hiện có giữ version ID null. Các upload mới nhận ID duy nhất.':'Đã suspend versioning. Các version cũ vẫn còn. Upload và xóa mới dùng version ID null.';vDraw()});
+  $('#vBtns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+    if(a==='reset'){vs={mode:'Unversioned',left:false,list:[{id:'null',mk:false,ed:1}],ed:1};vlog='Đã đặt lại. Bucket chưa bật versioning với một object.';vDraw();return}
+    if(a==='up'){vs.ed++;
+      if(vs.mode==='Unversioned'){vs.list=[{id:'null',mk:false,ed:vs.ed}];vlog='Đã ghi đè. Không có versioning thì file cũ mất vĩnh viễn.'}
+      else if(vs.mode==='Enabled'){vs.list.unshift({id:rid(),mk:false,ed:vs.ed});vlog='Version mới được thêm lên trên cùng. Các version cũ được giữ lại (và bị tính phí).'}
+      else{vs.list=vs.list.filter(v=>v.id!=='null');vs.list.unshift({id:'null',mk:false,ed:vs.ed});vlog='Đang suspend: upload mới thay thế mọi version "null" hiện có. Các version có ID thật vẫn ở lại.'}}
+    if(a==='del'){
+      if(vs.mode==='Unversioned'){vs.list=[];vlog='Đã xóa vĩnh viễn. Không có đường quay lại.'}
+      else if(vs.mode==='Enabled'){vs.list.unshift({id:rid(),mk:true});vlog='Không dữ liệu nào bị xóa. S3 thêm một delete marker, nên GET giờ trả về 404. Các version cũ vẫn còn.'}
+      else{vs.list=vs.list.filter(v=>v.id!=='null');vs.list.unshift({id:'null',mk:true});vlog='Đang suspend: một delete marker có ID null thay thế mọi version null.'}}
+    if(a==='unm'){vs.list.shift();vlog='Đã gỡ delete marker. Version trước đó lại là bản mới nhất: object được "hoàn tác xóa".'}
+    if(a==='old'){const v=vs.list.pop();vlog=`Đã xóa version ${v.id} theo version ID của nó. Version đó mất vĩnh viễn. (MFA Delete sẽ yêu cầu MFA ở đây.)`}
+    vDraw()});
+  vDraw();
+
+  /* 7 transfer calc */
+  const SZ=[1,5,10,20,50,100,200,500,1000,5000];
+  const BW=[['100 Mbps',100],['1 Gbps',1000],['10 Gbps',10000]];let bw=1;
+  function mv(){
+    const tb=SZ[+$('#mvR').value];$('#mvTb').textContent=fmt(tb);
+    $('#mvBw').innerHTML=BW.map((b,i)=>`<button type="button" aria-pressed="${i===bw}">${b[0]}</button>`).join('');
+    const sec=tb*8e12/(BW[bw][1]*1e6*0.8),days=sec/86400;
+    $('#mvDays').textContent=days<1?fmt(sec/3600,1)+' giờ':fmt(days,days<10?1:0)+' ngày';
+    let s;
+    if(days<1)s='<b>Mạng.</b> Dùng DataSync qua internet hoặc Direct Connect.';
+    else if(days<=7)s='<b>Mạng vẫn ổn.</b> DataSync có thể lên lịch và điều tiết việc copy. Snowball sẽ không nhanh hơn.';
+    else s='<b>Snowball.</b> Mạng sẽ mất hơn khoảng một tuần. Hãy đặt nhiều thiết bị song song cho tập dữ liệu rất lớn.';
+    $('#mvSay').innerHTML=s+(days>7&&BW[bw][1]<10000?' Mẫu trong đề thi: "đường truyền chậm hoặc dùng chung, nhiều TB" = Snowball.':'');
+  }
+  $('#mvR').addEventListener('input',mv);
+  $('#mvBw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bw=[...b.parentNode.children].indexOf(b);mv()});
+  mv();
+
+  /* 8 game */
+  const SVC=['S3 Standard','Intelligent-Tiering','Standard-IA','One Zone-IA','Glacier Instant Retrieval','Glacier Flexible Retrieval','Glacier Deep Archive','EBS io2','Instance store','EFS','FSx for Windows','FSx for Lustre','S3 File Gateway','Tape Gateway','DataSync','Snowball Edge'];
+  const G=[
+    ['Ảnh y tế được đọc vài lần mỗi năm, phải mở trong mili-giây khi bác sĩ yêu cầu.','Glacier Instant Retrieval','Ít truy cập + ms = Glacier IR.'],
+    ['Data lake có mẫu truy cập khó đoán. Giảm tối đa chi phí mà không cần quản lý lifecycle.','Intelligent-Tiering','Mẫu không rõ, phân tầng tự động.'],
+    ['Thumbnail có thể tạo lại từ ảnh gốc, hiếm khi đọc, chi phí thấp nhất với truy cập ms.','One Zone-IA','Tạo lại được + ít truy cập = One Zone-IA.'],
+    ['Hồ sơ tài chính giữ 10 năm cho cơ quan quản lý, truy xuất trong 48 giờ là được.','Glacier Deep Archive','Rẻ nhất, khôi phục 12–48 giờ.'],
+    ['Bản sao lưu đọc khoảng mỗi tháng một lần, phải sống sót khi mất một AZ.','Standard-IA','Hằng tháng + multi-AZ = Standard-IA.'],
+    ['Ảnh website được đọc thường xuyên, lựa chọn mặc định.','S3 Standard','Truy cập thường xuyên, không phí truy xuất.'],
+    ['Một database Oracle trên EC2 cần 150.000 IOPS bền vững.','EBS io2','Provisioned IOPS SSD (Block Express).'],
+    ['Một cache tạm trên EC2 cần IOPS cao nhất; mất nó khi stop là chấp nhận được.','Instance store','Tạm thời, nhanh nhất.'],
+    ['Hàng trăm container Linux trên 3 AZ dùng chung các file.','EFS','NFS dùng chung, Linux, multi-AZ.'],
+    ['Ứng dụng Windows cần SMB file share tham gia Active Directory.','FSx for Windows','SMB + AD.'],
+    ['Một job HPC phải đọc dataset 50 TB từ S3 với độ trễ dưới mili-giây.','FSx for Lustre','HPC, liên kết với S3.'],
+    ['Ứng dụng on-prem ghi file qua NFS; file phải thành S3 object, kèm cache cục bộ.','S3 File Gateway','NFS/SMB đặt trước S3.'],
+    ['Thay băng từ sao lưu vật lý mà không đổi phần mềm sao lưu.','Tape Gateway','Thư viện băng ảo.'],
+    ['Di chuyển 30 TB từ NAS on-prem sang EFS qua đường 1 Gbps, có xác minh.','DataSync','Di chuyển online có kiểm tra tính toàn vẹn.'],
+    ['Chuyển 2 PB từ một data center có đường truyền dùng chung 200 Mbps trong vòng một tháng.','Snowball Edge','Mạng sẽ mất lâu hơn một tháng rất nhiều.'],
+    ['Lưu trữ dữ liệu đọc một hai lần mỗi năm; truy xuất standard trong vài giờ là chấp nhận được.','Glacier Flexible Retrieval','Truy xuất vài giờ, rẻ.']
+  ];
+  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=13?'Rất tốt. Bạn chọn đúng được kho lưu trữ.':'Xem lại Bài 2, 6 và 7, rồi chơi lại.'}</p><div class="choices"><button class="btn primary" id="gR">Chơi lại</button></div>`;
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
+    game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Tiếp →</button></div>`;
+      $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* 9 quiz */
+  const Q=[
+    {q:'Log được đọc thường xuyên trong 30 ngày, hiếm khi sau đó, và phải giữ 7 năm. Sau năm đầu, truy xuất trong 12 giờ là được. Kế hoạch HIỆU QUẢ CHI PHÍ NHẤT là gì?',o:['Giữ mọi thứ trong S3 Standard','Lifecycle: Standard → Standard-IA ở ngày 30 → Glacier Deep Archive ở ngày 365 → expire ở năm thứ 7','Lifecycle: Standard → One Zone-IA ở ngày 7 → xóa ở ngày 365','Intelligent-Tiering không có expiration'],c:1,e:'Ghép từng giai đoạn với một class, rồi expire. IA cần ít nhất 30 ngày; Deep Archive hợp với khôi phục trong 12 giờ.'},
+    {q:'Một data lake có mẫu truy cập khó đoán. Đội muốn giảm chi phí lưu trữ mà không có gánh nặng vận hành.',o:['S3 Standard-IA','S3 Intelligent-Tiering','Lifecycle rule chuyển sang Glacier sau 30 ngày','S3 One Zone-IA'],c:1,e:'Truy cập không rõ hoặc thay đổi + không quản lý = Intelligent-Tiering.'},
+    {q:'Thumbnail có thể tạo lại từ ảnh gốc. Chúng hiếm khi được đọc nhưng phải tải tức thì. Lựa chọn rẻ nhất?',o:['S3 Standard','S3 Standard-IA','S3 One Zone-IA','S3 Glacier Deep Archive'],c:2,e:'Dữ liệu tạo lại được có thể nằm trong một AZ. Vẫn truy cập mili-giây.'},
+    {q:'Ảnh lưu trữ cần dùng vài lần mỗi năm và phải sẵn sàng trong mili-giây.',o:['Glacier Flexible Retrieval với expedited retrieval','Glacier Instant Retrieval','Glacier Deep Archive','Standard'],c:1,e:'Expedited vẫn là vài phút. Glacier IR là mili-giây với giá lưu trữ.'},
+    {q:'Một ứng dụng upload các file video 20 GB lên S3 và việc upload thất bại trên mạng không ổn định.',o:['Dùng một PUT đơn với timeout dài hơn','Dùng multipart upload','Bật versioning','Dùng S3 Select'],c:1,e:'PUT đơn tối đa 5 GB. Multipart upload các phần song song và chỉ retry các phần lỗi.'},
+    {q:'Người dùng trên toàn thế giới upload các file lớn vào một bucket ở eu-west-1 và phàn nàn upload chậm.',o:['S3 Transfer Acceleration','CloudFront với caching','Cross-Region Replication','Một bucket lớn hơn'],c:0,e:'Upload đi tới edge gần nhất, rồi qua backbone của AWS.'},
+    {q:'Một công ty phải bảo vệ S3 object khỏi bị ghi đè và xóa nhầm và có thể khôi phục các version trước đó.',o:['Bật S3 Versioning','Bật Transfer Acceleration','Dùng One Zone-IA','Bật static website hosting'],c:0,e:'Versioning giữ mọi version; xóa tạo ra một delete marker. Thêm MFA Delete để bảo vệ thêm.'},
+    {q:'Một công ty đã bật Cross-Region Replication, nhưng các object được upload trước khi có rule bị thiếu ở đích.',o:['CRR copy các object hiện có sau 24 giờ','Dùng S3 Batch Replication cho các object hiện có','Bật Transfer Acceleration','Bật Requester Pays'],c:1,e:'Replication chỉ áp dụng cho object mới. Batch Replication xử lý các object đã có.'},
+    {q:'Điều gì bắt buộc phải có trên cả hai bucket trước khi cấu hình S3 replication?',o:['Cùng storage class','Đã bật versioning','Mã hóa SSE-C','Cùng tài khoản AWS'],c:1,e:'Versioning ở nguồn và đích. Tài khoản và class có thể khác.'},
+    {q:'Phải tạo thumbnail mỗi khi một ảnh được upload lên S3, với hạ tầng ít nhất.',o:['Poll bucket từ EC2 mỗi phút','S3 Event Notification invoke một Lambda function','Báo cáo S3 Inventory','CloudTrail Insights'],c:1,e:'Hướng sự kiện, serverless.'},
+    {q:'Một website tĩnh trên S3 cần HTTPS trên domain riêng.',o:['Bật HTTPS trong cài đặt S3 website hosting','Đặt CloudFront phía trước, với chứng chỉ ACM (us-east-1) và OAC','Dùng ALB phía trước S3','Dùng S3 Transfer Acceleration'],c:1,e:'Endpoint website của S3 chỉ có HTTP. CloudFront thêm HTTPS.'},
+    {q:'Một ứng dụng nhận lỗi 503 Slow Down khi đọc nhiều object dưới cùng một prefix.',o:['Chuyển sang One Zone-IA','Rải các object ra nhiều prefix','Bật versioning','Dùng EC2 instance lớn hơn'],c:1,e:'Giới hạn tốc độ request tính theo prefix. Nhiều prefix hơn = nhiều request mỗi giây hơn.'},
+    {q:'Nhiều EC2 instance Linux ở nhiều AZ phải đọc và ghi cùng các file đồng thời.',o:['EBS với Multi-Attach','Amazon EFS','Instance store','S3 Glacier'],c:1,e:'NFS dùng chung xuyên AZ. Multi-Attach chỉ trong một AZ và cần cluster file system.'},
+    {q:'Một ứng dụng Windows cần lưu trữ dùng chung bằng SMB với quyền Active Directory.',o:['Amazon EFS','FSx for Windows File Server','FSx for Lustre','EBS gp3'],c:1,e:'SMB + AD = FSx for Windows. EFS là NFS Linux.'},
+    {q:'Một workload HPC genomics phải xử lý dữ liệu lưu trong S3 với độ trễ dưới mili-giây, và ghi kết quả ngược lại S3.',o:['FSx for Lustre liên kết với S3 bucket','EFS Max I/O','Chỉ S3 Express One Zone','Storage Gateway'],c:0,e:'Lustre được xây cho HPC và tích hợp trực tiếp với S3.'},
+    {q:'Server on-prem cần truy cập NFS tới các file được lưu dưới dạng object trong S3, với truy cập độ trễ thấp cho các file gần đây.',o:['Volume Gateway chế độ stored','S3 File Gateway','Tape Gateway','DataSync'],c:1,e:'File Gateway: NFS/SMB tới S3 kèm cache cục bộ.'},
+    {q:'Một công ty phải di chuyển 500 TB lên S3 trong 3 tuần. Đường internet của họ là 100 Mbps.',o:['DataSync qua internet','Thiết bị Snowball Edge','S3 Transfer Acceleration','Site-to-Site VPN'],c:1,e:'500 TB ở 100 Mbps mất hơn một năm. Hãy gửi thiết bị.'},
+    {q:'Một công ty cần chuyển file theo lịch, có xác minh, từ NFS on-prem sang Amazon EFS.',o:['AWS DataSync','Snowball Edge','S3 File Gateway','AWS Transfer Family'],c:0,e:'DataSync: online, có lịch, mã hóa và kiểm tra toàn vẹn, ghi vào EFS.'},
+    {q:'Một job xử lý tạm thời cần IOPS đĩa cao nhất có thể trên EC2. Mất dữ liệu khi stop là chấp nhận được.',o:['EBS gp3','EBS io2','Instance store','EFS'],c:2,e:'Gắn vật lý, nhanh nhất, tạm thời.'},
+    {q:'Một công ty chia sẻ dataset lớn trong S3 với các đối tác nghiên cứu và muốn đối tác trả phí khi tải xuống.',o:['Pre-signed URL','Requester Pays bucket','CloudFront signed cookies','S3 Object Lock'],c:1,e:'Requester Pays chuyển chi phí request và truyền dữ liệu sang người yêu cầu.'}
+  ];
+  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Bạn đã sẵn sàng cho phần storage.':pct>=65?'Gần đạt. Nhắm 75–80%. Làm lại các câu sai.':'Xem lại các bài học rồi làm lại.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Làm lại bài thi</button></div>`;
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+    const s=Q[qi];
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* cheat */
+  const C=[
+    ['Truy cập thường xuyên, mặc định','S3 Standard'],
+    ['Truy cập không rõ / thay đổi, không muốn quản lý','Intelligent-Tiering'],
+    ['Truy cập hằng tháng, multi-AZ, ms','Standard-IA'],
+    ['Ít truy cập, tạo lại được','One Zone-IA'],
+    ['Hiếm truy cập nhưng cần mili-giây','Glacier Instant Retrieval'],
+    ['Lưu trữ, vài phút tới vài giờ','Glacier Flexible Retrieval'],
+    ['Rẻ nhất, 12–48 giờ, lưu giữ nhiều năm','Glacier Deep Archive'],
+    ['Một chữ số ms, cạnh compute','S3 Express One Zone'],
+    ['Chuyển hoặc xóa dữ liệu theo tuổi','Lifecycle rule'],
+    ['Khi nào nên chuyển sang IA?','Storage Class Analysis'],
+    ['File > 5 GB / upload không ổn định','Multipart upload'],
+    ['Upload đường xa chậm','Transfer Acceleration'],
+    ['503 Slow Down','Rải ra nhiều prefix'],
+    ['Khôi phục object bị xóa / ghi đè','Versioning (+ MFA Delete)'],
+    ['Copy sang Region khác','Cross-Region Replication'],
+    ['Replicate các object đã có','S3 Batch Replication'],
+    ['Replication trong 15 phút, có SLA','Replication Time Control'],
+    ['Một endpoint global cho nhiều bucket','Multi-Region Access Point'],
+    ['Phản ứng với upload','Event notification → Lambda / SQS / SNS / EventBridge'],
+    ['Site tĩnh HTTPS','CloudFront + ACM + OAC'],
+    ['Đối tác trả phí tải xuống','Requester Pays'],
+    ['Thao tác trên hàng tỷ object','S3 Batch Operations'],
+    ['SQL trên file trong S3','Athena'],
+    ['Boot / đĩa đa dụng','EBS gp3'],
+    ['IOPS bền vững cao nhất trên EBS','io2 Block Express'],
+    ['Throughput tuần tự lớn, rẻ','st1 (không boot)'],
+    ['Đĩa tạm, nhanh nhất','Instance store'],
+    ['File Linux dùng chung, multi-AZ','EFS'],
+    ['Windows SMB + AD','FSx for Windows File Server'],
+    ['HPC / ML trên dữ liệu S3','FSx for Lustre'],
+    ['NFS + SMB + iSCSI, NetApp','FSx for NetApp ONTAP'],
+    ['NFS/SMB on-prem dựa trên S3','S3 File Gateway'],
+    ['Thay băng từ','Tape Gateway'],
+    ['Di chuyển online, theo lịch, có xác minh','DataSync'],
+    ['Quá nhiều dữ liệu cho đường mạng','Snowball Edge'],
+    ['SFTP vào S3','Transfer Family'],
+    ['Sao lưu tập trung xuyên dịch vụ','AWS Backup (+ Vault Lock)']
+  ];
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA Migration Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive consoles inside lessons. Same system as the other SAA playbooks. */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+section.lesson>*{min-width:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:10px}
+h3{font-size:1.2rem;font-weight:700}
+.hint{font-size:.85rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;min-width:0}
+.box>*{min-width:0}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c h3{font-size:1.05rem}
+.c p,.c li{font-size:.9rem}
+.c ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.c .kw{font-size:.82rem;color:var(--accent);font-weight:500}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.tag.amb{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td.y{color:var(--allow);font-weight:600} td.n{color:var(--deny);font-weight:600} td.m{color:var(--amber);font-weight:600}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tg .t{font-size:.88rem;font-weight:500}
+.say{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.say b{font-family:var(--f-display);font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.86rem;text-align:left}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sliders label{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.85rem;font-weight:500}
+.sliders label span{display:flex;justify-content:space-between;gap:8px}
+.sliders label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.sliders input{accent-color:var(--accent);width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.stat .v{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.work{font-family:var(--f-mono);font-size:.84rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:grid;gap:2px;overflow-x:auto}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.08rem;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.svc button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:.86rem;font-weight:500;text-align:left}
+.svc button:hover:not(:disabled){border-color:var(--accent)}
+.svc button.right{border-color:var(--allow);background:var(--allow-soft)}
+.svc button.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.svc button:disabled{cursor:default}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+.cheat{display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 7 Rs strip */
+.rs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.rs div{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 8px;display:grid;gap:4px;align-content:start;transition:border-color .15s,box-shadow .15s}
+.rs div.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.rs b{font-family:var(--f-display);font-size:.98rem}
+.rs span{font-size:.76rem;color:var(--muted);line-height:1.35}
+.rs .eff{font-family:var(--f-mono);font-size:.68rem;color:var(--accent)}
+@media (max-width:760px){.rs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* DMS flow */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.flow .stage{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;display:grid;gap:6px;align-content:start;position:relative}
+.flow .stage:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+.flow .stage .sl{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.flow .stage b{font-family:var(--f-display)}
+.flow .stage span{font-size:.82rem;color:var(--muted)}
+@media (max-width:640px){.flow{grid-template-columns:1fr;gap:18px}.flow .stage:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}}
+/* transfer bars */
+.tbars{display:grid;gap:8px}
+.tbar{display:grid;grid-template-columns:170px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:.88rem}
+.tbar .track{height:16px;border-radius:4px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.tbar .fill{height:100%;background:var(--accent);border-radius:3px;min-width:2px;transition:width .25s}
+.tbar.best .fill{background:var(--allow)}
+.tbar.best span:first-child{font-weight:600}
+.tbar .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:520px){.tbar{grid-template-columns:minmax(0,1fr) 100px}.tbar .track{grid-column:1/-1;grid-row:2}}
+
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Migration & Transfer <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="migration.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · Module 10 · 7 Rs, MGN, DMS, DataSync, Transfer Family, Storage Gateway, Snow</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- 1 SEVEN Rs -->
+<section class="lesson" data-id="rs" data-name="7 chữ R">
+  <div class="eyebrow">Bài 1 · 10 phút</div>
+  <h2>Mọi câu hỏi về migration đều bắt đầu từ một chiến lược: 7 chữ R</h2>
+  <p class="lede">Câu hỏi cho bạn biết công ty chấp nhận thay đổi tới mức nào. "Nhanh nhất có thể, không đổi code" là một đầu; "cloud-native, scale tới hàng triệu" là đầu kia.</p>
+
+  <div class="rs" id="rsStrip"></div>
+  <h3>Đây là chữ R nào?</h3>
+  <div class="chips" id="rsQ"></div>
+  <p class="say" id="rsSay">Chọn một tình huống.</p>
+
+  <h3>Khám phá và lập kế hoạch trước khi chuyển</h3>
+  <div class="cards">
+    <div class="c"><header><h3>Application Discovery Service</h3><span class="tag">kiểm kê</span></header><p>Thu thập cấu hình server, mức sử dụng và <b>các phụ thuộc</b> từ on-prem. Collector không agent (VMware) cho kiểm kê và hiệu năng; agent bổ sung process đang chạy và các kết nối mạng.</p></div>
+    <div class="c"><header><h3>Migration Hub</h3><span class="tag">theo dõi</span></header><p>Một nơi theo dõi trạng thái migration xuyên các công cụ (MGN, DMS) và nhóm server thành các ứng dụng.</p></div>
+    <div class="c"><header><h3>Migration Evaluator</h3><span class="tag">business case</span></header><p>Dựng business case chi phí / TCO từ mức sử dụng on-prem: "chạy cái này trên AWS tốn bao nhiêu?"</p></div>
+  </div>
+  <div class="remember"><b>Từ khóa:</b> "lift and shift", "thay đổi tối thiểu", "nhanh chóng" → <b>Rehost</b> với MGN. "Chuyển database sang dịch vụ được quản lý nhưng giữ ứng dụng" → <b>Replatform</b>. "Thay bằng SaaS" → <b>Repurchase</b>.</div>
+</section>
+
+<!-- 2 SERVERS -->
+<section class="lesson" data-id="servers" data-name="Server & VM">
+  <div class="eyebrow">Bài 2 · 10 phút</div>
+  <h2>Di chuyển server: Application Migration Service</h2>
+
+  <div class="cards">
+    <div class="c"><header><h3>AWS Application Migration Service (MGN)</h3><span class="tag ok">đáp án mặc định</span></header><ul><li>Agent trên mỗi server nguồn thực hiện <b>replication liên tục ở mức block</b> tới một staging area trong AWS</li><li>Chạy <b>test instance</b>, rồi <b>cutover</b> ngắn: downtime vài phút</li><li>Máy vật lý, VMware, Hyper-V, cloud khác</li><li>Thay thế Server Migration Service (SMS) và CloudEndure Migration cũ</li></ul></div>
+    <div class="c"><header><h3>VM Import/Export</h3><span class="tag">image</span></header><p>Import một VM image (OVA, VMDK, VHD) thành AMI, hoặc export một instance ngược lại. Chuyển đổi image một lần, không replication liên tục.</p></div>
+    <div class="c"><header><h3>Elastic Disaster Recovery (DRS)</h3><span class="tag amb">DR, không phải migration</span></header><p>Cùng công nghệ replication với MGN, nhưng giữ server được nhân bản <b>để phục hồi</b>: RPO thấp (vài giây), RTO tính bằng phút, chỉ trả phí staging rẻ cho tới khi failover.</p></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Nhu cầu</th><th>Đáp án</th></tr></thead>
+    <tbody>
+      <tr><td>Lift-and-shift 300 VM với downtime tối thiểu</td><td>MGN</td></tr>
+      <tr><td>Đưa một VM image "vàng" vào AWS</td><td>VM Import/Export</td></tr>
+      <tr><td>Server on-prem phải failover sang AWS nếu data center cháy</td><td>Elastic Disaster Recovery</td></tr>
+      <tr><td>Biết các phụ thuộc của server trước khi chuyển</td><td>Application Discovery Service (agent)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 3 DATABASES -->
+<section class="lesson" data-id="db" data-name="DMS & SCT">
+  <div class="eyebrow">Bài 3 · 14 phút · thi rất nhiều</div>
+  <h2>Di chuyển database: DMS và SCT</h2>
+  <p class="lede">DMS copy dữ liệu trong khi nguồn vẫn chạy. SCT chuyển đổi schema khi engine thay đổi.</p>
+
+  <div class="flow">
+    <div class="stage"><span class="sl">Nguồn</span><b>Oracle / SQL Server / MySQL on-prem…</b><span>Vẫn online trong suốt quá trình migration</span></div>
+    <div class="stage"><span class="sl">DMS replication</span><b>Replication instance hoặc DMS Serverless</b><span>Full load, rồi <b>CDC</b> (change data capture) giữ đích đồng bộ</span></div>
+    <div class="stage"><span class="sl">Đích</span><b>RDS, Aurora, Redshift, DynamoDB, S3, Kinesis…</b><span>Cutover khi độ trễ gần bằng không</span></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Loại migration</th><th>Ví dụ</th><th>Chuyển đổi schema?</th><th>Công cụ</th></tr></thead>
+    <tbody>
+      <tr><td>Homogeneous</td><td>MySQL → RDS for MySQL, Oracle → RDS for Oracle</td><td class="n">Không</td><td>DMS (hoặc dump/restore native)</td></tr>
+      <tr class="hi"><td>Heterogeneous</td><td>Oracle → Aurora PostgreSQL, SQL Server → Aurora MySQL</td><td class="y">Có</td><td><b>SCT</b> (hoặc DMS Schema Conversion) + DMS</td></tr>
+      <tr><td>Vào một warehouse</td><td>Oracle DW → Redshift</td><td class="y">Có</td><td>SCT (kèm data extraction agent) + DMS</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="cards">
+    <div class="c"><h3>Replication liên tục</h3><p>DMS với <b>CDC</b> có thể chạy nhiều tuần: migrate, rồi tiếp tục đồng bộ cho tới cutover. Cũng dùng để replicate liên tục vào S3 hoặc Kinesis.</p></div>
+    <div class="c"><h3>High availability</h3><p>Replication instance Multi-AZ: một standby ở AZ khác cho các task chạy lâu.</p></div>
+    <div class="c"><h3>Database rất lớn</h3><p>Đường truyền chậm + nhiều TB: nạp bản copy ban đầu offline (Snowball Edge), rồi để DMS CDC bắt kịp.</p></div>
+    <div class="c"><h3>Không dành cho</h3><p>DMS migrate dữ liệu, không phải logic stored procedure hay code ứng dụng. SCT đánh dấu phần cần làm thủ công.</p></div>
+  </div>
+  <div class="remember"><b>Bẫy trong đề:</b> Đổi engine → SCT + DMS. Cùng engine → chỉ DMS. "Downtime tối thiểu" → DMS với CDC, không phải dump rồi restore.</div>
+</section>
+
+<!-- 4 ONLINE TRANSFER -->
+<section class="lesson" data-id="online" data-name="Truyền online">
+  <div class="eyebrow">Bài 4 · 15 phút · thi rất nhiều</div>
+  <h2>Di chuyển file qua mạng</h2>
+
+  <div class="cards">
+    <div class="c"><header><h3>DataSync</h3><span class="tag ok">copy khối lượng lớn, theo lịch</span></header><ul><li>Agent on-prem đọc <b>NFS, SMB, HDFS</b>, object storage, cloud khác</li><li>Ghi vào <b>S3 (mọi class), EFS, FSx</b>; cũng copy giữa các dịch vụ lưu trữ AWS</li><li>Mã hóa khi truyền, kiểm tra tính toàn vẹn, giữ metadata và quyền</li><li>Lập lịch, giới hạn băng thông, chạy incremental</li></ul><p class="kw">"migrate NFS share sang EFS", "chuyển dữ liệu file lên S3 theo lịch" → DataSync</p></div>
+    <div class="c"><header><h3>Transfer Family</h3><span class="tag">SFTP / FTPS / FTP / AS2</span></header><p>Endpoint được quản lý đặt trước S3 hoặc EFS. Đối tác tiếp tục dùng client và script SFTP của họ; bạn không phải chạy FTP server nữa.</p><p class="kw">"đối tác upload qua SFTP" → Transfer Family</p></div>
+    <div class="c"><header><h3>Storage Gateway</h3><span class="tag amb">hybrid, liên tục</span></header><ul><li><b>S3 File Gateway</b>: NFS/SMB share, file lưu dưới dạng S3 object, có cache cục bộ</li><li><b>Volume Gateway</b>: iSCSI. <i>Cached</i>: dữ liệu chính ở AWS. <i>Stored</i>: dữ liệu chính ở local, sao lưu lên AWS dưới dạng EBS snapshot</li><li><b>Tape Gateway</b>: thư viện băng ảo cho phần mềm sao lưu hiện có → S3 / Glacier</li></ul></div>
+    <div class="c"><header><h3>S3 Transfer Acceleration</h3><span class="tag">đường dài</span></header><p>Upload vào edge location gần nhất và đi trên backbone của AWS tới bucket. Dành cho người dùng ở xa Region của bucket.</p></div>
+    <div class="c"><header><h3>Direct Connect</h3><span class="tag">đường riêng</span></header><p>Băng thông ổn định và giá egress thấp hơn. Mất <b>vài tuần</b> để cấp phát, nên không hợp với việc chuyển một lần khẩn cấp. Tự nó không mã hóa: thêm VPN hoặc MACsec.</p></div>
+  </div>
+
+  <div class="remember"><b>DataSync so với Storage Gateway:</b> DataSync <i>di chuyển</i> dữ liệu (migration, copy định kỳ). Storage Gateway <i>giữ cho ứng dụng on-prem tiếp tục chạy</i> trên lưu trữ cloud về lâu dài.</div>
+
+  <h3>Mạng hay xe tải? Công cụ tính thời gian truyền</h3>
+  <div class="box">
+    <div class="sliders">
+      <label for="tTb"><span>Dữ liệu cần chuyển <b id="tTbV"></b></span><input type="range" id="tTb" min="1" max="1000" value="100"></label>
+      <label for="tBw"><span>Băng thông đường truyền <b id="tBwV"></b></span><input type="range" id="tBw" min="0" max="7" value="3"></label>
+      <label for="tUt"><span>Phần đường truyền bạn dùng được <b id="tUtV"></b></span><input type="range" id="tUt" min="10" max="100" step="5" value="70"></label>
+    </div>
+    <div class="tbars" id="tBars"></div>
+    <p class="say" id="tSay"></p>
+    <p class="hint">Thời gian mạng = dữ liệu × 8 ÷ (băng thông × phần sử dụng). Thời gian Snowball Edge là con số đầu-cuối ước lượng (đặt, giao, copy, gửi trả, import) khoảng một tuần; các thiết bị làm việc song song.</p>
+  </div>
+</section>
+
+<!-- 5 SNOW -->
+<section class="lesson" data-id="snow" data-name="Snow family">
+  <div class="eyebrow">Bài 5 · 8 phút</div>
+  <h2>Truyền offline và edge: Snow family</h2>
+
+  <div class="cards">
+    <div class="c"><header><h3>Snowball Edge Storage Optimized</h3><span class="tag ok">TB → PB</span></header><p>Thiết bị chắc chắn được gửi tới bạn. Từ hàng chục tới 200+ TB mỗi thiết bị; đặt nhiều cái song song cho petabyte. Dữ liệu được mã hóa bằng KMS key.</p></div>
+    <div class="c"><header><h3>Snowball Edge Compute Optimized</h3><span class="tag">edge compute</span></header><p>Nhiều vCPU hơn (GPU tùy chọn) để chạy EC2 instance hoặc Lambda function ở địa điểm mất kết nối: tàu, mỏ, phòng thí nghiệm hiện trường.</p></div>
+    <div class="c"><header><h3>Tên cũ bạn có thể gặp</h3><span class="tag amb">lịch sử đề thi</span></header><p><b>Snowcone</b>: thiết bị nhỏ (8–14 TB) có DataSync agent. <b>Snowmobile</b>: một chiếc xe tải cho exabyte. AWS đã ngừng cung cấp cả hai cho khách hàng mới, nhưng các câu hỏi cũ vẫn dùng chúng.</p></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Sự thật</th><th>Vì sao quan trọng</th></tr></thead>
+    <tbody>
+      <tr><td>Snowball import vào <b>S3</b></td><td>Muốn Glacier? Import vào S3, rồi một lifecycle rule sẽ chuyển nó.</td></tr>
+      <tr><td>Dùng khi mạng mất hơn ~một tuần</td><td>Hoặc băng thông dùng chung với production, đắt, hoặc không có.</td></tr>
+      <tr><td>Quản lý bằng AWS OpsHub</td><td>GUI để mở khóa, copy và giám sát thiết bị.</td></tr>
+      <tr><td>Địa điểm mất kết nối / kết nối hạn chế</td><td>Edge compute trên Snowball Edge.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="remember"><b>Quyết định:</b> nhỏ hoặc liên tục → DataSync qua internet/DX. Rất lớn, một lần và đường truyền chậm → Snowball Edge. Truy cập hybrid liên tục → Storage Gateway. Đối tác dùng SFTP → Transfer Family.</div>
+</section>
+
+<!-- 6 GAME -->
+<section class="lesson" data-id="practice" data-name="Chọn dịch vụ">
+  <div class="eyebrow">Bài 6 · trò chơi</div>
+  <h2>Chọn dịch vụ migration</h2>
+  <p class="lede">16 tình huống. Hãy hỏi: server, database, file, hay offline?</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 7 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 7 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA về migration</h2>
+  <p class="lede">20 câu theo phong cách đề thi thật.</p>
+  <div class="card" id="quizBox"></div>
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store={
+    get(k,d){try{const v=localStorage.getItem('migpb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('migpb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const seg=(el,opts,cur)=>{el.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('')};
+  const onSeg=(el,fn)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)fn(b.textContent)});
+
+  /* tabs */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;rail.appendChild(li)});
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur)});
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+(next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab',lessons[0].dataset.id));
+
+  /* ---------- playbook widgets + data ---------- */
+  /* 1 seven Rs */
+  const RS=[
+    ['Retire','Tắt nó đi','không'],['Retain','Tạm giữ on-prem','không'],['Rehost','Lift and shift','MGN'],
+    ['Relocate','Chuyển hypervisor','VMware Cloud on AWS'],['Replatform','Nâng, chỉnh nhẹ, chuyển','RDS, Beanstalk'],
+    ['Repurchase','Bỏ đi và mua mới','SaaS'],['Refactor','Thiết kế lại theo cloud-native','Lambda, DynamoDB']
+  ];
+  const RQ=[
+    ['Chuyển 200 VM thật nhanh, không đổi code.',2,'Không thay đổi + tốc độ = Rehost với Application Migration Service.'],
+    ['Giữ ứng dụng trên EC2 nhưng chuyển database MySQL của nó sang RDS.',4,'Tối ưu nhỏ mà không viết lại = Replatform.'],
+    ['Thay hệ thống CRM tự host bằng Salesforce.',5,'Mua một sản phẩm SaaS = Repurchase.'],
+    ['Một server báo cáo cũ không ai dùng trong một năm.',0,'Ngừng hoạt động = Retire.'],
+    ['Một ứng dụng mainframe phải ở lại on-prem theo hợp đồng cho tới 2028.',1,'Xem xét lại sau = Retain.'],
+    ['Xây lại monolith thành microservice trên Lambda để scale toàn cầu.',6,'Kiến trúc mới = Refactor.'],
+    ['Chuyển nguyên cả môi trường vSphere, giữ công cụ VMware.',3,'Chuyển ở cấp hypervisor = Relocate.']
+  ];
+  let rI=-1;
+  function rsDraw(){
+    $('#rsStrip').innerHTML=RS.map((r,i)=>`<div class="${rI>=0&&RQ[rI][1]===i?'on':''}"><b>${r[0]}</b><span>${r[1]}</span><span class="eff">${r[2]}</span></div>`).join('');
+  }
+  $('#rsQ').innerHTML=RQ.map((r,i)=>`<button type="button" class="chip" data-i="${i}">${r[0]}</button>`).join('');
+  $('#rsQ').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;rI=+b.dataset.i;
+    $('#rsQ').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===rI));
+    $('#rsSay').innerHTML='<b>'+RS[RQ[rI][1]][0]+'.</b> '+RQ[rI][2];rsDraw()});
+  rsDraw();
+
+  /* 4 transfer calculator */
+  const BW=[[50,'50 Mbps'],[100,'100 Mbps'],[500,'500 Mbps'],[1000,'1 Gbps'],[2000,'2 Gbps'],[5000,'5 Gbps'],[10000,'10 Gbps'],[100000,'100 Gbps']];
+  function dur(days){if(days<1/24)return fmt(days*1440,0)+' phút';if(days<1)return fmt(days*24,1)+' giờ';if(days<60)return fmt(days,1)+' ngày';return fmt(days/30.4,1)+' tháng'}
+  function transfer(){
+    const tb=+$('#tTb').value,bw=BW[+$('#tBw').value],ut=+$('#tUt').value/100;
+    $('#tTbV').textContent=tb>=1000?'1 PB':tb+' TB';$('#tBwV').textContent=bw[1];$('#tUtV').textContent=Math.round(ut*100)+'%';
+    const netDays=tb*8e12/(bw[0]*1e6*ut)/86400;
+    const dev=Math.ceil(tb/210),snowDays=7+(dev>10?3:0);
+    const rows=[['Mạng ('+bw[1]+')',netDays],['Snowball Edge ×'+dev,snowDays]];
+    const max=Math.max(...rows.map(r=>r[1]));const best=netDays<=snowDays?0:1;
+    $('#tBars').innerHTML=rows.map((r,i)=>`<div class="tbar ${i===best?'best':''}"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${Math.max(1,r[1]/max*100)}%"></div></div><span class="val">${dur(r[1])}</span></div>`).join('');
+    let say;
+    if(netDays<=2)say=`<b>Dùng mạng.</b> ${dur(netDays)} với DataSync (hoặc S3 Transfer Acceleration cho người dùng ở xa). Một thiết bị sẽ chậm hơn.`;
+    else if(netDays<=snowDays)say=`<b>Mạng vẫn thắng</b> (${dur(netDays)}), nhưng nó làm nghẽn đường truyền nhiều ngày. Nếu đường truyền dùng chung với production, hãy giới hạn tốc độ DataSync hoặc cân nhắc Snowball.`;
+    else say=`<b>Hãy gửi thiết bị.</b> Mạng cần ${dur(netDays)}. ${dev} thiết bị Snowball Edge chạy song song mất khoảng ${snowDays} ngày. Sau đó giữ các thay đổi mới đồng bộ bằng DataSync (file) hoặc DMS CDC (database).`;
+    $('#tSay').innerHTML=say;
+  }
+  ['#tTb','#tBw','#tUt'].forEach(id=>$(id).addEventListener('input',transfer));transfer();
+
+  /* game data */
+  const SVC=['Application Migration Service','VM Import/Export','Elastic Disaster Recovery','Application Discovery Service','Migration Evaluator','DMS','SCT + DMS','DataSync','Transfer Family','S3 File Gateway','Volume Gateway','Tape Gateway','S3 Transfer Acceleration','Snowball Edge','Direct Connect','Retire'];
+  const G=[
+    ['Lift-and-shift 400 VM on-prem với downtime cutover vài phút.','Application Migration Service','Replication block liên tục + cutover.'],
+    ['Chuyển một VMware image thành AMI.','VM Import/Export','Import image một lần.'],
+    ['Nhân bản server on-prem lên AWS để có thể phục hồi trong vài phút sau thảm họa.','Elastic Disaster Recovery','DR, không phải migration.'],
+    ['Vẽ bản đồ server on-prem nào nói chuyện với nhau trước khi chuyển.','Application Discovery Service','Agent thu thập các kết nối mạng.'],
+    ['Dựng business case so sánh chi phí on-prem với AWS.','Migration Evaluator','Dự báo TCO / chi phí.'],
+    ['Chuyển một database MySQL 2 TB sang RDS for MySQL với downtime tối thiểu.','DMS','Cùng engine; full load + CDC.'],
+    ['Migrate Oracle sang Aurora PostgreSQL.','SCT + DMS','Đổi engine cần chuyển đổi schema.'],
+    ['Copy 40 TB từ một NFS share sang Amazon EFS, rồi đồng bộ thay đổi mỗi đêm.','DataSync','Copy hàng loạt + incremental theo lịch.'],
+    ['Đối tác phải tiếp tục upload file bằng script SFTP hiện có của họ, vào S3.','Transfer Family','Endpoint SFTP được quản lý.'],
+    ['Ứng dụng on-prem ghi file vào một SMB share, mọi thứ phải được lưu trong S3 kèm cache cục bộ.','S3 File Gateway','Truy cập file hybrid.'],
+    ['Phần mềm sao lưu ghi ra băng từ; thay thư viện băng mà không đổi phần mềm.','Tape Gateway','Thư viện băng ảo.'],
+    ['Lưu trữ block iSCSI on-prem, dữ liệu chính ở AWS với dữ liệu hay dùng được cache cục bộ.','Volume Gateway','Cached volume.'],
+    ['Người dùng toàn thế giới upload video lớn lên một S3 bucket ở us-east-1 quá chậm.','S3 Transfer Acceleration','Vào qua edge + backbone AWS.'],
+    ['Chuyển 500 TB qua đường truyền 100 Mbps trong vòng 3 tuần.','Snowball Edge','Mạng sẽ mất hơn một năm.'],
+    ['Cần kết nối riêng, ổn định, băng thông cao cho workload hybrid liên tục.','Direct Connect','Đường riêng dedicated.'],
+    ['Một server legacy đã một năm không có người dùng.','Retire','Tắt nó đi. Migration rẻ nhất.']
+  ];
+
+  /* quiz */
+  const Q=[
+    {q:'Một công ty phải migrate hàng trăm VM on-premises sang AWS nhanh nhất có thể với thay đổi tối thiểu và downtime cutover tối thiểu.',o:['AWS Application Migration Service','AWS DataSync','AWS Database Migration Service','Xây lại các ứng dụng trên Lambda'],c:0,e:'Rehost với MGN: replication liên tục, cutover ngắn.'},
+    {q:'Một công ty đang migrate database Oracle on-premises sang Amazon Aurora PostgreSQL. Họ nên dùng gì?',o:['Chỉ DMS','AWS SCT để chuyển đổi schema và DMS để migrate dữ liệu','DataSync','Snowball Edge'],c:1,e:'Migration heterogeneous cần chuyển đổi schema.'},
+    {q:'Một database MySQL phải chuyển sang RDS for MySQL trong khi vẫn online; cửa sổ cutover là 10 phút.',o:['mysqldump và restore','DMS full load với replication liên tục (CDC)','Snowball Edge','VM Import/Export'],c:1,e:'CDC giữ đích đồng bộ cho tới cutover.'},
+    {q:'Một công ty phải copy 50 TB từ một NFS server on-premises sang Amazon EFS và giữ đồng bộ hằng tuần cho tới cutover.',o:['AWS DataSync','S3 Transfer Acceleration','Storage Gateway Tape Gateway','AWS Transfer Family'],c:0,e:'DataSync xử lý NFS → EFS với các lần chạy incremental theo lịch.'},
+    {q:'Các đối tác kinh doanh upload file qua SFTP lên một server on-prem. Công ty muốn lưu file trong S3 mà không đổi quy trình của đối tác.',o:['AWS Transfer Family SFTP endpoint dùng S3 làm backend','S3 File Gateway','DataSync','CloudFront signed URL'],c:0,e:'SFTP được quản lý đặt trước S3.'},
+    {q:'Một công ty có 600 TB cần chuyển lên S3. Đường internet 1 Gbps của họ dùng chung với production. Việc chuyển phải xong trong một tháng.',o:['DataSync qua internet','Vài thiết bị Snowball Edge','S3 Transfer Acceleration','Một kết nối Direct Connect mới'],c:1,e:'Mạng sẽ mất nhiều tháng với một phần nhỏ của 1 Gbps; DX mất vài tuần để cấp phát.'},
+    {q:'Ứng dụng on-premises cần truy cập độ trễ thấp tới các file được lưu bền vững trong S3, qua một SMB share.',o:['S3 File Gateway','Volume Gateway chế độ stored','Snowball Edge','Transfer Family'],c:0,e:'File Gateway mở S3 dưới dạng NFS/SMB với cache cục bộ.'},
+    {q:'Một công ty muốn thay băng từ vật lý cho phần mềm sao lưu và giữ bản sao lưu trong S3 Glacier Deep Archive.',o:['Tape Gateway','DataSync','S3 File Gateway','EBS snapshot'],c:0,e:'Thư viện băng ảo; băng được lưu trữ sẽ vào Glacier/Deep Archive.'},
+    {q:'Một công ty muốn lưu trữ block on-prem với toàn bộ dữ liệu giữ ở local và sao lưu bất đồng bộ lên AWS.',o:['Volume Gateway stored volume','Volume Gateway cached volume','S3 File Gateway','EFS'],c:0,e:'Chế độ stored: dữ liệu chính ở local, snapshot ở AWS.'},
+    {q:'Người dùng mobile khắp thế giới upload file lớn lên một S3 bucket ở một Region và phàn nàn upload chậm.',o:['S3 Transfer Acceleration','S3 Cross-Region Replication','Một bucket lớn hơn','Snowball'],c:0,e:'Edge location + tốc độ backbone cho upload đường xa.'},
+    {q:'Dữ liệu import bằng Snowball Edge phải kết thúc trong S3 Glacier Deep Archive.',o:['Import vào S3 và dùng lifecycle rule để chuyển nó','Yêu cầu AWS import thẳng vào Glacier','Dùng Tape Gateway','Dùng DataSync từ thiết bị tới Glacier vault'],c:0,e:'Snowball import vào S3; lifecycle chuyển nó.'},
+    {q:'Một tàu nghiên cứu không có internet phải chạy phân tích trên dữ liệu thu thập được và sau đó đưa nó lên AWS.',o:['Snowball Edge Compute Optimized','Direct Connect','Transfer Family','Storage Gateway'],c:0,e:'Edge compute ở địa điểm mất kết nối.'},
+    {q:'Trước khi migrate, một công ty phải xác định các process đang chạy và các phụ thuộc mạng của server on-prem.',o:['Application Discovery Service với discovery agent','Migration Evaluator','Trusted Advisor','AWS Config'],c:0,e:'Agent thu thập process và các kết nối.'},
+    {q:'Một công ty muốn server on-prem được nhân bản liên tục lên AWS để phục hồi trong vài phút sau sự cố tại site, với chi phí thấp khi rảnh.',o:['AWS Elastic Disaster Recovery','Pilot light với AMI thủ công','Chỉ AWS Backup','MGN cutover'],c:0,e:'DRS giữ staging rẻ và khởi chạy khi failover.'},
+    {q:'Một công ty phải chuyển một data warehouse Oracle 30 TB sang Amazon Redshift.',o:['SCT với data extraction agent, rồi nạp vào Redshift','DMS sang DynamoDB','DataSync sang Redshift','VM Import/Export'],c:0,e:'SCT xử lý chuyển đổi và trích xuất warehouse.'},
+    {q:'Phát biểu nào về AWS Direct Connect là đúng cho một migration bắt đầu vào tuần sau?',o:['Đó là cách nhanh nhất để bắt đầu','Nó có thể mất vài tuần để cấp phát, nên không hợp với việc chuyển một lần khẩn cấp','Nó mã hóa dữ liệu mặc định','Nó thay thế Snowball ở mọi kích thước'],c:1,e:'Thời gian chờ DX là vài tuần; traffic không mã hóa mặc định.'},
+    {q:'Một công ty muốn tiếp tục dùng database engine của mình và chỉ giảm bớt vận hành bằng cách chuyển sang RDS, không viết lại ứng dụng.',o:['Rehost','Replatform','Refactor','Repurchase'],c:1,e:'Nâng-chỉnh-chuyển.'},
+    {q:'Một công ty muốn thay hệ thống email tự host bằng một sản phẩm SaaS.',o:['Repurchase','Retain','Rehost','Relocate'],c:0,e:'Bỏ đi và mua mới.'},
+    {q:'Một job copy file giữa hai S3 bucket và một hệ thống file FSx for Windows phải chạy mỗi giờ với xác minh tính toàn vẹn.',o:['AWS DataSync','Chỉ S3 Batch Replication','Storage Gateway','Transfer Family'],c:0,e:'DataSync cũng copy giữa các dịch vụ lưu trữ AWS.'},
+    {q:'Lần nạp ban đầu của một database 20 TB qua đường truyền chậm sẽ mất quá lâu, nhưng các thay đổi liên tục thì nhỏ.',o:['Gửi bản copy ban đầu bằng Snowball Edge, rồi dùng DMS CDC cho các thay đổi','Chỉ dùng DMS full load qua đường truyền','Dùng Transfer Acceleration','Dùng VM Import/Export'],c:0,e:'Seed offline + bắt thay đổi online.'}
+  ];
+
+  const C=[
+    ['Lift and shift, thay đổi tối thiểu','Rehost → Application Migration Service'],['Chuyển DB sang managed, giữ ứng dụng','Replatform'],['Thay bằng SaaS','Repurchase'],['Tắt nó đi','Retire'],['Tạm giữ on-prem','Retain'],['Xây lại theo cloud-native','Refactor'],
+    ['Phụ thuộc của server','Application Discovery Service (agent)'],['Business case / TCO','Migration Evaluator'],['Theo dõi migration','Migration Hub'],['Một VM image → AMI','VM Import/Export'],['DR cho server lên AWS','Elastic Disaster Recovery'],
+    ['Cùng DB engine, downtime thấp','DMS + CDC'],['DB engine khác','SCT + DMS'],['DW → Redshift','SCT + extraction agent'],['DB rất lớn, đường truyền chậm','Snowball seed + DMS CDC'],
+    ['NFS/SMB/HDFS → S3/EFS/FSx','DataSync'],['Đồng bộ file theo lịch có kiểm tra toàn vẹn','DataSync'],['Đối tác dùng SFTP','Transfer Family'],['File share on-prem dựa trên S3','S3 File Gateway'],['iSCSI, cache ở AWS','Volume Gateway cached'],['iSCSI, dữ liệu chính ở local','Volume Gateway stored'],['Thay thư viện băng','Tape Gateway'],
+    ['Người dùng ở xa upload lên S3','S3 Transfer Acceleration'],['Mạng > ~1 tuần','Snowball Edge'],['Snowball vào Glacier','Import vào S3 + lifecycle'],['Compute ở địa điểm mất kết nối','Snowball Edge Compute'],['Băng thông riêng ổn định','Direct Connect (mất vài tuần để thiết lập)']
+  ];
+
+
+  /* game */
+  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=Math.ceil(G.length*0.8)?'Rất tốt. Bạn ghép được mỗi tình huống với đúng dịch vụ.':'Xem lại các bài học ở những câu bạn làm sai, rồi chơi lại.'}</p><div class="dots">${gr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="gR">Chơi lại</button></div>`;
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
+    game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Tiếp →</button></div>`;
+      $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* quiz */
+  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Bạn đã sẵn sàng cho module này.':pct>=65?'Gần đạt. Nhắm 75–80%. Làm lại các câu sai.':'Xem lại các bài học rồi làm lại.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Làm lại bài thi</button></div>`;
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+    const s0=Q[qi],n=s0.o.length,rot=(qi*3)%n,s={q:s0.q,e:s0.e,o:s0.o.map((_,j)=>s0.o[(j+rot)%n]),c:(s0.c-rot+n)%n};
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* cheat */
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+</body></html>

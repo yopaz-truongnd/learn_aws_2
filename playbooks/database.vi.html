@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA Database Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive consoles inside lessons. Same system as the other SAA playbooks. */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+section.lesson>*{min-width:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:10px}
+h3{font-size:1.2rem;font-weight:700}
+.hint{font-size:.85rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;min-width:0}
+.box>*{min-width:0}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c h3{font-size:1.05rem}
+.c p,.c li{font-size:.9rem}
+.c ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.c .kw{font-size:.82rem;color:var(--accent);font-weight:500}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.tag.amb{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td.y{color:var(--allow);font-weight:600} td.n{color:var(--deny);font-weight:600} td.m{color:var(--amber);font-weight:600}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tg .t{font-size:.88rem;font-weight:500}
+.say{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.say b{font-family:var(--f-display);font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.86rem;text-align:left}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sliders label{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.85rem;font-weight:500}
+.sliders label span{display:flex;justify-content:space-between;gap:8px}
+.sliders label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.sliders input{accent-color:var(--accent);width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.stat .v{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.work{font-family:var(--f-mono);font-size:.84rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:grid;gap:2px;overflow-x:auto}
+
+/* outcome */
+.out{display:grid;gap:6px}
+.orow{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.9rem}
+.orow .k{font-weight:600}
+.orow.good{border-color:var(--allow);background:var(--allow-soft)}
+.orow.mid{border-color:var(--amber);background:var(--amber-soft)}
+.orow.bad{border-color:var(--deny);background:var(--deny-soft)}
+@media (max-width:480px){.orow{grid-template-columns:1fr;gap:2px}}
+
+/* quorum */
+.quorum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qaz{border:1px dashed var(--muted);border-radius:10px;padding:10px;display:grid;gap:8px}
+.qaz .ah{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qaz .cp{display:flex;gap:8px;flex-wrap:wrap}
+.copy{width:54px;height:54px;border-radius:8px;border:2px solid var(--allow);background:var(--allow-soft);color:var(--allow);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.copy.dead{border-color:var(--deny);background:var(--deny-soft);color:var(--deny);text-decoration:line-through}
+.qstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.qs{padding:10px 12px;border-radius:8px;font-weight:600;font-size:.95rem}
+.qs.ok{background:var(--allow-soft);color:var(--allow)}
+.qs.no{background:var(--deny-soft);color:var(--deny)}
+.qs small{display:block;font-weight:400;color:var(--ink);font-size:.82rem}
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:7px 12px;font-size:.88rem}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.08rem;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.svc button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:.86rem;font-weight:500;text-align:left}
+.svc button:hover:not(:disabled){border-color:var(--accent)}
+.svc button.right{border-color:var(--allow);background:var(--allow-soft)}
+.svc button.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.svc button:disabled{cursor:default}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+.cheat{display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Database <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="database.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · RDS, Aurora, DynamoDB, ElastiCache, Redshift, DMS</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 CHOOSE -->
+<section class="lesson" data-id="choose" data-name="Chọn database">
+  <div class="eyebrow">Bài 1 · 8 phút</div>
+  <h2>AWS có một database cho mỗi dạng dữ liệu</h2>
+  <p class="lede">Đề thi hiếm khi hỏi "tinh chỉnh database này thế nào". Nó hỏi "database nào hợp với dữ liệu và mẫu truy cập này".</p>
+
+  <div class="grid2">
+    <div class="box prose"><h3>OLTP: vận hành doanh nghiệp</h3><p>Nhiều thao tác đọc và ghi nhỏ, nhanh: đơn hàng, đăng nhập, giỏ hàng. Theo hàng (row-based). <b>RDS, Aurora, DynamoDB.</b></p></div>
+    <div class="box prose"><h3>OLAP: phân tích doanh nghiệp</h3><p>Ít truy vấn khổng lồ trên hàng triệu dòng: báo cáo, dashboard BI. Theo cột (columnar). <b>Redshift</b> (và Athena trên S3).</p></div>
+  </div>
+
+  <h3>Chọn database nào?</h3>
+  <div class="chips" id="dbPicks"></div>
+  <div class="tablewrap"><table id="dbT">
+    <thead><tr><th>Mô hình dữ liệu</th><th>Dịch vụ</th><th>Từ khóa trong đề</th></tr></thead>
+    <tbody>
+      <tr data-o="rds"><td>Quan hệ (SQL)</td><td>RDS: MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, Db2</td><td>"join", "transaction", "ứng dụng SQL hiện có", "lift and shift"</td></tr>
+      <tr data-o="aurora"><td>Quan hệ, cloud-native</td><td>Aurora (tương thích MySQL / PostgreSQL)</td><td>"hiệu năng cao", "15 replica", "failover nhanh", "global"</td></tr>
+      <tr data-o="ddb"><td>Key-value / document</td><td>DynamoDB</td><td>"một chữ số ms ở mọi quy mô", "serverless", "dữ liệu session", "schema linh hoạt"</td></tr>
+      <tr data-o="cache"><td>In-memory</td><td>ElastiCache (Redis OSS / Valkey / Memcached), MemoryDB</td><td>"micro-giây", "cache", "bảng xếp hạng", "session store"</td></tr>
+      <tr data-o="rs"><td>Data warehouse</td><td>Redshift</td><td>"OLAP", "BI", "petabyte", "truy vấn phân tích phức tạp"</td></tr>
+      <tr data-o="doc"><td>Document (API MongoDB)</td><td>DocumentDB</td><td>"tương thích MongoDB"</td></tr>
+      <tr data-o="graph"><td>Graph</td><td>Neptune</td><td>"mối quan hệ", "mạng xã hội", "vòng gian lận", "gợi ý"</td></tr>
+      <tr data-o="wide"><td>Wide column</td><td>Keyspaces</td><td>"Apache Cassandra", "CQL"</td></tr>
+      <tr data-o="ts"><td>Chuỗi thời gian</td><td>Timestream</td><td>"số đo cảm biến IoT theo thời gian", "telemetry"</td></tr>
+      <tr data-o="search"><td>Tìm kiếm</td><td>OpenSearch Service</td><td>"tìm kiếm toàn văn", "phân tích log", "khớp một phần"</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say" id="dbSay"></p>
+  <p class="hint">QLDB (ledger) đã hết hỗ trợ vào năm 2025. Nếu một câu hỏi cũ cần một ledger bất biến, có thể xác minh, thì đáp án dự kiến là QLDB.</p>
+</section>
+
+<!-- 2 RDS -->
+<section class="lesson" data-id="rds" data-name="RDS">
+  <div class="eyebrow">Bài 2 · 15 phút · thi rất nhiều</div>
+  <h2>RDS: database quan hệ được quản lý</h2>
+  <p class="lede">AWS lo phần cứng, OS, vá lỗi, sao lưu và failover. Bạn nhận một DNS endpoint, không có quyền SSH.</p>
+
+  <div class="cards">
+    <div class="c"><header><h3>Sao lưu</h3><span class="tag">tự động</span></header><ul><li>Automated backup: thời gian lưu giữ <b>1–35 ngày</b> (0 là tắt)</li><li><b>Point-in-time restore</b> về bất kỳ giây nào, tới khoảng 5 phút trước</li><li>Manual snapshot: giữ cho tới khi bạn xóa</li><li>Copy snapshot và bản sao lưu sang Region khác</li><li><b>Mỗi lần restore tạo ra một DB instance mới</b> với endpoint mới</li></ul></div>
+    <div class="c"><header><h3>Lưu trữ</h3><span class="tag">EBS</span></header><ul><li>Lưu trữ gp3 hoặc io2</li><li><b>Storage autoscaling</b>: tự tăng tới mức tối đa bạn đặt</li><li>Không thu nhỏ được dung lượng</li></ul></div>
+    <div class="c"><header><h3>Bảo mật</h3><span class="tag ok">nhiều lớp</span></header><ul><li>Trong VPC, private subnet, security group</li><li>Mã hóa KMS chọn <b>lúc tạo</b>; replica và snapshot kế thừa</li><li>TLS khi truyền</li><li><b>IAM database authentication</b> (MySQL, MariaDB, PostgreSQL): token 15 phút thay cho mật khẩu</li><li>Mật khẩu trong Secrets Manager có xoay vòng</li></ul></div>
+    <div class="c"><header><h3>Vận hành</h3><span class="tag amb">cần biết</span></header><ul><li><b>RDS Proxy</b>: gom kết nối (Lambda), failover nhanh hơn</li><li><b>Blue/Green deployment</b>: nâng cấp trên bản sao đồng bộ, chuyển đổi trong khoảng một phút</li><li><b>RDS Custom</b>: Oracle / SQL Server có quyền truy cập OS</li><li>Parameter group, maintenance window</li><li>Performance Insights để tìm truy vấn chậm</li></ul></div>
+  </div>
+
+  <h3>Phòng thí nghiệm availability</h3>
+  <p class="prose">Chọn một cấu hình và một sự kiện. Xem thời gian ngừng, mất dữ liệu và điều gì thay đổi với ứng dụng.</p>
+  <div class="box">
+    <div class="tg"><span class="t">Cấu hình</span><div class="seg" id="hlCfg"></div></div>
+    <div class="tg"><span class="t">Sự kiện</span><div class="seg" id="hlEv"></div></div>
+    <div class="out" id="hlOut"></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Multi-AZ instance</th><th>Multi-AZ DB cluster</th><th>Read replica</th></tr></thead>
+    <tbody>
+      <tr><td>Mục đích chính</td><td>High availability</td><td>HA + một phần mở rộng đọc</td><td>Mở rộng đọc, DR xuyên Region</td></tr>
+      <tr><td>Replication</td><td>Đồng bộ</td><td>Bán đồng bộ</td><td>Bất đồng bộ</td></tr>
+      <tr><td>Standby đọc được</td><td class="n">Không</td><td class="y">Có, 2 standby</td><td class="y">Có, tới 15</td></tr>
+      <tr><td>Failover</td><td>Tự động, ~1–2 phút</td><td>Tự động, thường dưới 35 giây</td><td>Promote thủ công</td></tr>
+      <tr><td>Endpoint sau failover</td><td>Giữ nguyên</td><td>Giữ nguyên</td><td>Mới (replica được promote)</td></tr>
+      <tr><td>Phạm vi</td><td>2 AZ</td><td>3 AZ, MySQL / PostgreSQL</td><td>Cùng AZ, AZ khác, hoặc Region khác</td></tr>
+    </tbody>
+  </table></div>
+  <div class="remember"><b>Single-AZ sang Multi-AZ</b> chỉ là đổi một cài đặt, không có downtime (AWS chụp snapshot và dựng standby). <b>Lưu lượng replica trong cùng Region miễn phí</b>; replication xuyên Region tốn phí truyền dữ liệu.</div>
+</section>
+
+<!-- 3 AURORA -->
+<section class="lesson" data-id="aurora" data-name="Aurora">
+  <div class="eyebrow">Bài 3 · 12 phút</div>
+  <h2>Aurora: quan hệ, được xây lại cho cloud</h2>
+  <p class="lede">Tương thích MySQL hoặc PostgreSQL. Bí quyết nằm ở lưu trữ: một volume dùng chung với <b>6 bản sao trên 3 AZ</b>, được writer và mọi replica cùng dùng.</p>
+
+  <h3>Storage quorum: thử làm hỏng vài bản sao</h3>
+  <div class="box">
+    <div class="quorum" id="qGrid"></div>
+    <div class="choices"><button class="btn sm" id="qAz">Làm hỏng AZ-a</button><button class="btn sm" id="qAz2">Làm hỏng AZ-a và thêm 1</button><button class="btn sm" id="qReset">Đặt lại</button></div>
+    <div class="qstat" id="qStat"></div>
+    <p class="hint">Bấm vào một bản sao để làm hỏng hoặc sửa nó. Ghi cần 4 trong 6 bản sao, đọc cần 3 trong 6. Aurora tự sửa các bản sao hỏng.</p>
+  </div>
+
+  <div class="cards">
+    <div class="c"><header><h3>Replica và failover</h3></header><ul><li>Tới <b>15</b> Aurora replica, độ trễ thường là mili-giây</li><li>Một replica được promote tự động, thường <b>dưới 30 s</b></li><li>Đặt các tier ưu tiên failover</li><li>Replica Auto Scaling</li></ul></div>
+    <div class="c"><header><h3>Endpoint</h3></header><ul><li><b>Cluster (writer) endpoint</b>: luôn là writer hiện tại</li><li><b>Reader endpoint</b>: cân bằng tải giữa các replica</li><li><b>Custom endpoint</b>: một tập con do bạn chọn (ví dụ replica lớn hơn cho analytics)</li><li>Instance endpoint: một instance cụ thể</li></ul></div>
+    <div class="c"><header><h3>Aurora Serverless v2</h3></header><p>Dung lượng tăng giảm theo từng bước nhỏ (ACU) trong vài giây. Cho workload thay đổi hoặc khó đoán, dev/test, nhiều tenant.</p><p class="kw">"khó đoán", "không liên tục", "tự động scale"</p></div>
+    <div class="c"><header><h3>Aurora Global Database</h3></header><p>1 Region primary + các Region secondary chỉ đọc. Replication ở tầng storage, độ trễ thường dưới 1 s. Promote một secondary trong khoảng một phút. Write forwarding cho phép secondary gửi thao tác ghi về primary.</p></div>
+    <div class="c"><header><h3>Backtrack</h3></header><p>Chỉ Aurora MySQL. Tua cluster về một thời điểm (tới 72 giờ) <b>tại chỗ</b>, trong vài phút, không cần restore cluster mới.</p></div>
+    <div class="c"><header><h3>Cloning</h3></header><p>Clone kiểu copy-on-write của một cluster trong vài phút. Hoàn hảo cho một bản test của dữ liệu production.</p></div>
+  </div>
+  <p class="hint">Dung lượng tự tăng nên bạn không bao giờ phải provision. Giá Aurora I/O-Optimized hợp với workload nặng I/O; Standard hợp với phần còn lại.</p>
+</section>
+
+<!-- 4 DYNAMODB -->
+<section class="lesson" data-id="dynamo" data-name="DynamoDB">
+  <div class="eyebrow">Bài 4 · 15 phút · thi rất nhiều</div>
+  <h2>DynamoDB: key-value serverless ở mọi quy mô</h2>
+  <p class="lede">Không server, không SQL join, phản hồi một chữ số mili-giây dù bạn có 1 GB hay 1 PB.</p>
+
+  <div class="cards">
+    <div class="c"><h3>Cấu trúc table</h3><ul><li><b>Partition key</b> (bắt buộc): quyết định dữ liệu được lưu ở đâu. Chọn giá trị có cardinality cao</li><li><b>Sort key</b> (tùy chọn): sắp xếp các item trong một partition, cho phép truy vấn theo khoảng</li><li>Item tới <b>400 KB</b>; các attribute có thể khác nhau giữa các item</li></ul></div>
+    <div class="c"><h3>Chế độ capacity</h3><ul><li><b>On-demand</b>: trả theo request, không cần lên kế hoạch. Lưu lượng khó đoán hoặc đột biến</li><li><b>Provisioned</b>: đặt RCU/WCU, thêm auto scaling. Lưu lượng dự đoán được, rẻ hơn khi tải ổn định</li><li>Vượt giới hạn → <code>ProvisionedThroughputExceededException</code></li></ul></div>
+    <div class="c"><h3>Đọc</h3><ul><li><b>Eventually consistent</b> (mặc định): rẻ nhất, có thể cũ một chút</li><li><b>Strongly consistent</b>: dữ liệu mới nhất, tốn gấp 2×</li><li><b>Transactional</b>: tất cả hoặc không gì cả trên nhiều item, tốn gấp 2× strong</li></ul></div>
+  </div>
+
+  <h3>Công cụ tính capacity</h3>
+  <div class="box">
+    <div class="sliders">
+      <label for="cSize"><span>Kích thước item <b id="cSizeV"></b></span><input type="range" id="cSize" min="0.5" max="20" step="0.5" value="6"></label>
+      <label for="cR"><span>Lượt đọc mỗi giây <b id="cRV"></b></span><input type="range" id="cR" min="0" max="200" step="5" value="10"></label>
+      <label for="cW"><span>Lượt ghi mỗi giây <b id="cWV"></b></span><input type="range" id="cW" min="0" max="200" step="5" value="10"></label>
+    </div>
+    <div class="tg"><span class="t">Kiểu đọc</span><div class="seg" id="cCons"></div></div>
+    <div class="stats"><div class="stat"><div class="v" id="cRcu"></div><div class="k">Read capacity unit</div></div><div class="stat"><div class="v" id="cWcu"></div><div class="k">Write capacity unit</div></div></div>
+    <div class="work" id="cWork"></div>
+    <p class="hint">1 RCU = 1 lượt đọc strongly consistent mỗi giây cho item tới 4 KB (hoặc 2 lượt eventually consistent). 1 WCU = 1 lượt ghi mỗi giây cho item tới 1 KB. Luôn làm tròn kích thước item <b>lên</b> trước.</p>
+  </div>
+
+  <h3>Index</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Local secondary index (LSI)</th><th>Global secondary index (GSI)</th></tr></thead>
+    <tbody>
+      <tr><td>Key</td><td>Cùng partition key, sort key khác</td><td>Partition key và sort key bất kỳ</td></tr>
+      <tr><td>Khi nào</td><td><b>Chỉ lúc tạo table</b></td><td>Bất cứ lúc nào</td></tr>
+      <tr><td>Consistency</td><td>Strong hoặc eventual</td><td>Chỉ eventual</td></tr>
+      <tr><td>Capacity</td><td>Dùng chung của table</td><td>Riêng của nó (một GSI bị throttle có thể throttle thao tác ghi của table)</td></tr>
+      <tr><td>Giới hạn</td><td class="num">5 mỗi table</td><td class="num">20 mỗi table (mặc định)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="cards">
+    <div class="c"><h3>DAX</h3><p>Cache in-memory cho DynamoDB: đọc micro-giây, cùng API, ít sửa code. Đọc nhiều, hot key.</p></div>
+    <div class="c"><h3>Streams</h3><p>Nhật ký có thứ tự của các thay đổi item, giữ 24 giờ. Kích hoạt Lambda ở mỗi lần insert, update hoặc delete. Hoặc stream sang Kinesis Data Streams để lưu lâu hơn.</p></div>
+    <div class="c"><h3>Global tables</h3><p>Multi-Region, <b>multi-active</b>: đọc và ghi ở bất kỳ Region nào, nhân bản trong khoảng một giây. Khi xung đột thì bên ghi sau thắng.</p></div>
+    <div class="c"><h3>TTL</h3><p>Đặt timestamp hết hạn cho từng item; DynamoDB xóa nó miễn phí. Session, token tạm thời.</p></div>
+    <div class="c"><h3>Sao lưu</h3><p><b>PITR</b>: restore về bất kỳ giây nào trong 35 ngày qua. On-demand backup giữ tới khi xóa. Restore ra một table mới. Export sang S3 để phân tích bằng Athena.</p></div>
+    <div class="c"><h3>Bảo mật</h3><p>Luôn mã hóa khi lưu. IAM kiểm soát chi tiết (ví dụ user chỉ thấy item có ID của mình làm key). Gateway VPC endpoint để truy cập riêng tư.</p></div>
+  </div>
+</section>
+
+<!-- 5 OTHERS -->
+<section class="lesson" data-id="others" data-name="Cache & warehouse">
+  <div class="eyebrow">Bài 5 · 12 phút</div>
+  <h2>Cache, warehouse và các database chuyên dụng</h2>
+
+  <h3>In-memory</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>ElastiCache Redis OSS / Valkey</th><th>ElastiCache Memcached</th><th>MemoryDB</th></tr></thead>
+    <tbody>
+      <tr><td>Vai trò</td><td>Cache, session store, bảng xếp hạng</td><td>Cache đơn giản</td><td>Database chính bền vững, tương thích Redis</td></tr>
+      <tr><td>Replication / Multi-AZ</td><td class="y">Có, tự động failover</td><td class="n">Không</td><td class="y">Có, transaction log Multi-AZ</td></tr>
+      <tr><td>Lưu bền / sao lưu</td><td class="y">Có</td><td class="n">Không</td><td class="y">Bền vững theo thiết kế</td></tr>
+      <tr><td>Kiểu dữ liệu</td><td>List, set, sorted set, pub/sub</td><td>String</td><td>Như Redis</td></tr>
+      <tr><td>Thread</td><td>Chủ yếu đơn luồng mỗi shard</td><td>Đa luồng</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Cache cần sửa code ứng dụng (lazy loading hoặc write-through). Bảo mật: VPC, security group, AUTH token hoặc IAM auth, mã hóa khi truyền và khi lưu.</p>
+
+  <h3>Redshift: data warehouse</h3>
+  <div class="cards">
+    <div class="c"><h3>Cách hoạt động</h3><p>Lưu trữ theo cột, xử lý song song hàng loạt (leader node + compute node). SQL chuẩn, kết nối với công cụ BI như QuickSight.</p></div>
+    <div class="c"><h3>Redshift Spectrum</h3><p>Truy vấn dữ liệu trong S3 trực tiếp từ Redshift, không cần nạp. Join table của warehouse với file của data lake.</p></div>
+    <div class="c"><h3>Serverless & scaling</h3><p><b>Redshift Serverless</b>: không có cluster để định cỡ. <b>Concurrency scaling</b>: dung lượng thêm cho các đợt truy vấn dồn dập. Node RA3 tách compute khỏi managed storage.</p></div>
+    <div class="c"><h3>Nạp dữ liệu</h3><p><code>COPY</code> từ S3 (nạp hàng loạt nhanh nhất), Data Firehose cho luồng dữ liệu, tích hợp <b>zero-ETL</b> từ Aurora, RDS và DynamoDB.</p></div>
+    <div class="c"><h3>DR</h3><p>Snapshot tự động lên S3; cấu hình cross-Region snapshot copy cho disaster recovery.</p></div>
+    <div class="c"><h3>Không dành cho OLTP</h3><p>Chậm với insert và tra cứu từng dòng. "Giao dịch từ website" không bao giờ là Redshift.</p></div>
+  </div>
+  <div class="remember"><b>Redshift so với Athena.</b> Redshift: truy vấn phức tạp, thường xuyên, dashboard, dữ liệu được nạp vào warehouse. Athena: serverless, SQL ad-hoc trực tiếp trên S3, trả theo TB được quét.</div>
+
+  <h3>Migration: DMS và SCT</h3>
+  <div class="grid2">
+    <div class="box prose"><h3>Database Migration Service</h3><p>Copy dữ liệu từ nguồn sang đích trong khi <b>nguồn vẫn online</b>. Full load, rồi <b>CDC</b> (change data capture) giữ hai bên đồng bộ cho tới khi cut-over. Chạy trên replication instance hoặc DMS Serverless.</p></div>
+    <div class="box prose"><h3>Schema Conversion Tool</h3><p>Chỉ cần khi engine khác nhau (<b>heterogeneous</b>, ví dụ Oracle → Aurora PostgreSQL). Chuyển đổi table, view, stored procedure. Cùng engine (MySQL → RDS MySQL) không cần SCT. DMS Schema Conversion làm việc này ngay trong DMS.</p></div>
+  </div>
+</section>
+
+<!-- 6 GAME -->
+<section class="lesson" data-id="practice" data-name="Chọn database">
+  <div class="eyebrow">Bài 6 · trò chơi</div>
+  <h2>Chọn database</h2>
+  <p class="lede">18 tình huống. Tìm dạng dữ liệu và yêu cầu then chốt.</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 7 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 7 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA về database</h2>
+  <p class="lede">20 câu theo phong cách đề thi thật, gồm cả tính toán capacity.</p>
+  <div class="card" id="quizBox"></div>
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store={
+    get(k,d){try{const v=localStorage.getItem('dbpb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('dbpb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const seg=(el,opts,cur)=>{el.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('')};
+
+  /* tabs */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;rail.appendChild(li)});
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur)});
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+(next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab','choose'));
+
+  /* 1 picker */
+  const DP=[
+    ['Ứng dụng MySQL hiện có chuyển lên AWS, thay đổi tối thiểu','rds','RDS for MySQL. Hoặc Aurora MySQL nếu cần hiệu năng và availability cao hơn.'],
+    ['Quan hệ, hiệu năng gấp 5× MySQL, failover nhanh, nhiều read replica','aurora','Aurora.'],
+    ['Giỏ hàng, hàng triệu người dùng, một chữ số ms, không server','ddb','DynamoDB.'],
+    ['Bảng xếp hạng cập nhật theo thời gian thực','cache','ElastiCache for Redis OSS / Valkey (sorted set).'],
+    ['Báo cáo BI hằng đêm trên 50 TB lịch sử bán hàng','rs','Redshift.'],
+    ['Đội dùng driver MongoDB và muốn một dịch vụ được quản lý','doc','DocumentDB.'],
+    ['Tìm bạn của bạn bè đã mua cùng một sản phẩm','graph','Neptune.'],
+    ['Di chuyển một cluster Apache Cassandra','wide','Keyspaces.'],
+    ['Lưu số đo nhiệt độ từ 100.000 cảm biến mỗi giây','ts','Timestream.'],
+    ['Tìm mô tả sản phẩm có lỗi chính tả và từ khóa một phần','search','OpenSearch Service.']
+  ];
+  $('#dbPicks').innerHTML=DP.map((p,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${p[0]}</button>`).join('');
+  function dpick(i){$('#dbPicks').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));document.querySelectorAll('#dbT tbody tr').forEach(r=>r.classList.toggle('hi',r.dataset.o===DP[i][1]));$('#dbSay').innerHTML='<b>Đáp án:</b> '+DP[i][2]}
+  $('#dbPicks').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)dpick(+b.dataset.i)});dpick(0);
+
+  /* 2 HA lab */
+  const CF=['Single-AZ','Multi-AZ instance','Multi-AZ DB cluster','Read replica only','Aurora + replica'];
+  const EV=['AZ chính bị lỗi','Lưu lượng đọc tăng ×5','Cả Region bị lỗi','Ai đó drop một table'];
+  // [downtime, dataLoss, endpoint, note, grade]
+  const OUT={
+    'AZ chính bị lỗi':{
+      'Single-AZ':['Cho tới khi bạn restore: thường một giờ trở lên','Tới ~5 phút (kể từ điểm PITR cuối)','Instance mới, endpoint mới','Restore từ bản sao lưu sang AZ khác.','bad'],
+      'Multi-AZ instance':['Khoảng 1–2 phút','Không (đồng bộ)','Cùng endpoint (DNS đổi hướng)','Tự động failover sang standby.','good'],
+      'Multi-AZ DB cluster':['Thường dưới 35 giây','Không (một standby đã xác nhận mỗi lần ghi)','Cùng endpoint','Một trong hai standby đọc được trở thành writer.','good'],
+      'Read replica only':['Vài phút, và bạn phải promote thủ công','Vài giây dữ liệu ghi (độ trễ async)','Replica được promote có endpoint mới','Replica dành cho đọc, không phải HA tự động.','mid'],
+      'Aurora + replica':['Thường dưới 30 giây','Không (storage dùng chung)','Cùng cluster endpoint','Aurora tự động promote replica.','good']},
+    'Lưu lượng đọc tăng ×5':{
+      'Single-AZ':['Không, nhưng phản hồi chậm','Không','—','Scale up (khởi động lại ngắn) hoặc thêm read replica / ElastiCache.','bad'],
+      'Multi-AZ instance':['Không, nhưng phản hồi chậm','Không','—','Standby không phục vụ đọc được. Hãy thêm read replica hoặc cache.','bad'],
+      'Multi-AZ DB cluster':['Không','Không','Dùng reader endpoint','Hai standby đọc được chia sẻ lưu lượng đọc.','mid'],
+      'Read replica only':['Không','Không','Gửi lượt đọc tới các endpoint của replica','Tới 15 replica, async.','good'],
+      'Aurora + replica':['Không','Không','Reader endpoint cân bằng các replica','Thêm replica hoặc bật replica Auto Scaling.','good']},
+    'Cả Region bị lỗi':{
+      'Single-AZ':['Hàng giờ (dựng lại ở nơi khác)','Kể từ lần copy snapshot xuyên Region cuối cùng','Endpoint mới ở Region khác','Chỉ hiệu quả nếu bạn đã copy snapshot sang Region khác.','bad'],
+      'Multi-AZ instance':['Hàng giờ','Kể từ lần copy xuyên Region cuối cùng','Region mới, endpoint mới','Multi-AZ chỉ nằm trong một Region. Không giúp được ở đây.','bad'],
+      'Multi-AZ DB cluster':['Hàng giờ','Kể từ lần copy xuyên Region cuối cùng','Region mới, endpoint mới','Vẫn là một Region.','bad'],
+      'Read replica only':['Vài phút nếu replica nằm ở Region khác','Vài giây (độ trễ async)','Endpoint của replica được promote','Một cross-Region read replica là đáp án DR rẻ.','mid'],
+      'Aurora + replica':['Hàng giờ nếu không có Global Database','Kể từ lần copy xuyên Region cuối cùng','Region mới','Dùng Aurora Global Database: promote trong khoảng một phút, mất dữ liệu ~1 s.','bad']},
+    'Ai đó drop một table':{
+      'Single-AZ':['Vài phút tới vài giờ để restore','Các thay đổi sau điểm restore','Instance mới từ point-in-time restore','PITR về ngay trước sai sót.','mid'],
+      'Multi-AZ instance':['Vài phút tới vài giờ để restore','Các thay đổi sau điểm restore','Instance mới từ PITR','Standby đã copy lệnh DROP ngay lập tức. HA không phải là bản sao lưu.','mid'],
+      'Multi-AZ DB cluster':['Vài phút tới vài giờ để restore','Các thay đổi sau điểm restore','Cluster mới từ PITR','Các standby cũng đã copy lệnh DROP.','mid'],
+      'Read replica only':['Vài phút tới vài giờ để restore','Các thay đổi sau điểm restore','Instance mới từ PITR','Replica cũng đã drop table trong vòng vài giây.','mid'],
+      'Aurora + replica':['Vài phút với Backtrack (Aurora MySQL)','Các thay đổi sau điểm tua lại','Cùng cluster, được tua lại tại chỗ','Không có Backtrack: PITR hoặc clone sang cluster mới.','good']}
+  };
+  let hcf='Multi-AZ instance',hev='AZ chính bị lỗi';
+  function hl(){
+    seg($('#hlCfg'),CF,hcf);seg($('#hlEv'),EV,hev);
+    const o=OUT[hev][hcf],g=o[4];
+    $('#hlOut').innerHTML=[['Downtime',o[0]],['Mất dữ liệu',o[1]],['Với ứng dụng',o[2]],['Vì sao',o[3]]].map((r,i)=>`<div class="orow ${i===3?g:''}"><span class="k">${r[0]}</span><span>${r[1]}</span></div>`).join('');
+  }
+  $('#hlCfg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hcf=b.textContent;hl()}});
+  $('#hlEv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hev=b.textContent;hl()}});hl();
+
+  /* 3 quorum */
+  let dead=[false,false,false,false,false,false];
+  function quorum(){
+    $('#qGrid').innerHTML=['a','b','c'].map((z,zi)=>`<div class="qaz"><span class="ah">AZ-${z}</span><div class="cp">${[0,1].map(k=>{const i=zi*2+k;return `<button type="button" class="copy${dead[i]?' dead':''}" data-i="${i}" aria-label="Bản sao ${i+1} ${dead[i]?'đã hỏng':'khỏe'}">#${i+1}</button>`}).join('')}</div></div>`).join('');
+    const up=dead.filter(d=>!d).length,w=up>=4,r=up>=3;
+    $('#qStat').innerHTML=`<div class="qs ok">${up} / 6 bản sao khỏe</div><div class="qs ${w?'ok':'no'}">Ghi ${w?'hoạt động':'bị chặn'}<small>${w?'Đạt write quorum 4/6':'Cần 4 bản sao khỏe'}</small></div><div class="qs ${r?'ok':'no'}">Đọc ${r?'hoạt động':'bị chặn'}<small>${r?'Đạt read quorum 3/6':'Cần 3 bản sao khỏe'}</small></div>`;
+  }
+  $('#qGrid').addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const i=+b.dataset.i;dead[i]=!dead[i];quorum()});
+  $('#qAz').onclick=()=>{dead=[true,true,false,false,false,false];quorum()};
+  $('#qAz2').onclick=()=>{dead=[true,true,true,false,false,false];quorum()};
+  $('#qReset').onclick=()=>{dead=dead.map(()=>false);quorum()};
+  quorum();
+
+  /* 4 capacity */
+  let cons='Strongly consistent';
+  function cap(){
+    seg($('#cCons'),['Eventually consistent','Strongly consistent','Transactional'],cons);
+    const sz=+$('#cSize').value,r=+$('#cR').value,w=+$('#cW').value;
+    $('#cSizeV').textContent=sz+' KB';$('#cRV').textContent=r;$('#cWV').textContent=w;
+    const ru=Math.ceil(sz/4),wu=Math.ceil(sz);
+    let rcu,rline;
+    if(cons==='Eventually consistent'){rcu=Math.ceil(ru*r/2);rline=`${r} lượt đọc × ${ru} unit ÷ 2 (eventual) = ${fmt(rcu)} RCU`}
+    else if(cons==='Strongly consistent'){rcu=ru*r;rline=`${r} lượt đọc × ${ru} unit = ${fmt(rcu)} RCU`}
+    else{rcu=ru*r*2;rline=`${r} lượt đọc × ${ru} unit × 2 (transactional) = ${fmt(rcu)} RCU`}
+    const wcu=wu*w*(cons==='Transactional'?2:1);
+    $('#cRcu').textContent=fmt(rcu);$('#cWcu').textContent=fmt(wcu);
+    $('#cWork').innerHTML=`<span>Read unit mỗi item: ${sz} KB ÷ 4 KB → làm tròn lên → ${ru}</span><span>${rline}</span><span>Write unit mỗi item: ${sz} KB ÷ 1 KB → làm tròn lên → ${wu}</span><span>${w} lượt ghi × ${wu}${cons==='Transactional'?' × 2 (transactional)':''} = ${fmt(wcu)} WCU</span>`;
+  }
+  ['#cSize','#cR','#cW'].forEach(id=>$(id).addEventListener('input',cap));
+  $('#cCons').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cons=b.textContent;cap()}});cap();
+
+  /* 6 game */
+  const SVC=['RDS Multi-AZ','Read replica','Aurora','Aurora Serverless v2','Aurora Global Database','RDS Proxy','RDS Custom','DynamoDB','DynamoDB global tables','DAX','ElastiCache','Redshift','DocumentDB','Neptune','Keyspaces','Timestream','OpenSearch','DMS + SCT'];
+  const G=[
+    ['Một database PostgreSQL production phải tự động failover khi AZ của nó hỏng.','RDS Multi-AZ','HA với standby đồng bộ.'],
+    ['Báo cáo hằng tháng làm chậm database đơn hàng. Dữ liệu hơi cũ một chút là chấp nhận được.','Read replica','Gửi các lượt đọc cho báo cáo tới một replica.'],
+    ['Một database quan hệ dev/test rảnh gần cả ngày với những đợt tăng đột biến ngẫu nhiên.','Aurora Serverless v2','Dung lượng scale theo tải.'],
+    ['Database quan hệ với độ trễ đọc thấp ở 3 châu lục và DR cấp Region trong khoảng một phút.','Aurora Global Database','Replication xuyên Region ở tầng storage.'],
+    ['Hàng nghìn Lambda function đồng thời làm cạn kết nối database.','RDS Proxy','Gom kết nối.'],
+    ['Một ứng dụng của nhà cung cấp trên Oracle cần truy cập tầng OS để cài một agent, nhưng vẫn phải được quản lý.','RDS Custom','Được quản lý nhưng có quyền OS.'],
+    ['Backend game lưu hồ sơ người chơi, hàng triệu request mỗi giây, một chữ số ms.','DynamoDB','Key-value ở mọi quy mô.'],
+    ['Người dùng ở châu Âu và Mỹ cùng ghi vào một table với độ trễ thấp.','DynamoDB global tables','Multi-active, multi-Region.'],
+    ['Lượt đọc DynamoDB trên các item nóng phải giảm xuống micro-giây mà gần như không sửa code.','DAX','Cache riêng của DynamoDB.'],
+    ['Cache kết quả truy vấn SQL lặp lại và lưu session web.','ElastiCache','Cache in-memory.'],
+    ['Analyst chạy SQL phức tạp trên petabyte dữ liệu lịch sử cho dashboard.','Redshift','Data warehouse dạng cột.'],
+    ['Chuyển một workload MongoDB sang dịch vụ AWS được quản lý.','DocumentDB','Tương thích MongoDB.'],
+    ['Phát hiện vòng gian lận bằng cách khám phá các kết nối giữa tài khoản, thiết bị và thẻ.','Neptune','Quan hệ dạng graph.'],
+    ['Chuyển một ứng dụng Cassandra hiện có dùng truy vấn CQL.','Keyspaces','Tương thích Cassandra.'],
+    ['Lưu và phân tích số đo IoT theo thời gian, với phân tầng tự động cho dữ liệu cũ.','Timestream','Chuỗi thời gian.'],
+    ['Tìm kiếm toàn văn trên danh mục sản phẩm và dashboard phân tích log.','OpenSearch','Tìm kiếm và phân tích log.'],
+    ['Di chuyển một database SQL Server on-prem sang Aurora MySQL với downtime tối thiểu.','DMS + SCT','Migration heterogeneous kèm CDC.'],
+    ['Một database tương thích MySQL hiệu năng cao với tới 15 replica độ trễ thấp và failover dưới 30 s.','Aurora','Storage dùng chung, failover nhanh.']
+  ];
+  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=15?'Rất tốt. Bạn ghép được dữ liệu với database.':'Xem lại Bài 1–5, rồi chơi lại.'}</p><div class="choices"><button class="btn primary" id="gR">Chơi lại</button></div>`;
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
+    game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Tiếp →</button></div>`;
+      $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* 7 quiz */
+  const Q=[
+    {q:'Một công ty cần database RDS for MySQL của họ sống sót qua sự cố AZ với failover tự động và không phải đổi ứng dụng.',o:['Tạo một read replica ở AZ khác','Bật Multi-AZ','Chụp snapshot mỗi giờ','Dùng instance class lớn hơn'],c:1,e:'Multi-AZ: standby đồng bộ, failover tự động, cùng endpoint.'},
+    {q:'Các truy vấn analytics làm chậm một database RDS for PostgreSQL production. Báo cáo có thể dùng dữ liệu cũ vài giây.',o:['Bật Multi-AZ và chạy báo cáo trên standby','Tạo một read replica và trỏ báo cáo tới nó','Dùng RDS Proxy','Tăng thời gian lưu giữ bản sao lưu'],c:1,e:'Standby của Multi-AZ instance không đọc được. Read replica thì đọc được.'},
+    {q:'Một developer đã xóa các dòng quan trọng khỏi database RDS cách đây 20 phút. Làm sao khôi phục dữ liệu?',o:['Failover sang standby Multi-AZ','Promote một read replica','Point-in-time restore sang instance mới ngay trước lúc xóa','Reboot instance'],c:2,e:'Standby và replica copy luôn việc xóa. PITR restore ra một instance mới.'},
+    {q:'Một ứng dụng serverless dùng hàng trăm Lambda function đồng thời kết nối tới Aurora, và database hết kết nối.',o:['Tăng bộ nhớ Lambda','Dùng Amazon RDS Proxy','Thêm Aurora replica','Chuyển sang Multi-AZ'],c:1,e:'RDS Proxy gom và tái sử dụng kết nối.'},
+    {q:'Một workload quan hệ khó đoán, đôi khi rảnh hàng giờ, đôi khi tăng vọt. Nó phải tự scale với quản lý tối thiểu.',o:['RDS for MySQL với instance lớn','Aurora Serverless v2','Redshift Serverless','DynamoDB provisioned capacity'],c:1,e:'Aurora Serverless v2 scale dung lượng theo nhu cầu.'},
+    {q:'Một cluster Aurora MySQL nhận một bản cập nhật hàng loạt sai cách đây một giờ. Đội muốn hoàn tác trong vài phút mà không tạo cluster mới.',o:['Point-in-time restore','Aurora Backtrack','Promote một replica','Restore một snapshot'],c:1,e:'Backtrack tua cùng cluster tại chỗ (Aurora MySQL).'},
+    {q:'Lưu lượng đọc phải được tự động phân tán trên mọi Aurora replica.',o:['Cluster (writer) endpoint','Reader endpoint','Instance endpoint của replica đầu tiên','Một Network Load Balancer'],c:1,e:'Reader endpoint cân bằng các kết nối giữa các replica.'},
+    {q:'Một ứng dụng toàn cầu cần database quan hệ với lượt đọc cục bộ ở nhiều Region và phục hồi trong khoảng một phút nếu Region primary hỏng.',o:['RDS Multi-AZ DB cluster','Aurora Global Database','Cross-Region snapshot copy','DynamoDB với DAX'],c:1,e:'Aurora Global Database: độ trễ dưới 1 s, promote nhanh.'},
+    {q:'Aurora lưu bao nhiêu bản sao dữ liệu, và ở đâu?',o:['2 bản sao trên 2 AZ','3 bản sao trong 1 AZ','6 bản sao trên 3 AZ','6 bản sao trên 2 Region'],c:2,e:'6 bản sao, 3 AZ. Ghi cần 4, đọc cần 3.'},
+    {q:'Một table lưu các item 6 KB. Ứng dụng cần 10 lượt đọc strongly consistent mỗi giây. Cần bao nhiêu RCU?',o:['10','15','20','60'],c:2,e:'6 KB → 2 read unit (làm tròn lên 8 KB). 10 × 2 = 20.'},
+    {q:'Cùng table, item 6 KB, 10 lượt đọc eventually consistent mỗi giây. Cần bao nhiêu RCU?',o:['5','10','20','30'],c:1,e:'20 unit strongly consistent ÷ 2 = 10.'},
+    {q:'Một ứng dụng ghi 10 item mỗi giây, mỗi item 2,5 KB. Cần bao nhiêu WCU?',o:['10','25','30','40'],c:2,e:'2,5 KB làm tròn lên 3 KB → 3 WCU mỗi lượt ghi × 10 = 30.'},
+    {q:'Một DynamoDB table có lưu lượng khó đoán với những đợt tăng đột ngột lớn. Công ty không muốn lên kế hoạch capacity.',o:['Provisioned capacity với RCU/WCU cố định cao','Chế độ on-demand capacity','Thêm DAX','Thêm một GSI'],c:1,e:'On-demand scale tức thì và tính phí theo request.'},
+    {q:'Sau khi tạo một DynamoDB table, đội cần truy vấn theo một attribute không phải partition key.',o:['Tạo một local secondary index','Tạo một global secondary index','Tạo lại table với sort key mới','Dùng Scan kèm filter'],c:1,e:'LSI chỉ tạo được cùng lúc với table. GSI thêm được bất cứ lúc nào.'},
+    {q:'Mỗi đơn hàng mới ghi vào DynamoDB phải kích hoạt một email xác nhận.',o:['DynamoDB Streams với Lambda trigger','DynamoDB TTL','DAX','Một GSI trên ngày đặt hàng'],c:0,e:'Streams ghi lại thay đổi item; Lambda xử lý chúng.'},
+    {q:'Người dùng ở Mỹ và châu Âu phải ghi vào cùng dữ liệu DynamoDB với độ trễ thấp ở cả hai Region.',o:['DynamoDB global tables','Cross-Region read replica','DAX cluster ở cả hai Region','Aurora Global Database'],c:0,e:'Global tables là multi-active xuyên Region.'},
+    {q:'Các bản ghi session trong DynamoDB phải tự động bị xóa 24 giờ sau khi tạo, không tốn thêm chi phí.',o:['Một Lambda function chạy theo lịch','DynamoDB TTL','DynamoDB Streams','Một lifecycle rule'],c:1,e:'TTL xóa các item hết hạn miễn phí.'},
+    {q:'Một công ty cần phân tích SQL phức tạp trên petabyte dữ liệu lịch sử, và cũng phải truy vấn các file thô trong S3 mà không nạp chúng.',o:['Aurora với read replica','Redshift với Redshift Spectrum','DynamoDB với DAX','RDS for PostgreSQL'],c:1,e:'Redshift cho warehouse; Spectrum truy vấn S3 tại chỗ.'},
+    {q:'Một database Oracle on-premises phải chuyển sang Aurora PostgreSQL với downtime tối thiểu.',o:['Export sang S3 rồi import','AWS SCT để chuyển đổi schema, rồi AWS DMS với replication liên tục (CDC)','AWS DataSync','Chỉ dùng Snowball Edge'],c:1,e:'Heterogeneous: SCT cho schema, DMS full load + CDC cho dữ liệu.'},
+    {q:'Một ứng dụng mô hình hóa các mối quan hệ phức tạp giữa user, bài đăng và sở thích và cần truy vấn duyệt (traversal) nhanh.',o:['DynamoDB','Amazon Neptune','Amazon Redshift','Amazon Timestream'],c:1,e:'Dữ liệu graph và traversal = Neptune.'}
+  ];
+  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Bạn đã sẵn sàng cho phần database.':pct>=65?'Gần đạt. Nhắm 75–80%. Làm lại các câu sai.':'Xem lại các bài học rồi làm lại.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Làm lại bài thi</button></div>`;
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+    const s0=Q[qi],n=s0.o.length,num=/^\d+$/.test(s0.o[0]),rot=num?0:(qi*3)%n,s={q:s0.q,e:s0.e,o:s0.o.map((_,j)=>s0.o[(j+rot)%n]),c:(s0.c-rot+n)%n};
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* cheat */
+  const C=[
+    ['Ứng dụng SQL hiện có, lift and shift','RDS'],['Failover tự động trong một Region','RDS Multi-AZ'],['Failover < 35 s + standby đọc được','Multi-AZ DB cluster'],['Đọc nhiều, chấp nhận dữ liệu cũ','Read replica'],['DR xuyên Region rẻ cho RDS','Cross-Region read replica'],['Khôi phục sau một lần xóa nhầm','Point-in-time restore (instance mới)'],['Mã hóa DB đã có','Snapshot → bản copy được mã hóa → restore'],['Đăng nhập DB không cần mật khẩu','IAM database authentication'],['Quá nhiều kết nối (Lambda)','RDS Proxy'],['Truy cập OS, vẫn được quản lý','RDS Custom'],['Nâng cấp rủi ro thấp','Blue/Green deployment'],
+    ['Quan hệ hiệu năng cao','Aurora'],['Chia lượt đọc ra các replica','Aurora reader endpoint'],['Tải quan hệ khó đoán','Aurora Serverless v2'],['Quan hệ global, DR ~1 phút','Aurora Global Database'],['Tua tại chỗ (MySQL)','Aurora Backtrack'],['Bản test nhanh của prod','Aurora cloning'],
+    ['Key-value, mọi quy mô, serverless','DynamoDB'],['Lưu lượng đột biến / không rõ','DynamoDB on-demand'],['Truy vấn attribute khác sau này','GSI'],['Sort key thay thế, đọc strong','LSI (lúc tạo)'],['Đọc DynamoDB micro-giây','DAX'],['Phản ứng với thay đổi item','DynamoDB Streams + Lambda'],['Ghi multi-Region','DynamoDB global tables'],['Tự xóa item cũ','TTL'],
+    ['Cache kết quả SQL / session','ElastiCache'],['DB bền vững tương thích Redis','MemoryDB'],['Data warehouse / OLAP','Redshift'],['Truy vấn S3 từ Redshift','Redshift Spectrum'],['SQL ad-hoc trên S3','Athena'],['MongoDB','DocumentDB'],['Graph','Neptune'],['Cassandra','Keyspaces'],['Chuỗi thời gian','Timestream'],['Tìm kiếm toàn văn','OpenSearch'],['Migrate DB, nguồn vẫn online','DMS (+ SCT nếu engine khác nhau)']
+  ];
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+
+</body></html>

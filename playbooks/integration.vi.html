@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA Integration Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive consoles inside lessons. Same system as the other SAA playbooks. */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+section.lesson>*{min-width:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:10px}
+h3{font-size:1.2rem;font-weight:700}
+.hint{font-size:.85rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;min-width:0}
+.box>*{min-width:0}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c h3{font-size:1.05rem}
+.c p,.c li{font-size:.9rem}
+.c ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.c .kw{font-size:.82rem;color:var(--accent);font-weight:500}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.tag.amb{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td.y{color:var(--allow);font-weight:600} td.n{color:var(--deny);font-weight:600} td.m{color:var(--amber);font-weight:600}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tg .t{font-size:.88rem;font-weight:500}
+.say{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.say b{font-family:var(--f-display);font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.86rem;text-align:left}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sliders label{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.85rem;font-weight:500}
+.sliders label span{display:flex;justify-content:space-between;gap:8px}
+.sliders label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.sliders input{accent-color:var(--accent);width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.stat .v{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.work{font-family:var(--f-mono);font-size:.84rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:grid;gap:2px;overflow-x:auto}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.08rem;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.svc button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:.86rem;font-weight:500;text-align:left}
+.svc button:hover:not(:disabled){border-color:var(--accent)}
+.svc button.right{border-color:var(--allow);background:var(--allow-soft)}
+.svc button.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.svc button:disabled{cursor:default}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+.cheat{display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* gantt */
+.gantt{display:grid;gap:6px}
+.grow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;font-size:.82rem}
+.grow .gl{color:var(--muted);font-weight:500}
+.track{position:relative;height:26px;background:var(--bg);border-radius:6px;border:1px solid var(--line);overflow:hidden}
+.track .vis{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 16%,transparent);border-right:2px dashed var(--accent)}
+.track .proc{position:absolute;top:6px;height:12px;border-radius:4px;background:var(--accent)}
+.track .proc.dup{background:var(--amber)}
+.track .proc.crash{background:var(--deny)}
+.track .mk{position:absolute;top:3px;font-size:.72rem;font-weight:700;transform:translateX(4px);white-space:nowrap}
+.track .mk.dlq{transform:translateX(-100%)}
+.mk.del{color:var(--allow)} .mk.dlq{color:var(--deny)} .mk.x{color:var(--deny)}
+.gaxis{position:relative;height:16px;font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.gaxis span{position:absolute;transform:translateX(-50%)}
+.gaxis span:first-child{transform:none}
+.verdict{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r)}
+.verdict .big{font-family:var(--f-display);font-size:1.25rem;font-weight:800;white-space:nowrap}
+.verdict.ok{background:var(--allow-soft);color:var(--allow)}
+.verdict.warn{background:var(--amber-soft);color:var(--amber)}
+.verdict.down{background:var(--deny-soft);color:var(--deny)}
+.verdict .why{color:var(--ink);font-size:.9rem}
+@media (max-width:480px){.grow{grid-template-columns:1fr;gap:2px}}
+
+/* subscribers */
+.evjson{font-family:var(--f-mono);font-size:.82rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:pre;overflow-x:auto}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.sub{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface);display:grid;gap:6px;align-content:start;transition:opacity .2s}
+.sub .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sub b{font-size:.92rem}
+.sub code{font-size:.74rem;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.sub.yes{border-color:var(--allow);background:var(--allow-soft)}
+.sub.no{opacity:.5}
+.pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.sub.yes .pill{background:var(--allow);color:#fff}
+.sub.no .pill{background:var(--line);color:var(--muted)}
+
+/* workflow */
+.flow{display:grid;gap:6px}
+.fs{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.88rem}
+.fs .ty{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.fs .stt{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.fs.done{border-color:var(--allow)} .fs.done .stt{background:var(--allow-soft);color:var(--allow)}
+.fs.retry{border-color:var(--amber)} .fs.retry .stt{background:var(--amber-soft);color:var(--amber)}
+.fs.fail{border-color:var(--deny);background:var(--deny-soft)} .fs.fail .stt{background:var(--deny);color:#fff}
+.fs.skip{opacity:.4} .fs.skip .stt{background:var(--bg);color:var(--muted)}
+.fs.par{margin-left:24px}
+@media (max-width:480px){.fs{grid-template-columns:minmax(0,1fr) auto}.fs .ty{grid-column:1/-1;grid-row:1}}
+.log{font-family:var(--f-mono);font-size:.8rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:grid;gap:2px;overflow-x:auto}
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Integration <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="integration.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · SQS, SNS, EventBridge, Step Functions, API Gateway, MQ</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 MAP -->
+<section class="lesson" data-id="map" data-name="Bản đồ tổng quan">
+  <div class="eyebrow">Bài 1 · 6 phút</div>
+  <h2>Sáu cách để các dịch vụ nói chuyện với nhau</h2>
+  <p class="lede">Lời gọi đồng bộ (synchronous) chờ câu trả lời và cùng hỏng với nhau. Message bất đồng bộ (asynchronous) để mỗi phần tự chạy, tự scale và tự hỏng riêng. Đề thi gần như luôn ưu tiên async để tách rời (decoupling).</p>
+
+  <div class="tablewrap"><table id="mapT">
+    <thead><tr><th>Mẫu</th><th>Dịch vụ</th><th>Ý tưởng một dòng</th></tr></thead>
+    <tbody>
+      <tr data-o="q"><td>Queue</td><td>SQS</td><td>Producer thả việc vào; mỗi message được một worker lấy</td></tr>
+      <tr data-o="ps"><td>Pub/sub</td><td>SNS</td><td>Một message được đẩy tới nhiều subscriber cùng lúc</td></tr>
+      <tr data-o="bus"><td>Event bus</td><td>EventBridge</td><td>Định tuyến event theo nội dung của chúng tới đúng target; có sẵn event của AWS và SaaS</td></tr>
+      <tr data-o="orch"><td>Orchestration</td><td>Step Functions</td><td>Một state machine chạy các bước theo thứ tự, có nhánh, retry và chờ</td></tr>
+      <tr data-o="stream"><td>Stream</td><td>Kinesis / MSK</td><td>Record có thứ tự, phát lại được cho nhiều reader (xem Analytics Playbook)</td></tr>
+      <tr data-o="api"><td>Cổng API</td><td>API Gateway / AppSync</td><td>Điểm vào REST, WebSocket hoặc GraphQL đồng bộ</td></tr>
+      <tr data-o="mq"><td>Broker</td><td>Amazon MQ</td><td>ActiveMQ / RabbitMQ được quản lý cho ứng dụng dùng giao thức chuẩn</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Chọn cái nào?</h3>
+  <div class="chips" id="mPicks"></div>
+  <p class="say" id="mSay"></p>
+
+  <div class="remember"><b>Choreography so với orchestration.</b> Với SNS hoặc EventBridge, mỗi dịch vụ tự phản ứng với event (choreography). Với Step Functions, một state machine bảo từng bước phải làm gì (orchestration). Cần retry, thứ tự và một nơi xem tiến độ → Step Functions.</div>
+</section>
+
+<!-- 2 SQS -->
+<section class="lesson" data-id="sqs" data-name="SQS">
+  <div class="eyebrow">Bài 2 · 15 phút · thi rất nhiều</div>
+  <h2>SQS: hàng đợi</h2>
+  <p class="lede">Một consumer <b>nhận (receive)</b> một message, việc này ẩn nó đi trong <b>visibility timeout</b>. Nếu consumer <b>xóa</b> nó kịp thời thì xong. Nếu không, nó xuất hiện lại để thử lần nữa.</p>
+
+  <h3>Mô phỏng vòng đời message</h3>
+  <div class="box">
+    <div class="sliders">
+      <label for="sVt"><span>Visibility timeout <b id="sVtV"></b></span><input type="range" id="sVt" min="10" max="120" step="5" value="30"></label>
+      <label for="sProc"><span>Thời gian xử lý <b id="sProcV"></b></span><input type="range" id="sProc" min="5" max="150" step="5" value="20"></label>
+      <label for="sMax"><span>maxReceiveCount (DLQ) <b id="sMaxV"></b></span><input type="range" id="sMax" min="1" max="5" value="3"></label>
+    </div>
+    <div class="tg"><span class="t">Consumer</span><div class="seg" id="sMode"></div></div>
+    <div class="verdict" id="sVerdict"></div>
+    <div class="gantt" id="sGantt"></div>
+    <p class="hint">Dải sáng = message bị ẩn (visibility timeout). Thanh = một worker đang xử lý nó. Cam = công việc trùng lặp. Đỏ = worker bị crash.</p>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Standard queue</th><th>FIFO queue</th></tr></thead>
+    <tbody>
+      <tr><td>Thứ tự</td><td>Cố gắng hết sức (best effort)</td><td>Nghiêm ngặt, theo từng <b>message group ID</b></td></tr>
+      <tr><td>Giao hàng</td><td>At least once (hiếm khi trùng)</td><td>Xử lý exactly-once (dedup trong 5 phút)</td></tr>
+      <tr><td>Throughput</td><td>Gần như không giới hạn</td><td>300 msg/s mỗi action, 3.000 khi gộp batch; chế độ high-throughput cho nhiều hơn rất nhiều</td></tr>
+      <tr><td>Tên</td><td>Bất kỳ</td><td>Phải kết thúc bằng <code>.fifo</code></td></tr>
+      <tr><td>Dedup</td><td>Làm consumer idempotent</td><td>Deduplication ID hoặc content-based deduplication</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Song song trong FIFO: các message group ID khác nhau được xử lý song song; một group luôn theo thứ tự. Dùng ID khách hàng hoặc đơn hàng làm group ID.</p>
+
+  <div class="cards">
+    <div class="c"><h3>Cài đặt</h3><ul><li><b>Visibility timeout</b>: mặc định 30 s, tối đa 12 giờ. Worker có thể gia hạn bằng <code>ChangeMessageVisibility</code></li><li><b>Retention</b>: 1 phút – 14 ngày (mặc định 4 ngày)</li><li><b>Delay queue</b>: ẩn message mới tới 15 phút</li><li><b>Long polling</b>: chờ tới 20 s để có message; ít phản hồi rỗng hơn, chi phí thấp hơn</li></ul></div>
+    <div class="c"><h3>Dead-letter queue</h3><p>Sau <code>maxReceiveCount</code> lần nhận thất bại, message chuyển vào một DLQ để kiểm tra. Sửa bug, rồi <b>redrive</b> các message về queue nguồn. FIFO queue cần một FIFO DLQ.</p></div>
+    <div class="c"><h3>Scale consumer</h3><ul><li>ASG target tracking theo <b>backlog mỗi instance</b></li><li>Lambda event source mapping: xử lý theo batch, scale theo độ sâu queue, partial batch response</li></ul></div>
+    <div class="c"><h3>Bảo mật & kích thước</h3><ul><li>Mã hóa: SSE-SQS hoặc KMS, HTTPS khi truyền</li><li>Access policy cho sender xuyên tài khoản hoặc SNS topic</li><li>Payload lớn: đặt nội dung vào S3 và gửi một con trỏ (Extended Client Library)</li></ul></div>
+  </div>
+</section>
+
+<!-- 3 SNS -->
+<section class="lesson" data-id="sns" data-name="SNS">
+  <div class="eyebrow">Bài 3 · 10 phút</div>
+  <h2>SNS: một message, nhiều bên nhận</h2>
+  <p class="lede">Publisher gửi tới một <b>topic</b>. SNS đẩy một bản sao tới mọi subscriber có <b>filter policy</b> khớp.</p>
+
+  <h3>Fan-out với filter</h3>
+  <div class="box">
+    <div class="tg"><span class="t">Publish một event</span><div class="seg" id="nEv"></div></div>
+    <div class="evjson" id="nJson"></div>
+    <div class="subs" id="nSubs"></div>
+    <p class="say" id="nSay"></p>
+  </div>
+
+  <div class="cards">
+    <div class="c"><h3>Subscriber</h3><p>SQS, Lambda, endpoint HTTP/S, email, SMS, mobile push, Data Firehose.</p></div>
+    <div class="c"><h3>Filter policy</h3><p>Khớp theo message attribute hoặc nội dung message. Không có filter thì subscriber nhận mọi thứ.</p></div>
+    <div class="c"><h3>FIFO topic</h3><p>Fan-out có thứ tự, khử trùng lặp tới các SQS queue. Kết hợp với SQS FIFO để có thứ tự từ đầu đến cuối.</p></div>
+    <div class="c"><h3>Độ tin cậy</h3><p>Retry theo giao thức, DLQ cho mỗi subscription. SNS không lưu message để dùng sau; hãy thêm SQS subscriber để consumer bắt kịp được.</p></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>SQS</th><th>SNS</th></tr></thead>
+    <tbody>
+      <tr><td>Mô hình</td><td>Pull (consumer poll)</td><td>Push tới subscriber</td></tr>
+      <tr><td>Bên nhận mỗi message</td><td>Một</td><td>Nhiều</td></tr>
+      <tr><td>Lưu trữ</td><td>Tới 14 ngày</td><td>Không lưu (giao và retry)</td></tr>
+      <tr><td>Đáp án tốt nhất khi</td><td>"buffer", "tách rời worker", "xử lý sau"</td><td>"thông báo", "fan out", "gửi email/SMS"</td></tr>
+    </tbody>
+  </table></div>
+  <div class="remember"><b>SNS + SQS fan-out</b> là đáp án kinh điển khi một event phải được nhiều dịch vụ xử lý độc lập và đáng tin cậy: SNS tạo các bản sao, SQS để mỗi dịch vụ có thể chậm hoặc offline mà không mất message.</div>
+</section>
+
+<!-- 4 EVENTBRIDGE -->
+<section class="lesson" data-id="eb" data-name="EventBridge">
+  <div class="eyebrow">Bài 4 · 12 phút</div>
+  <h2>EventBridge: định tuyến event theo nội dung của chúng</h2>
+  <p class="lede">Event đáp xuống một <b>event bus</b>. <b>Rule</b> khớp các event pattern và gửi những cái khớp tới <b>target</b>.</p>
+
+  <h3>Bộ khớp rule</h3>
+  <div class="box">
+    <div class="tg"><span class="t">Event đi vào</span><div class="seg" id="eEv"></div></div>
+    <div class="evjson" id="eJson"></div>
+    <div class="subs" id="eRules"></div>
+  </div>
+
+  <div class="cards">
+    <div class="c"><header><h3>Event bus</h3></header><ul><li><b>Default</b>: event từ các dịch vụ AWS (thay đổi trạng thái EC2, S3, CodePipeline, Health…)</li><li><b>Partner</b>: event SaaS (Zendesk, Datadog, Shopify…)</li><li><b>Custom</b>: event từ ứng dụng của bạn</li><li>Gửi tới bus ở tài khoản hoặc Region khác</li></ul></div>
+    <div class="c"><header><h3>Target</h3></header><p>Lambda, SQS, SNS, Step Functions, Kinesis, Firehose, ECS task, CodeBuild, SSM Automation, event bus khác, và mọi HTTP API (<b>API destinations</b>). Input transformer định dạng lại event.</p></div>
+    <div class="c"><header><h3>Scheduler</h3></header><p>Lịch cron, rate hoặc một lần, có múi giờ và retry, cho hàng triệu lịch. Thay thế "EC2 chạy cron".</p></div>
+    <div class="c"><header><h3>Pipes</h3></header><p>Điểm-tới-điểm: source (SQS, Kinesis, DynamoDB Streams, MSK, MQ) → filter → enrich → target. Ít code kết nối hơn Lambda.</p></div>
+    <div class="c"><header><h3>Archive & replay</h3></header><p>Lưu event và phát lại sau, ví dụ sau khi sửa bug ở một consumer.</p></div>
+    <div class="c"><header><h3>Schema registry</h3></header><p>Khám phá cấu trúc event và sinh code binding.</p></div>
+  </div>
+  <div class="remember"><b>EventBridge hay SNS?</b> Phản ứng với event của dịch vụ AWS hoặc SaaS, định tuyến theo nhiều trường, lịch, replay → <b>EventBridge</b>. Fan-out throughput rất cao tới nhiều subscriber, SMS, email, mobile push → <b>SNS</b>.</div>
+</section>
+
+<!-- 5 STEP FUNCTIONS -->
+<section class="lesson" data-id="sfn" data-name="Step Functions">
+  <div class="eyebrow">Bài 5 · 12 phút</div>
+  <h2>Step Functions: workflow dưới dạng state machine</h2>
+  <p class="lede">Bạn vẽ các bước; Step Functions chạy chúng, retry khi lỗi, chờ, rẽ nhánh, và ghi lại mọi bước của mọi lần chạy.</p>
+
+  <h3>Workflow đơn hàng</h3>
+  <div class="box">
+    <div class="tg"><span class="t">Giá trị đơn hàng</span><div class="seg" id="wAmt"></div></div>
+    <div class="tg"><span class="t">Dịch vụ thanh toán</span><div class="seg" id="wPay"></div></div>
+    <div class="flow" id="wFlow"></div>
+    <div class="log" id="wLog"></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Standard workflow</th><th>Express workflow</th></tr></thead>
+    <tbody>
+      <tr><td>Thời lượng tối đa</td><td>1 năm</td><td>5 phút</td></tr>
+      <tr><td>Thực thi</td><td>Exactly once</td><td>At least once (async) / at most once (sync)</td></tr>
+      <tr><td>Lịch sử</td><td>Lịch sử trực quan đầy đủ trong console</td><td>CloudWatch Logs</td></tr>
+      <tr><td>Giá</td><td>Theo mỗi state transition</td><td>Theo mỗi lần thực thi và thời lượng</td></tr>
+      <tr><td>Dùng cho</td><td>Quy trình nghiệp vụ dài, có thể audit, cần người duyệt</td><td>Xử lý event khối lượng lớn, ngắn, IoT, streaming</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="cards">
+    <div class="c"><h3>Các loại state</h3><p><b>Task</b> (làm việc), <b>Choice</b> (rẽ nhánh), <b>Parallel</b>, <b>Map</b> (với từng item), <b>Wait</b>, <b>Pass</b>, <b>Succeed</b>, <b>Fail</b>. Retry và Catch trên mọi Task.</p></div>
+    <div class="c"><h3>Integration pattern</h3><ul><li><b>Request-response</b>: gọi rồi đi tiếp</li><li><b>Run a job</b> (<code>.sync</code>): chờ ECS, Glue, Batch chạy xong</li><li><b>Wait for callback</b> (task token): tạm dừng cho tới khi một người hoặc hệ thống trả lời</li></ul></div>
+    <div class="c"><h3>SDK integration</h3><p>Gọi trực tiếp hơn 200 dịch vụ AWS (DynamoDB, SNS, S3…) mà không cần Lambda ở giữa. <b>Distributed Map</b> chạy hàng nghìn bước song song trên các object S3.</p></div>
+  </div>
+</section>
+
+<!-- 6 APIS & MORE -->
+<section class="lesson" data-id="api" data-name="API, MQ & hơn thế">
+  <div class="eyebrow">Bài 6 · 10 phút</div>
+  <h2>Cổng API và phần còn lại của bộ công cụ</h2>
+
+  <h3>API Gateway</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>REST API</th><th>HTTP API</th><th>WebSocket API</th></tr></thead>
+    <tbody>
+      <tr><td>Dùng cho</td><td>Đầy đủ tính năng</td><td>Rẻ hơn, nhanh hơn, proxy đơn giản</td><td>Thời gian thực hai chiều (chat, cập nhật trực tiếp)</td></tr>
+      <tr><td>Caching</td><td class="y">Có</td><td class="n">Không</td><td>—</td></tr>
+      <tr><td>Usage plan / API key</td><td class="y">Có</td><td class="n">Không</td><td>—</td></tr>
+      <tr><td>WAF</td><td class="y">Có</td><td class="n">Không</td><td>—</td></tr>
+      <tr><td>Xác thực</td><td>IAM, Cognito, Lambda authorizer</td><td>IAM, JWT (Cognito/OIDC), Lambda authorizer</td><td>IAM, Lambda authorizer</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cards">
+    <div class="c"><h3>Giới hạn & bảo vệ</h3><ul><li>Throttle cấp tài khoản: 10.000 request/s (burst 5.000) mỗi Region theo mặc định</li><li>Throttle theo từng client bằng usage plan</li><li>Integration timeout khoảng 29 s theo mặc định; việc dài thì chuyển sang async</li></ul></div>
+    <div class="c"><h3>Loại endpoint</h3><p><b>Edge-optimized</b> (qua CloudFront), <b>Regional</b>, <b>Private</b> (chỉ từ VPC qua interface endpoint).</p></div>
+    <div class="c"><h3>Tích hợp trực tiếp</h3><p>API Gateway có thể gọi SQS, Step Functions, DynamoDB hoặc Kinesis trực tiếp, không cần Lambda ở giữa.</p></div>
+  </div>
+
+  <h3>Phần còn lại</h3>
+  <div class="cards">
+    <div class="c"><header><h3>AppSync</h3><span class="tag">GraphQL</span></header><p>GraphQL API được quản lý, kết hợp dữ liệu từ DynamoDB, Lambda, RDS và HTTP. Subscription thời gian thực và đồng bộ offline cho ứng dụng mobile.</p></div>
+    <div class="c"><header><h3>Amazon MQ</h3><span class="tag">broker</span></header><p>ActiveMQ và RabbitMQ được quản lý. Hỗ trợ MQTT, AMQP, STOMP, OpenWire, JMS. Dành cho việc <b>migrate ứng dụng sẵn có</b> mà không phải viết lại. Active/standby xuyên AZ. Kém scale hơn SQS/SNS.</p></div>
+    <div class="c"><header><h3>AppFlow</h3><span class="tag">dữ liệu SaaS</span></header><p>Truyền dữ liệu không cần code giữa ứng dụng SaaS (Salesforce, SAP, Zendesk, Slack) và AWS (S3, Redshift), theo lịch hoặc theo event.</p></div>
+    <div class="c"><header><h3>Lambda async</h3><span class="tag">retry</span></header><p>Lệnh gọi async retry hai lần. Gửi kết quả tới <b>destination</b> (khi thành công hoặc thất bại: SQS, SNS, Lambda, EventBridge) hoặc gửi lỗi tới một DLQ.</p></div>
+    <div class="c"><header><h3>SES</h3><span class="tag">email</span></header><p>Gửi và nhận email ở quy mô lớn: giao dịch, marketing. SNS email chỉ dành cho thông báo đơn giản.</p></div>
+    <div class="c"><header><h3>SWF</h3><span class="tag warn">legacy</span></header><p>Simple Workflow Service. Cũ hơn; trong đề thi Step Functions hầu như luôn là đáp án tốt hơn, trừ khi có "tín hiệu bên ngoài" và code SWF sẵn có.</p></div>
+  </div>
+</section>
+
+<!-- 7 GAME -->
+<section class="lesson" data-id="practice" data-name="Chọn dịch vụ">
+  <div class="eyebrow">Bài 7 · trò chơi</div>
+  <h2>Chọn dịch vụ tích hợp</h2>
+  <p class="lede">16 tình huống.</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 8 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 8 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA về integration</h2>
+  <p class="lede">20 câu theo phong cách đề thi thật.</p>
+  <div class="card" id="quizBox"></div>
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store={
+    get(k,d){try{const v=localStorage.getItem('intpb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('intpb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const seg=(el,opts,cur)=>{el.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('')};
+  const onSeg=(el,fn)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)fn(b.textContent)});
+
+  /* tabs */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;rail.appendChild(li)});
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur)});
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+(next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab','map'));
+
+  /* 1 map picker */
+  const MP=[
+    ['Hấp thụ một đợt 10.000 job xử lý ảnh cho một fleet worker','q','SQS. Worker pull theo nhịp của chúng.'],
+    ['Nhắn SMS cho khách và gửi email cho đội khi đơn hàng được giao','ps','SNS: một lần publish, subscriber SMS và email.'],
+    ['Chạy một Lambda mỗi khi bất kỳ EC2 instance nào bị stop','bus','EventBridge rule trên event thay đổi trạng thái EC2.'],
+    ['Trừ tiền thẻ, giữ hàng, giao hàng, có retry và một người duyệt','orch','Step Functions.'],
+    ['Nhiều ứng dụng đọc cùng một clickstream và phát lại dữ liệu tuần trước','stream','Kinesis Data Streams.'],
+    ['Ứng dụng mobile cần một GraphQL endpoint duy nhất với cập nhật trực tiếp','api','AppSync.'],
+    ['Chuyển một ứng dụng on-prem dùng AMQP và JMS','mq','Amazon MQ.']
+  ];
+  $('#mPicks').innerHTML=MP.map((p,i)=>`<button type="button" class="chip" data-i="${i}">${p[0]}</button>`).join('');
+  function mpick(i){$('#mPicks').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));document.querySelectorAll('#mapT tbody tr').forEach(r=>r.classList.toggle('hi',r.dataset.o===MP[i][1]));$('#mSay').innerHTML='<b>Đáp án:</b> '+MP[i][2]}
+  $('#mPicks').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)mpick(+b.dataset.i)});mpick(0);
+
+  /* 2 SQS sim: sMode 'Thành công' / 'Crash mỗi lần' */
+  let sMode='Thành công';
+  function sqs(){
+    seg($('#sMode'),['Thành công','Crash mỗi lần'],sMode);
+    const vt=+$('#sVt').value,pr=+$('#sProc').value,mx=+$('#sMax').value;
+    $('#sVtV').textContent=vt+' s';$('#sProcV').textContent=pr+' s';$('#sMaxV').textContent=mx;
+    const rows=[];let dlq=null,del=null,kind,why;
+    if(sMode==='Thành công'){
+      const k=Math.ceil(pr/vt);
+      const n=Math.min(k,mx);
+      for(let i=0;i<n;i++)rows.push({s:i*vt,p:pr,dup:i>0});
+      if(k>mx){dlq=mx*vt;kind='down';why=`Thời gian xử lý (${pr} s) dài hơn visibility timeout (${vt} s). Message liên tục xuất hiện lại, bị xử lý ${n} lần, rồi chuyển vào DLQ. Hãy tăng timeout lên trên thời gian xử lý.`}
+      else if(k>1){del=pr;kind='warn';why=`Message hiện lại ở giây ${vt} trong khi worker 1 vẫn đang bận, nên ${k} worker đã xử lý nó. Công việc bị trùng. Đặt visibility timeout lớn hơn ${pr} s, hoặc gia hạn bằng ChangeMessageVisibility.`}
+      else{del=pr;kind='ok';why=`Được xử lý một lần và xóa ở giây ${pr}, trước khi timeout ${vt} s hết.`}
+    } else {
+      for(let i=0;i<mx;i++)rows.push({s:i*vt,p:Math.max(2,Math.min(pr,vt)*0.5),crash:true});
+      dlq=mx*vt;kind='down';why=`Mỗi worker đều crash, message xuất hiện lại sau ${vt} s, và sau ${mx} lần nhận nó chuyển vào dead-letter queue. Không mất gì: kiểm tra nó, sửa bug, rồi redrive.`;
+    }
+    const T=Math.max(...rows.map(r=>Math.max(r.s+r.p,r.s+vt)),dlq||0)*1.08+2;
+    const X=t=>(t/T*100).toFixed(2)+'%';
+    let html=rows.map((r,i)=>`<div class="grow"><span class="gl">Lần nhận #${i+1}${r.dup?' (trùng)':''}</span><div class="track"><div class="vis" style="left:${X(r.s)};width:${X(Math.min(vt,T-r.s))}"></div><div class="proc${r.dup?' dup':''}${r.crash?' crash':''}" style="left:${X(r.s)};width:${X(r.p)}"></div>${r.crash?`<span class="mk x" style="left:${X(r.s+r.p)}">✕</span>`:''}${i===0&&del!==null?`<span class="mk del" style="left:${X(del)}">✓ xóa</span>`:''}</div></div>`).join('');
+    if(dlq!==null)html+=`<div class="grow"><span class="gl">Dead-letter queue</span><div class="track"><span class="mk dlq" style="left:${X(dlq)}">→ DLQ</span></div></div>`;
+    const step=T>200?50:T>80?20:10;let ax='';for(let t=0;t<T;t+=step)ax+=`<span style="left:${X(t)}">${t}s</span>`;
+    html+=`<div class="grow"><span></span><div class="gaxis">${ax}</div></div>`;
+    $('#sGantt').innerHTML=html;
+    const v=$('#sVerdict');v.className='verdict '+kind;
+    v.innerHTML=`<span class="big">${{ok:'XỬ LÝ MỘT LẦN',warn:'BỊ TRÙNG',down:'CHUYỂN VÀO DLQ'}[kind]}</span><span class="why">${why}</span>`;
+  }
+  ['#sVt','#sProc','#sMax'].forEach(id=>$(id).addEventListener('input',sqs));
+  onSeg($('#sMode'),t=>{sMode=t;sqs()});sqs();
+
+  /* 3 SNS filters */
+  const NE={
+    'Đặt hàng, Ý, €120':{type:'order_placed',country:'IT',amount:120},
+    'Đặt hàng, Mỹ, €2,500':{type:'order_placed',country:'US',amount:2500},
+    'Hủy đơn, Ý':{type:'order_cancelled',country:'IT',amount:80},
+    'Thanh toán thất bại, Đức':{type:'payment_failed',country:'DE',amount:40}
+  };
+  const NS=[
+    {n:'Queue thanh toán (billing)',p:'SQS',f:'{"type": ["order_placed"]}',m:e=>e.type==='order_placed'},
+    {n:'Kiểm tra gian lận',p:'Lambda',f:'{"amount": [{"numeric": [">=", 1000]}]}',m:e=>e.amount>=1000},
+    {n:'Queue kho EU',p:'SQS',f:'{"type": ["order_placed"],\n "country": ["IT","DE","FR"]}',m:e=>e.type==='order_placed'&&['IT','DE','FR'].includes(e.country)},
+    {n:'Đội hỗ trợ',p:'Email',f:'{"type": ["order_cancelled",\n          "payment_failed"]}',m:e=>['order_cancelled','payment_failed'].includes(e.type)},
+    {n:'Analytics',p:'Firehose → S3',f:'không filter (nhận mọi thứ)',m:()=>true}
+  ];
+  let ne=Object.keys(NE)[0];
+  function sns(){
+    seg($('#nEv'),Object.keys(NE),ne);const e=NE[ne];
+    $('#nJson').textContent=`Publish tới topic "orders"\nattributes: ${JSON.stringify(e)}`;
+    let c=0;$('#nSubs').innerHTML=NS.map(s=>{const y=s.m(e);if(y)c++;return `<div class="sub ${y?'yes':'no'}"><div class="hd"><b>${s.n}</b><span class="pill">${y?'ĐÃ GIAO':'BỊ LỌC'}</span></div><span class="hint">${s.p}</span><code>${esc(s.f)}</code></div>`}).join('');
+    $('#nSay').innerHTML=`<b>${c} / ${NS.length} subscriber</b> nhận được một bản sao. Publisher không biết hay quan tâm họ là ai; thêm một subscriber mới mà không phải đổi publisher.`;
+  }
+  onSeg($('#nEv'),t=>{ne=t;sns()});sns();
+
+  /* 4 EventBridge */
+  const EE={
+    'EC2 bị stop':{source:'aws.ec2','detail-type':'EC2 Instance State-change Notification',detail:{'instance-id':'i-0abc','state':'stopped'}},
+    'EC2 đang chạy':{source:'aws.ec2','detail-type':'EC2 Instance State-change Notification',detail:{'instance-id':'i-0abc','state':'running'}},
+    'Upload lên S3':{source:'aws.s3','detail-type':'Object Created',detail:{bucket:{name:'uploads'},object:{key:'cat.jpg'}}},
+    'Ticket Zendesk':{source:'aws.partner/zendesk.com/123/default','detail-type':'Ticket Created',detail:{priority:'high'}},
+    'Đơn hàng từ app':{source:'com.shop.orders','detail-type':'OrderPlaced',detail:{total:59}}
+  };
+  const ER=[
+    {n:'Báo ops khi instance bị stop',t:'→ SNS topic',p:'{"source": ["aws.ec2"],\n "detail": {"state": ["stopped","terminated"]}}',m:e=>e.source==='aws.ec2'&&['stopped','terminated'].includes(e.detail.state)},
+    {n:'Pipeline xử lý ảnh',t:'→ Step Functions',p:'{"source": ["aws.s3"],\n "detail-type": ["Object Created"],\n "detail": {"bucket": {"name": ["uploads"]}}}',m:e=>e.source==='aws.s3'&&e['detail-type']==='Object Created'&&e.detail.bucket&&e.detail.bucket.name==='uploads'},
+    {n:'Đồng bộ ticket SaaS',t:'→ Lambda',p:'{"source": [{"prefix": "aws.partner/"}]}',m:e=>e.source.startsWith('aws.partner/')},
+    {n:'Xử lý đơn hàng',t:'→ SQS queue',p:'{"source": ["com.shop.orders"],\n "detail-type": ["OrderPlaced"]}',m:e=>e.source==='com.shop.orders'&&e['detail-type']==='OrderPlaced'},
+    {n:'Archive mọi thứ',t:'→ Archive (phát lại sau)',p:'{} trên archive của bus',m:()=>true}
+  ];
+  let ee='EC2 bị stop';
+  function eb(){
+    seg($('#eEv'),Object.keys(EE),ee);
+    $('#eJson').textContent=JSON.stringify(EE[ee],null,2);
+    $('#eRules').innerHTML=ER.map(r=>{const y=r.m(EE[ee]);return `<div class="sub ${y?'yes':'no'}"><div class="hd"><b>${r.n}</b><span class="pill">${y?'KHỚP':'KHÔNG KHỚP'}</span></div><span class="hint">${r.t}</span><code>${esc(r.p)}</code></div>`}).join('');
+  }
+  onSeg($('#eEv'),t=>{ee=t;eb()});eb();
+
+  /* 5 Step Functions: wp 'Thành công' / 'Lỗi một lần' / 'Luôn lỗi' */
+  let wa='€200',wp='Thành công';
+  function wf(){
+    seg($('#wAmt'),['€200','€5,000'],wa);seg($('#wPay'),['Thành công','Lỗi một lần','Luôn lỗi'],wp);
+    const big=wa==='€5,000',log=[];const S=[];
+    const add=(n,ty,st,lbl,par)=>S.push({n,ty,st,lbl,par});
+    add('Validate order','Task','done','xong');log.push('Validate order → Lambda → OK');
+    add(`Đơn trên €1,000?`,'Choice','done',big?'có':'không');log.push(`Choice → giá trị ${wa} → ${big?'nhánh duyệt':'bỏ qua duyệt'}`);
+    add('Chờ quản lý duyệt','Task (token)',big?'done':'skip',big?'đã duyệt':'bỏ qua');if(big)log.push('Duyệt → SNS email kèm task token → tạm dừng… quản lý bấm Approve → chạy tiếp');
+    let payOk=wp!=='Luôn lỗi';
+    add('Charge card','Task + Retry',wp==='Thành công'?'done':wp==='Lỗi một lần'?'retry':'fail',wp==='Thành công'?'xong':wp==='Lỗi một lần'?'đã retry, OK':'lỗi ×3','par');
+    if(wp==='Lỗi một lần')log.push('Charge card → lỗi → Retry sau backoff 2 s → OK');
+    else if(wp==='Luôn lỗi')log.push('Charge card → lỗi → retry 1 → lỗi → retry 2 → lỗi → Catch');
+    else log.push('Parallel: Charge card → OK');
+    add('Reserve stock','Task (DynamoDB)',payOk?'done':'done','xong','par');log.push('Parallel: Reserve stock → DynamoDB UpdateItem (không Lambda) → OK');
+    add('Ship order','Task (.sync)',payOk?'done':'skip',payOk?'xong':'bỏ qua');if(payOk)log.push('Ship order → ECS task (.sync) → chờ tới khi xong → OK');
+    add('Trả lại hàng & thông báo','Catch handler',payOk?'skip':'done',payOk?'không cần':'đã bù trừ');if(!payOk)log.push('Catch → trả lại số hàng đã giữ, email cho khách');
+    add(payOk?'Thông báo khách hàng':'Đơn hàng thất bại',payOk?'Task (SNS)':'Fail',payOk?'done':'fail',payOk?'xong':'THẤT BẠI');log.push(payOk?'Thông báo khách hàng → SNS → Succeed':'Fail state → execution THẤT BẠI (lịch sử được giữ để audit)');
+    $('#wFlow').innerHTML=S.map(s=>`<div class="fs ${s.st}${s.par?' par':''}"><span class="ty">${s.ty}</span><span>${s.n}</span><span class="stt">${s.lbl}</span></div>`).join('');
+    $('#wLog').innerHTML=log.map(l=>`<span>${esc(l)}</span>`).join('');
+  }
+  onSeg($('#wAmt'),t=>{wa=t;wf()});onSeg($('#wPay'),t=>{wp=t;wf()});wf();
+
+  /* 7 game */
+  const SVC=['SQS Standard','SQS FIFO','SNS','SNS + SQS fan-out','EventBridge rule','EventBridge Scheduler','EventBridge Pipes','Step Functions Standard','Step Functions Express','API Gateway','AppSync','Amazon MQ','AppFlow','Kinesis Data Streams','Lambda destinations','SES'];
+  const G=[
+    ['Một web tier phải giao các job encode video cho một fleet worker có thể chạy chậm.','SQS Standard','Đệm công việc cho worker.'],
+    ['Lệnh giao dịch chứng khoán của mỗi tài khoản phải được xử lý theo thứ tự, không trùng lặp.','SQS FIFO','Thứ tự theo group + dedup.'],
+    ['Gửi SMS và email cho kỹ sư trực khi một alarm nghiêm trọng kích hoạt.','SNS','Push tới SMS/email.'],
+    ['Một event đơn hàng phải tới billing, shipping và analytics, mỗi bên xử lý theo nhịp riêng.','SNS + SQS fan-out','Các bản sao + buffer bền vững.'],
+    ['Tự động gọi khắc phục khi một finding của GuardDuty xuất hiện.','EventBridge rule','Event dịch vụ AWS → target.'],
+    ['Chạy một Lambda dọn dẹp mỗi đêm lúc 02:00 giờ Rome.','EventBridge Scheduler','Cron có múi giờ.'],
+    ['Đọc từ một SQS queue, lọc, bổ sung bằng một lệnh gọi API, và bắt đầu một workflow, không cần code kết nối.','EventBridge Pipes','Source → filter → enrich → target.'],
+    ['Phê duyệt khoản vay mất tới 2 tuần với người xét duyệt và phải giữ đầy đủ lịch sử audit.','Step Functions Standard','Chạy lâu, exactly once, có lịch sử.'],
+    ['Xử lý 100.000 event IoT mỗi giây, mỗi event trong một workflow ngắn dưới một phút.','Step Functions Express','Khối lượng lớn, ngắn.'],
+    ['Mở một REST API với usage plan và API key cho đối tác.','API Gateway','Tính năng của REST API.'],
+    ['Một ứng dụng mobile cần một GraphQL API với subscription thời gian thực và đồng bộ offline.','AppSync','GraphQL được quản lý.'],
+    ['Chuyển một ứng dụng dùng JMS và AMQP mà không đổi code.','Amazon MQ','Giao thức broker chuẩn.'],
+    ['Copy dữ liệu Salesforce vào S3 mỗi giờ mà không cần code.','AppFlow','Truyền dữ liệu SaaS.'],
+    ['Nhiều ứng dụng phải đọc cùng một luồng event có thứ tự và phát lại 3 ngày gần nhất.','Kinesis Data Streams','Stream, không phải queue.'],
+    ['Gửi kết quả của một lệnh gọi Lambda bất đồng bộ tới một SQS queue khi thất bại, không cần code.','Lambda destinations','Destination khi thất bại.'],
+    ['Gửi 1 triệu email marketing mỗi tháng kèm theo dõi bounce.','SES','Email ở quy mô lớn.']
+  ];
+  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=13?'Rất tốt. Bạn chọn đúng được "chất keo".':'Xem lại Bài 1–6, rồi chơi lại.'}</p><div class="choices"><button class="btn primary" id="gR">Chơi lại</button></div>`;
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
+    game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Tiếp →</button></div>`;
+      $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* 8 quiz */
+  const Q=[
+    {q:'Front end của một trang thương mại điện tử gọi thẳng order service. Trong đợt sale, order service quá tải và đơn hàng bị mất. Cách tách rời chúng với công sức ÍT NHẤT là gì?',o:['Thêm một SQS queue giữa chúng','Thêm nhiều instance front end','Dùng Route 53 weighted routing','Dùng một database lớn hơn'],c:0,e:'Queue hấp thụ đột biến; worker xử lý theo nhịp của chúng.'},
+    {q:'Consumer SQS đôi khi xử lý cùng một message hai lần. Việc xử lý mất khoảng 60 giây. Queue dùng cài đặt mặc định.',o:['Bật long polling','Tăng visibility timeout lên trên thời gian xử lý','Tạo một delay queue','Chuyển sang SNS'],c:1,e:'Timeout mặc định 30 s hết hạn trong lúc job 60 s đang chạy, nên message xuất hiện lại.'},
+    {q:'Các message không xử lý được cứ thất bại và bị retry mãi, làm chậm các việc khác.',o:['Cấu hình một dead-letter queue với maxReceiveCount','Tăng retention period','Dùng FIFO queue','Bật server-side encryption'],c:0,e:'Sau N lần nhận, message chuyển vào DLQ.'},
+    {q:'Một ứng dụng liên tục poll SQS và nhận nhiều phản hồi rỗng, làm tăng chi phí.',o:['Short polling','Long polling với WaitTimeSeconds tới 20','Một delay queue','Visibility timeout lớn hơn'],c:1,e:'Long polling chờ message thay vì trả về rỗng ngay.'},
+    {q:'Lệnh thanh toán của từng khách hàng phải được xử lý theo thứ tự và không bao giờ hai lần, nhưng các khách hàng khác nhau có thể xử lý song song.',o:['SQS Standard với consumer idempotent','SQS FIFO với ID khách hàng làm message group ID','SNS standard topic','Kinesis với một shard'],c:1,e:'FIFO sắp thứ tự theo message group; các group chạy song song.'},
+    {q:'Mỗi đơn hàng mới phải được xử lý bởi ba dịch vụ độc lập. Mỗi dịch vụ phải có thể offline mà không làm mất đơn.',o:['Một SQS queue dùng chung cho ba dịch vụ','SNS topic với một SQS queue subscribe cho mỗi dịch vụ','Ba Lambda function gọi lẫn nhau','EventBridge Scheduler'],c:1,e:'Fan-out: SNS tạo bản sao, SQS lưu chúng bền vững.'},
+    {q:'Chỉ các đơn trên €1,000 mới được tới subscriber kiểm tra gian lận của một SNS topic.',o:['Một topic riêng cho mỗi mức giá trị','Một SNS subscription filter policy trên attribute amount','Một Lambda loại bỏ đơn nhỏ','SQS message timer'],c:1,e:'Filter policy chọn message theo từng subscriber.'},
+    {q:'Một Lambda function phải chạy tự động mỗi khi một EC2 instance chuyển sang trạng thái stopped.',o:['CloudWatch Logs subscription','EventBridge rule khớp event thay đổi trạng thái EC2','SNS topic subscribe vào EC2','SQS queue được Lambda poll'],c:1,e:'Event của dịch vụ AWS đáp xuống default event bus.'},
+    {q:'Một công ty muốn nhận event từ một đối tác SaaS (ví dụ Zendesk) và định tuyến chúng tới các target AWS mà không cần polling.',o:['EventBridge partner event bus','SNS HTTP subscription','Chỉ AppFlow','API Gateway polling'],c:0,e:'Partner event source giao thẳng vào EventBridge.'},
+    {q:'Một job hằng đêm phải bắt đầu lúc 01:00 theo múi giờ Europe/Rome, không có server.',o:['Cron trên một EC2 instance','EventBridge Scheduler gọi Lambda hoặc ECS','SQS delay queue','Step Functions Wait state lặp vô hạn'],c:1,e:'Scheduler hỗ trợ cron có múi giờ.'},
+    {q:'Sau khi sửa bug ở một event consumer, đội cần xử lý lại các event của 2 ngày qua.',o:['EventBridge archive và replay','SNS message retry','SQS visibility timeout','CloudTrail Lake'],c:0,e:'Archive event, rồi phát lại chúng lên bus.'},
+    {q:'Một quy trình đơn hàng có nhiều bước, cần retry với backoff, xử lý lỗi, và có thể chờ nhiều ngày để quản lý duyệt.',o:['Các Lambda function gọi chuỗi nhau','Step Functions Standard workflow với task token cho phần duyệt','SQS FIFO','Step Functions Express workflow'],c:1,e:'Standard chạy tới 1 năm; callback pattern chờ việc duyệt.'},
+    {q:'Một công ty xử lý hàng triệu event ngắn mỗi giờ qua một workflow nhiều bước hoàn tất trong vài giây.',o:['Step Functions Standard','Step Functions Express','AWS SWF','Amazon MQ'],c:1,e:'Express: khối lượng lớn, tới 5 phút, rẻ hơn mỗi lần thực thi.'},
+    {q:'Một bước của workflow phải khởi chạy một ECS task và chờ tới khi nó xong rồi mới tiếp tục.',o:['Request-response integration','Run a job (.sync) integration','Wait for callback','Một Pass state'],c:1,e:'.sync chờ job hoàn thành.'},
+    {q:'Một REST API phải cache phản hồi, áp quota theo từng khách hàng bằng API key và được bảo vệ bởi AWS WAF.',o:['API Gateway HTTP API','API Gateway REST API','Application Load Balancer','AppSync'],c:1,e:'Caching, usage plan và WAF là tính năng của REST API.'},
+    {q:'Client cần gửi request mất 10 phút để xử lý. API Gateway bị timeout.',o:['Tăng bộ nhớ Lambda','Chuyển sang async: API Gateway đưa request vào SQS (hoặc khởi chạy Step Functions) và trả về ngay','Dùng WebSocket API để xử lý','Dùng edge-optimized endpoint'],c:1,e:'Việc dài chuyển sang async; client kiểm tra trạng thái sau.'},
+    {q:'Một công ty đang chuyển một ứng dụng on-prem dùng ActiveMQ với JMS và muốn đổi code tối thiểu.',o:['Amazon SQS','Amazon MQ','Amazon SNS','Kinesis Data Streams'],c:1,e:'Amazon MQ hỗ trợ các giao thức hiện có.'},
+    {q:'Một ứng dụng mobile cần một API duy nhất kết hợp dữ liệu từ DynamoDB và một REST service, với cập nhật thời gian thực tới client.',o:['API Gateway REST API','AWS AppSync','Amazon MQ','SNS mobile push'],c:1,e:'GraphQL với subscription = AppSync.'},
+    {q:'Dữ liệu bán hàng phải được copy từ Salesforce sang S3 mỗi ngày mà không cần viết code.',o:['AWS Glue crawler','Amazon AppFlow','AWS DataSync','EventBridge Pipes'],c:1,e:'AppFlow chuyển dữ liệu SaaS vào AWS.'},
+    {q:'Các lệnh gọi Lambda bất đồng bộ thất bại phải được ghi lại cùng chi tiết lỗi để xử lý sau.',o:['Cấu hình một on-failure destination (SQS, SNS, EventBridge hoặc Lambda)','Tăng timeout','Dùng reserved concurrency','Bật X-Ray'],c:0,e:'Destination ghi lại kết quả và ngữ cảnh lỗi sau 2 lần retry.'}
+  ];
+  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Bạn đã sẵn sàng cho phần integration.':pct>=65?'Gần đạt. Nhắm 75–80%. Làm lại các câu sai.':'Xem lại các bài học rồi làm lại.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Làm lại bài thi</button></div>`;
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+    const s0=Q[qi],n=s0.o.length,rot=(qi*3)%n,s={q:s0.q,e:s0.e,o:s0.o.map((_,j)=>s0.o[(j+rot)%n]),c:(s0.c-rot+n)%n};
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* cheat */
+  const C=[
+    ['Tách rời, hấp thụ đột biến','SQS'],['Xử lý trùng lặp','Visibility timeout > thời gian xử lý'],['Poison message','Dead-letter queue (rồi redrive)'],['Chi phí nhận rỗng','Long polling (20 s)'],['Hoãn việc giao','Delay queue (≤ 15 phút)'],['Thứ tự + không trùng','SQS FIFO'],['Song song nhưng có thứ tự theo khách hàng','FIFO message group ID'],['Payload lớn','S3 + Extended Client Library'],['Scale worker theo queue','Backlog mỗi instance'],
+    ['Thông báo email / SMS / push','SNS'],['Một event, nhiều dịch vụ, bền vững','SNS + SQS fan-out'],['Chỉ gửi một số message tới subscriber','SNS filter policy'],
+    ['Phản ứng với event dịch vụ AWS','EventBridge rule'],['Event SaaS vào AWS','EventBridge partner bus'],['Cron không cần server','EventBridge Scheduler'],['Source → filter → enrich → target','EventBridge Pipes'],['Xử lý lại event quá khứ','EventBridge archive & replay'],['Gọi HTTP API bên ngoài từ rule','API destinations'],
+    ['Workflow nhiều bước, retry, audit','Step Functions Standard'],['Workflow ngắn khối lượng lớn','Step Functions Express'],['Chờ người duyệt','Task token (callback)'],['Chờ job ECS / Glue','.sync integration'],['Fan out trên các object S3','Distributed Map'],
+    ['REST có caching, key, WAF','API Gateway REST API'],['Proxy HTTP đơn giản, rẻ','API Gateway HTTP API'],['Thời gian thực hai chiều','WebSocket API'],['GraphQL + đồng bộ offline','AppSync'],['JMS / AMQP / MQTT sẵn có','Amazon MQ'],['Dữ liệu SaaS vào S3, không code','AppFlow'],['Ghi lại lỗi async của Lambda','Lambda destinations'],['Email hàng loạt','SES']
+  ];
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+
+</body></html>

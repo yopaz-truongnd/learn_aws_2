@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA Cost Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive consoles inside lessons. Same system as the other SAA playbooks. */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+section.lesson>*{min-width:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:10px}
+h3{font-size:1.2rem;font-weight:700}
+.hint{font-size:.85rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;min-width:0}
+.box>*{min-width:0}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c h3{font-size:1.05rem}
+.c p,.c li{font-size:.9rem}
+.c ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.c .kw{font-size:.82rem;color:var(--accent);font-weight:500}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.tag.amb{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td.y{color:var(--allow);font-weight:600} td.n{color:var(--deny);font-weight:600} td.m{color:var(--amber);font-weight:600}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tg .t{font-size:.88rem;font-weight:500}
+.say{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.say b{font-family:var(--f-display);font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.86rem;text-align:left}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sliders label{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.85rem;font-weight:500}
+.sliders label span{display:flex;justify-content:space-between;gap:8px}
+.sliders label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.sliders input{accent-color:var(--accent);width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.stat .v{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.work{font-family:var(--f-mono);font-size:.84rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:grid;gap:2px;overflow-x:auto}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.08rem;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.svc button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:.86rem;font-weight:500;text-align:left}
+.svc button:hover:not(:disabled){border-color:var(--accent)}
+.svc button.right{border-color:var(--allow);background:var(--allow-soft)}
+.svc button.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.svc button:disabled{cursor:default}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+.cheat{display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* stacked cost bars */
+.mix{display:grid;gap:10px}
+.mixrow{display:grid;grid-template-columns:200px minmax(0,1fr) 100px;gap:10px;align-items:center;font-size:.88rem}
+.mixrow .track{height:22px;border-radius:5px;background:var(--bg);border:1px solid var(--line);display:flex;overflow:hidden}
+.mixrow .track i{display:block;height:100%}
+.mixrow .track i.od{background:var(--deny);opacity:.75}
+.mixrow .track i.sp{background:var(--accent)}
+.mixrow .track i.spot{background:var(--allow)}
+.mixrow .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.mixrow.best span:first-child{font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:560px){.mixrow{grid-template-columns:minmax(0,1fr) 90px}.mixrow .track{grid-column:1/-1;grid-row:2}}
+/* transfer paths */
+.paths{display:grid;gap:6px}
+.path{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:9px 12px;text-align:left;width:100%}
+.path[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.path .route{font-size:.9rem}
+.price{font-family:var(--f-mono);font-size:.74rem;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.price.free{background:var(--allow-soft);color:var(--allow)}
+.price.low{background:var(--amber-soft);color:var(--amber)}
+.price.high{background:var(--deny-soft);color:var(--deny)}
+
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Cost Optimization <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="cost.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · Module 13 · Purchase option, storage tier, data transfer, công cụ chi phí</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- 1 TOOLS -->
+<section class="lesson" data-id="tools" data-name="Công cụ chi phí">
+  <div class="eyebrow">Bài 1 · 10 phút</div>
+  <h2>Xem, cảnh báo, phân bổ: các công cụ chi phí</h2>
+  <p class="lede">Chi phí chiếm 20% đề thi. Hầu hết câu hỏi là "thiết kế nào rẻ nhất", nhưng vài câu hỏi công cụ nào hiển thị, dự báo, cảnh báo hay chia nhỏ hóa đơn.</p>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Nhu cầu</th><th>Công cụ</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td>Trực quan hóa và dự báo chi tiêu</td><td>Cost Explorer</td><td>Lọc theo dịch vụ, tài khoản, tag; khuyến nghị và mức bao phủ RI / Savings Plans</td></tr>
+      <tr><td>Cảnh báo khi chi tiêu hoặc mức dùng vượt giới hạn</td><td>AWS Budgets</td><td>Budget về chi phí, mức dùng, mức tận dụng RI/SP. <b>Budget action</b> có thể áp một IAM policy hoặc SCP, hoặc stop EC2/RDS</td></tr>
+      <tr><td>Tự động bắt các đột biến bất ngờ</td><td>Cost Anomaly Detection</td><td>ML giám sát theo dịch vụ/tài khoản, cảnh báo qua email hoặc SNS</td></tr>
+      <tr><td>Dữ liệu từng dòng chi tiết nhất</td><td>Cost and Usage Report (Data Exports)</td><td>Từng dòng theo giờ vào S3; truy vấn bằng Athena, hiển thị bằng QuickSight</td></tr>
+      <tr><td>Chia hóa đơn theo đội / dự án</td><td>Cost allocation tag</td><td>Gắn tag cho tài nguyên, rồi <b>kích hoạt</b> các tag trong Billing console</td></tr>
+      <tr><td>Một hóa đơn, chia sẻ chiết khấu</td><td>Organizations consolidated billing</td><td>Mức dùng được gộp để lên bậc giá theo khối lượng; RI và Savings Plans được chia sẻ giữa các tài khoản</td></tr>
+      <tr><td>Ước tính trước khi xây</td><td>Pricing Calculator</td><td>Tính giá một kiến trúc dự kiến</td></tr>
+      <tr><td>Right-size tài nguyên</td><td>Compute Optimizer</td><td>EC2, ASG, EBS, Lambda, ECS on Fargate</td></tr>
+      <tr><td>Tài nguyên nhàn rỗi và dùng ít</td><td>Trusted Advisor</td><td>Kiểm tra chi phí (load balancer nhàn rỗi, instance ít dùng, EIP không gắn)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="remember"><b>Bẫy trong đề:</b> Cost Explorer <i>hiển thị</i>. Budgets <i>cảnh báo</i> (và có thể hành động). Anomaly Detection tìm ra điều <i>bất ngờ</i> mà không cần ngưỡng. Tag chỉ xuất hiện trong báo cáo chi phí sau khi bạn kích hoạt chúng.</div>
+</section>
+
+<!-- 2 COMPUTE -->
+<section class="lesson" data-id="compute" data-name="Giá compute">
+  <div class="eyebrow">Bài 2 · 15 phút · thi rất nhiều</div>
+  <h2>Trả tiền compute đúng cách</h2>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Lựa chọn</th><th>Chiết khấu tối đa</th><th>Cam kết</th><th>Linh hoạt</th><th>Tốt nhất cho</th></tr></thead>
+    <tbody>
+      <tr><td>On-Demand</td><td>—</td><td>Không</td><td>Đầy đủ</td><td>Ngắn, bùng phát, chưa rõ</td></tr>
+      <tr class="hi"><td>Compute Savings Plan</td><td class="num">~66%</td><td>$/giờ, 1 hoặc 3 năm</td><td>Mọi family, size, Region, OS; cả <b>Fargate và Lambda</b></td><td>Chi tiêu ổn định có thể đổi hình dạng</td></tr>
+      <tr><td>EC2 Instance Savings Plan</td><td class="num">~72%</td><td>$/giờ, 1 hoặc 3 năm</td><td>Một family trong một Region (size, OS bất kỳ)</td><td>Family ổn định</td></tr>
+      <tr><td>Standard Reserved Instance</td><td class="num">~72%</td><td>1 hoặc 3 năm</td><td>Loại cố định; bán trên RI Marketplace</td><td>Instance ổn định, đã biết rõ</td></tr>
+      <tr><td>Convertible Reserved Instance</td><td class="num">~66%</td><td>1 hoặc 3 năm</td><td>Đổi sang family/OS khác</td><td>Ổn định, có thể đổi loại</td></tr>
+      <tr class="hi"><td>Spot</td><td class="num">~90%</td><td>Không</td><td>Có thể bị thu hồi với <b>thông báo 2 phút</b></td><td>Stateless, batch, CI, chịu lỗi tốt</td></tr>
+      <tr><td>Dedicated Host</td><td>—</td><td>On-demand hoặc reserved</td><td>Server vật lý; bạn thấy socket/core</td><td>License <b>BYOL</b> theo socket/core, compliance</td></tr>
+      <tr><td>On-Demand Capacity Reservation</td><td>Tự nó không có</td><td>Không</td><td>Giữ chỗ dung lượng trong một AZ</td><td>Đảm bảo dung lượng; kết hợp với Savings Plan để có chiết khấu</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Công cụ pha trộn: nền ổn định + đỉnh hằng ngày</h3>
+  <div class="box">
+    <div class="sliders">
+      <label for="cBase"><span>Instance chạy 24/7 <b id="cBaseV"></b></span><input type="range" id="cBase" min="0" max="20" value="6"></label>
+      <label for="cPeak"><span>Instance thêm vào lúc đỉnh <b id="cPeakV"></b></span><input type="range" id="cPeak" min="0" max="30" value="10"></label>
+      <label for="cHrs"><span>Số giờ đỉnh mỗi ngày <b id="cHrsV"></b></span><input type="range" id="cHrs" min="1" max="24" value="8"></label>
+    </div>
+    <div class="tg"><span class="t">Workload lúc đỉnh có thể bị gián đoạn?</span><div class="seg" id="cInt"></div></div>
+    <div class="legend"><span><i style="background:var(--deny);opacity:.75"></i>On-Demand</span><span><i style="background:var(--accent)"></i>Savings Plan (3 năm)</span><span><i style="background:var(--allow)"></i>Spot</span></div>
+    <div class="mix" id="cMix"></div>
+    <p class="say" id="cSay"></p>
+    <p class="hint">Giá minh họa: $0,20/giờ On-Demand, Savings Plan 3 năm −55%, Spot −70%. Chiết khấu thực tế thay đổi theo loại, Region và kỳ hạn.</p>
+  </div>
+  <div class="remember"><b>Mẫu:</b> cam kết (Savings Plan / RI) cho phần nền luôn chạy, Auto Scaling với On-Demand cho đỉnh, Spot cho mọi thứ có thể bị gián đoạn. "Không thể bị gián đoạn" loại Spot. "Chưa biết loại instance tương lai" hoặc "cả Lambda và Fargate" → Compute Savings Plan.</div>
+</section>
+
+<!-- 3 STORAGE -->
+<section class="lesson" data-id="storage" data-name="Chi phí lưu trữ">
+  <div class="eyebrow">Bài 3 · 12 phút</div>
+  <h2>Lưu trữ: đặt mỗi byte vào tầng rẻ nhất mà vẫn đáp ứng nhu cầu truy cập</h2>
+
+  <div class="cards">
+    <div class="c"><header><h3>Các class của S3</h3><span class="tag">nhắc lại</span></header><ul><li>Truy cập không rõ hoặc thay đổi → <b>Intelligent-Tiering</b> (không phí truy xuất)</li><li>Mẫu đã biết → <b>lifecycle rule</b>: Standard → Standard-IA (30 ngày) → các tầng Glacier</li><li>Dữ liệu tái tạo được, một AZ là đủ → One Zone-IA</li><li>Lưu trữ, restore mất vài giờ là được → Glacier Deep Archive (rẻ nhất)</li></ul></div>
+    <div class="c"><header><h3>Dọn dẹp S3</h3><span class="tag amb">chi phí ẩn</span></header><ul><li>Cho hết hạn các <b>noncurrent version</b> cũ</li><li>Hủy các <b>multipart upload dang dở</b> sau N ngày</li><li><b>S3 Storage Lens</b>: insight về mức dùng và tiết kiệm toàn org</li><li><b>Requester Pays</b>: người tải trả phí truyền + request</li></ul></div>
+    <div class="c"><header><h3>EBS</h3><span class="tag ok">thắng nhanh</span></header><ul><li><b>gp2 → gp3</b>: rẻ hơn ~20% mỗi GB, nền 3.000 IOPS ở mọi kích thước; đổi online</li><li>Xóa các <b>volume không gắn</b></li><li>Snapshot cũ → <b>Snapshot Archive</b> (rẻ hơn ~75%, restore 24–72 giờ)</li><li>Data Lifecycle Manager tự động hóa việc giữ snapshot</li><li>st1/sc1 HDD cho dữ liệu tuần tự lớn</li></ul></div>
+    <div class="c"><header><h3>EFS và FSx</h3><span class="tag">file</span></header><ul><li>EFS lifecycle sang <b>Infrequent Access</b> và <b>Archive</b></li><li>Storage class One Zone khi không cần multi-AZ</li><li>FSx: lưu trữ HDD và data deduplication (Windows)</li></ul></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Nhu cầu</th><th>Rẻ nhất mà dùng được</th></tr></thead>
+    <tbody>
+      <tr><td>File dùng chung cho nhiều instance Linux</td><td>EFS (+ IA lifecycle), không phải bản copy EBS</td></tr>
+      <tr><td>Asset website tĩnh</td><td>S3 + CloudFront, không phải đĩa EC2</td></tr>
+      <tr><td>Log giữ 7 năm, hiếm khi đọc</td><td>S3 lifecycle → Glacier Deep Archive</td></tr>
+      <tr><td>Backup database cho compliance</td><td>Snapshot/AWS Backup với tầng cold-storage</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 4 DATA TRANSFER -->
+<section class="lesson" data-id="transfer" data-name="Data transfer">
+  <div class="eyebrow">Bài 4 · 12 phút · nhiều bẫy</div>
+  <h2>Data transfer: cái gì tốn tiền trên đường truyền</h2>
+  <p class="lede">Bấm vào từng đường đi để xem nó miễn phí, rẻ, hay là đường đắt.</p>
+
+  <div class="paths" id="paths"></div>
+  <p class="say" id="pSay">Chọn một đường đi.</p>
+
+  <h3>NAT gateway so với gateway endpoint</h3>
+  <div class="box">
+    <div class="sliders">
+      <label for="nGb"><span>Traffic S3/DynamoDB từ private subnet <b id="nGbV"></b></span><input type="range" id="nGb" min="1" max="100" value="20"></label>
+    </div>
+    <div class="stats"><div class="stat"><div class="v" id="nNat"></div><div class="k">Qua NAT gateway / tháng</div></div><div class="stat"><div class="v" id="nEp"></div><div class="k">Qua gateway endpoint</div></div><div class="stat"><div class="v" id="nSave"></div><div class="k">Tiết kiệm mỗi năm</div></div></div>
+    <p class="hint">Phí xử lý dữ liệu của NAT ≈ $0,045/GB (us-east-1), cộng phí NAT theo giờ. Gateway endpoint cho S3 và DynamoDB không tính phí.</p>
+  </div>
+  <div class="remember"><b>Quy tắc:</b> traffic <i>vào</i> AWS là miễn phí. Ra internet tốn nhất. Cross-Region tốn tiền. Cross-AZ tốn một ít mỗi chiều. Cùng AZ qua private IP thì miễn phí. Đặt CloudFront trước egress lớn, dùng gateway endpoint cho S3/DynamoDB, giữ các service nói chuyện nhiều trong một AZ khi HA cho phép.</div>
+</section>
+
+<!-- 5 DESIGN -->
+<section class="lesson" data-id="design" data-name="Thiết kế rẻ hơn">
+  <div class="eyebrow">Bài 5 · 12 phút</div>
+  <h2>Các mẫu thiết kế cắt giảm hóa đơn</h2>
+
+  <div class="cards">
+    <div class="c"><header><h3>Khớp dung lượng với nhu cầu</h3><span class="tag ok">đàn hồi</span></header><ul><li>Auto Scaling với target tracking</li><li>Tắt dev/test ban đêm (Instance Scheduler, EventBridge + Lambda)</li><li>RDS có thể <b>stop tới 7 ngày</b>, rồi tự khởi động lại</li><li>Aurora Serverless v2, DynamoDB on-demand cho tải bùng phát hoặc chưa rõ</li></ul></div>
+    <div class="c"><header><h3>Serverless cho thời gian rảnh</h3><span class="tag">trả theo mức dùng</span></header><p>Lambda, API Gateway, Fargate, DynamoDB, S3: không tốn gì khi rảnh. Rất hợp với workload ngắt quãng, hướng sự kiện. Traffic cao ổn định có thể rẻ hơn trên EC2 với Savings Plan.</p></div>
+    <div class="c"><header><h3>Cache thay vì scale</h3><span class="tag">nặng về đọc</span></header><p>CloudFront, ElastiCache hoặc DAX hấp thụ lượt đọc để database nhỏ hơn. Read replica cho báo cáo thay vì primary lớn hơn.</p></div>
+    <div class="c"><header><h3>Silicon rẻ hơn</h3><span class="tag">Graviton</span></header><p>Instance Graviton dựa trên Arm: price-performance tốt hơn cho hầu hết workload Linux (tới ~40% so với x86 tương đương).</p></div>
+    <div class="c"><header><h3>Decouple bằng queue</h3><span class="tag">làm phẳng đỉnh</span></header><p>SQS cho phép worker scale theo độ sâu queue và chạy trên Spot thay vì cấp phát cho mức đỉnh.</p></div>
+    <div class="c"><header><h3>Managed hơn self-managed</h3><span class="tag">chi phí vận hành</span></header><p>"Least operational overhead" thường cũng thắng về tổng chi phí: RDS thay vì database trên EC2, Fargate thay vì cluster tự quản lý.</p></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Capacity của DynamoDB</th><th>Dùng khi</th></tr></thead>
+    <tbody>
+      <tr><td>On-demand</td><td>Workload khó đoán hoặc mới; trả theo request</td></tr>
+      <tr><td>Provisioned + auto scaling</td><td>Traffic dự đoán được; rẻ hơn mỗi request; thêm reserved capacity cho phần nền ổn định</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 6 GAME -->
+<section class="lesson" data-id="practice" data-name="Chọn cách tiết kiệm">
+  <div class="eyebrow">Bài 6 · trò chơi</div>
+  <h2>Chọn đáp án đúng rẻ nhất</h2>
+  <p class="lede">16 tình huống. Tìm ràng buộc trước, rồi tìm lựa chọn rẻ nhất mà vẫn đáp ứng nó.</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 7 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 7 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA về chi phí</h2>
+  <p class="lede">20 câu theo phong cách đề thi thật.</p>
+  <div class="card" id="quizBox"></div>
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store={
+    get(k,d){try{const v=localStorage.getItem('costpb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('costpb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const seg=(el,opts,cur)=>{el.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('')};
+  const onSeg=(el,fn)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)fn(b.textContent)});
+
+  /* tabs */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;rail.appendChild(li)});
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur)});
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+(next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab',lessons[0].dataset.id));
+
+  /* ---------- playbook widgets + data ---------- */
+  /* 2 blend calculator: intr 'Có' / 'Không' (so sánh nhất quán) */
+  const P=0.20,SP=0.45,SPOT=0.30,HM=730,DM=30.4;let intr='Có';
+  function mix(){
+    seg($('#cInt'),['Có','Không'],intr);
+    const b=+$('#cBase').value,pk=+$('#cPeak').value,hr=+$('#cHrs').value;
+    $('#cBaseV').textContent=b;$('#cPeakV').textContent=pk;$('#cHrsV').textContent=hr+' giờ';
+    const baseH=b*HM,peakH=pk*hr*DM;
+    const S=[
+      {n:'Toàn bộ On-Demand',p:[['od',baseH*P+peakH*P]]},
+      {n:'Savings Plan cho cả đỉnh (24/7)',p:[['sp',(b+pk)*HM*P*SP]]},
+      {n:'Savings Plan cho nền + On-Demand cho đỉnh',p:[['sp',baseH*P*SP],['od',peakH*P]]}
+    ];
+    if(intr==='Có')S.push({n:'Savings Plan cho nền + Spot cho đỉnh',p:[['sp',baseH*P*SP],['spot',peakH*P*SPOT]]});
+    S.forEach(s=>s.t=s.p.reduce((a,x)=>a+x[1],0));
+    const max=Math.max(...S.map(s=>s.t),1),best=S.reduce((a,s,i)=>s.t<S[a].t?i:a,0);
+    $('#cMix').innerHTML=S.map((s,i)=>`<div class="mixrow ${i===best?'best':''}"><span>${s.n}</span><div class="track">${s.p.map(x=>`<i class="${x[0]}" style="width:${x[1]/max*100}%"></i>`).join('')}</div><span class="val">$${fmt(s.t)}</span></div>`).join('');
+    const od=S[0].t,w=S[best];
+    let say=`<b>${w.n}</b> rẻ nhất ở mức $${fmt(w.t)}/tháng, thấp hơn ${od>0?fmt((1-w.t/od)*100):0}% so với toàn bộ On-Demand.`;
+    if(best===1)say+=' Đỉnh chạy nhiều giờ tới mức cam kết 24/7 cho nó vẫn có lời.';
+    else if(S[1].t>S[2].t)say+=` Cam kết đỉnh 24/7 sẽ lãng phí $${fmt(S[1].t-S[2].t)}/tháng cho phần cam kết nhàn rỗi.`;
+    if(intr==='Không')say+=' Loại Spot: workload lúc đỉnh không thể bị gián đoạn.';
+    $('#cSay').innerHTML=say;
+  }
+  ['#cBase','#cPeak','#cHrs'].forEach(id=>$(id).addEventListener('input',mix));
+  onSeg($('#cInt'),t=>{intr=t;mix()});mix();
+
+  /* 4 transfer paths: lớp free/low/high giữ nguyên tiếng Anh (class CSS) */
+  const PATHS=[
+    ['Internet → EC2 (upload vào AWS)','free','Miễn phí','Data transfer đi vào là miễn phí.'],
+    ['EC2 → internet (người dùng tải xuống)','high','~$0,09/GB','Egress ra internet là đường đắt nhất. CloudFront thường rẻ hơn mỗi GB và có cache.'],
+    ['EC2 → EC2, cùng AZ, private IP','free','Miễn phí','Traffic cùng AZ qua private IP không tốn gì.'],
+    ['EC2 → EC2, cùng AZ, public hoặc Elastic IP','low','~$0,01/GB','Đi qua public IP bị tính như cross-AZ. Hãy dùng private IP.'],
+    ['EC2 → EC2, khác AZ','low','~$0,01/GB mỗi chiều','Cross-AZ bị tính ở cả hai chiều. Multi-AZ đáng giá cho HA; tránh các lời gọi cross-AZ nói chuyện nhiều mà bạn không cần.'],
+    ['EC2 → Region khác','high','~$0,02/GB','Transfer giữa các Region và cross-Region replication đều bị tính phí.'],
+    ['Private subnet → S3 qua NAT gateway','high','~$0,045/GB xử lý','NAT gateway tính phí theo GB được xử lý, cộng thêm phí theo giờ.'],
+    ['Private subnet → S3 qua gateway endpoint','free','Miễn phí','Gateway endpoint cho S3 và DynamoDB không tính phí. Cách sửa chi phí kinh điển.'],
+    ['S3 → CloudFront (origin fetch)','free','Miễn phí','Origin fetch từ origin AWS tới CloudFront là miễn phí; bạn trả egress của CloudFront, thường rẻ hơn truy cập trực tiếp.'],
+    ['On-prem ← AWS qua Direct Connect','low','Giá giảm','DX có giá data-out thấp hơn internet; đáng giá cho egress lớn và ổn định.']
+  ];
+  let pI=-1;
+  function paths(){$('#paths').innerHTML=PATHS.map((p,i)=>`<button type="button" class="path" data-i="${i}" aria-pressed="${i===pI}"><span class="route">${p[0]}</span><span class="price ${p[1]}">${p[2]}</span></button>`).join('')}
+  $('#paths').addEventListener('click',e=>{const b=e.target.closest('.path');if(!b)return;pI=+b.dataset.i;paths();$('#pSay').innerHTML='<b>'+PATHS[pI][2]+'.</b> '+PATHS[pI][3]});paths();
+
+  function nat(){const tb=+$('#nGb').value;$('#nGbV').textContent=tb+' TB/tháng';
+    const c=tb*1024*0.045;$('#nNat').textContent='$'+fmt(c);$('#nEp').textContent='$0';$('#nSave').textContent='$'+fmt(c*12)}
+  $('#nGb').addEventListener('input',nat);nat();
+
+  /* game data */
+  const SVC=['Compute Savings Plan','EC2 Instance Savings Plan','Standard Reserved Instance','Spot Instances','Dedicated Host','Capacity Reservation','S3 Intelligent-Tiering','S3 lifecycle to Glacier Deep Archive','gp3 volumes','Gateway VPC endpoint','CloudFront','AWS Budgets','Cost Anomaly Detection','Cost allocation tags','Lambda (serverless)','DynamoDB on-demand'];
+  const G=[
+    ['Chi tiêu compute ổn định trong 3 năm trên EC2, Fargate và Lambda; các instance family sẽ thay đổi.','Compute Savings Plan','Cam kết linh hoạt nhất, bao phủ cả Fargate và Lambda.'],
+    ['Dùng m6i ổn định trong một Region suốt 3 năm, size có thể thay đổi; chiết khấu tối đa với Savings Plan.','EC2 Instance Savings Plan','Cam kết family + Region, chiết khấu lớn hơn.'],
+    ['Render ảnh qua đêm có thể khởi động lại bất cứ lúc nào từ checkpoint.','Spot Instances','Batch có thể bị gián đoạn = Spot.'],
+    ['Phần mềm được cấp license theo socket CPU vật lý phải chuyển lên AWS.','Dedicated Host','BYOL với khả năng thấy socket/core.'],
+    ['Phải chắc chắn có dung lượng trong một AZ cho sự kiện ra mắt 2 tuần; không cam kết dài hạn.','Capacity Reservation','On-Demand Capacity Reservation, hủy bất cứ lúc nào.'],
+    ['Hàng triệu object với mẫu truy cập không rõ; tránh phí truy xuất.','S3 Intelligent-Tiering','Tự động chuyển object giữa các tầng.'],
+    ['Audit log phải giữ 10 năm và gần như không bao giờ đọc; restore 48 giờ là chấp nhận được.','S3 lifecycle to Glacier Deep Archive','Lưu trữ rẻ nhất.'],
+    ['Hàng trăm volume gp2 cần 3.000 IOPS; giảm chi phí lưu trữ mà không downtime.','gp3 volumes','Rẻ hơn ~20%, nền 3.000 IOPS, đổi online.'],
+    ['Hóa đơn NAT gateway rất lớn vì instance đọc S3 liên tục.','Gateway VPC endpoint','Đường miễn phí tới S3/DynamoDB.'],
+    ['Hóa đơn egress cao cho ảnh phục vụ người dùng toàn cầu.','CloudFront','Cache + egress rẻ hơn.'],
+    ['Finance muốn nhận email và chặn các lần khởi chạy mới khi chi tiêu tháng vượt $10.000.','AWS Budgets','Cảnh báo budget + budget action.'],
+    ['Được báo về một đợt tăng chi tiêu bất ngờ ở bất kỳ dịch vụ nào mà không cần đặt ngưỡng.','Cost Anomaly Detection','Giám sát dựa trên ML.'],
+    ['Hiển thị chi phí theo từng dự án trong Cost Explorer.','Cost allocation tags','Gắn tag và kích hoạt.'],
+    ['Một API nhận vài trăm request mỗi ngày, phần lớn thời gian rảnh.','Lambda (serverless)','Không tốn gì khi rảnh.'],
+    ['Một bảng DynamoDB mới với traffic khó đoán, bùng phát.','DynamoDB on-demand','Trả theo request, không cần lập kế hoạch capacity.'],
+    ['Một database server với loại instance cố định sẽ chạy 24/7 trong 3 năm và đội muốn bán lại phần cam kết không dùng nếu kế hoạch thay đổi.','Standard Reserved Instance','RI có thể được bán trên RI Marketplace.']
+  ];
+
+  /* quiz */
+  const Q=[
+    {q:'Một công ty chạy một fleet EC2 ổn định 24/7 và cũng dùng Fargate và Lambda. Họ dự kiến đổi instance family vào năm sau. Lựa chọn nào cho chiết khấu lớn nhất với sự linh hoạt đó?',o:['Compute Savings Plan','EC2 Instance Savings Plan','Standard Reserved Instance','Spot Instances'],c:0,e:'Compute SP áp dụng xuyên family, Region, Fargate và Lambda.'},
+    {q:'Một batch job xử lý ảnh từ SQS. Job có thể được retry nếu bị gián đoạn. Compute nào tiết kiệm chi phí NHẤT?',o:['On-Demand Instances','Spot Instances trong một Auto Scaling group','Dedicated Hosts','Reserved Instances'],c:1,e:'Công việc có thể gián đoạn, retry được = Spot.'},
+    {q:'Một web app có nền ổn định 10 instance và tăng gấp đôi trong 4 giờ mỗi buổi chiều. Cách mua nào tiết kiệm chi phí NHẤT? Ứng dụng không chịu được gián đoạn.',o:['Savings Plan cho 20 instance','Savings Plan cho 10 instance và On-Demand cho đỉnh qua Auto Scaling','Spot cho tất cả instance','On-Demand cho tất cả instance'],c:1,e:'Cam kết cho phần nền, trả on-demand cho đỉnh ngắn; không dùng Spot vì gián đoạn.'},
+    {q:'Một công ty phải mang theo các license gắn với core vật lý.',o:['Dedicated Hosts','Dedicated Instances','Spot Instances','Capacity Reservations'],c:0,e:'Chỉ Dedicated Host mới lộ socket/core cho BYOL.'},
+    {q:'Instance trong private subnet tải lượng lớn dữ liệu từ S3 qua NAT gateway. Làm sao giảm chi phí?',o:['Thêm một S3 gateway VPC endpoint','Dùng NAT gateway lớn hơn','Bật S3 Transfer Acceleration','Dùng interface endpoint cho EC2'],c:0,e:'Gateway endpoint cho S3 miễn phí và bỏ qua phí xử lý của NAT.'},
+    {q:'Một trang media trả nhiều tiền cho data transfer ra từ EC2 tới người dùng toàn cầu.',o:['Phục vụ nội dung qua CloudFront','Chuyển instance sang AZ khác','Dùng instance lớn hơn','Bật detailed monitoring'],c:0,e:'Cache ở edge và egress rẻ hơn.'},
+    {q:'Object trong S3 có mẫu truy cập khó đoán. Công ty muốn tiết kiệm tự động mà không có phí truy xuất hay phải thiết kế lifecycle.',o:['S3 Intelligent-Tiering','S3 One Zone-IA','S3 Glacier Flexible Retrieval','S3 Standard-IA'],c:0,e:'Tự động chuyển tầng, không phí truy xuất.'},
+    {q:'File log được truy cập thường xuyên trong 30 ngày, sau đó hiếm khi, và phải giữ 7 năm.',o:['Lifecycle: Standard → Standard-IA ở 30 ngày → sau đó Glacier Deep Archive','Giữ ở Standard mãi mãi','Lưu trên EBS','Chỉ Intelligent-Tiering không có expiration'],c:0,e:'Mẫu đã biết → lifecycle transition.'},
+    {q:'Nhiều volume gp2 cần cùng hiệu năng với chi phí thấp hơn mà không downtime.',o:['Sửa sang gp3 bằng Elastic Volumes','Đổi sang sc1','Đổi sang io2','Tạo lại volume từ snapshot'],c:0,e:'gp3 rẻ hơn ~20% với nền 3.000 IOPS.'},
+    {q:'Finance muốn cảnh báo khi chi tiêu tháng dự báo vượt budget và tự động stop các EC2 instance development.',o:['AWS Budgets với budget action','Báo cáo Cost Explorer','CloudTrail','Trusted Advisor'],c:0,e:'Budgets cảnh báo theo dự báo; action có thể stop EC2/RDS.'},
+    {q:'Một công ty muốn phát hiện các đợt tăng chi tiêu bất thường ở bất kỳ tài khoản nào mà không cần định nghĩa ngưỡng.',o:['AWS Cost Anomaly Detection','AWS Budgets','Cost and Usage Report','Pricing Calculator'],c:0,e:'Phát hiện bất thường dựa trên ML.'},
+    {q:'Chi phí phải được báo cáo theo phòng ban. Tài nguyên đã được gắn tag "Department".',o:['Kích hoạt tag đó như một cost allocation tag trong Billing','Tạo các Region riêng','Bật CloudTrail','Dùng AWS Config'],c:0,e:'Tag chỉ xuất hiện trong dữ liệu chi phí sau khi được kích hoạt.'},
+    {q:'Một công ty có 30 tài khoản muốn chiết khấu theo khối lượng và lợi ích Savings Plans được chia sẻ giữa các tài khoản.',o:['AWS Organizations consolidated billing','Hóa đơn riêng cho từng tài khoản','Trusted Advisor','Bộ lọc Cost Explorer'],c:0,e:'Consolidated billing gộp mức dùng và chia sẻ chiết khấu.'},
+    {q:'Một database RDS development chỉ được dùng trong giờ hành chính.',o:['Stop nó ngoài giờ hành chính (tối đa 7 ngày mỗi lần) theo lịch','Mua RI 3 năm','Dùng Multi-AZ','Tăng storage'],c:0,e:'RDS instance bị stop chỉ trả phí storage.'},
+    {q:'Một API nội bộ nhận vài nghìn request mỗi ngày vào các thời điểm ngẫu nhiên.',o:['API Gateway + Lambda','Hai m5.large instance sau một ALB','Một Dedicated Host','Một EC2 Spot fleet'],c:0,e:'Serverless không tốn gì khi rảnh.'},
+    {q:'Một bảng DynamoDB mới có traffic chưa rõ, bùng phát.',o:['Chế độ on-demand capacity','Provisioned capacity cố định 10.000 WCU','Reserved capacity','Chỉ DAX'],c:0,e:'On-demand phù hợp với tải khó đoán.'},
+    {q:'Một công ty cần đảm bảo dung lượng trong một AZ cho sự kiện 3 ngày mà không cam kết dài hạn.',o:['On-Demand Capacity Reservation','Standard RI 3 năm','Spot Instances','Savings Plan'],c:0,e:'Capacity Reservation có thể tạo và hủy bất cứ lúc nào.'},
+    {q:'Công cụ nào cho dữ liệu billing chi tiết nhất từng dòng để phân tích bằng Athena?',o:['Cost and Usage Report (Data Exports) vào S3','Biểu đồ Cost Explorer','AWS Budgets','PDF của billing dashboard'],c:0,e:'CUR là dataset chi tiết nhất.'},
+    {q:'Một ứng dụng nặng về đọc buộc đội phải liên tục nâng cỡ instance RDS.',o:['Thêm ElastiCache hoặc read replica để gánh việc đọc','Chỉ chuyển sang Provisioned IOPS','Bật Multi-AZ','Chuyển sang Dedicated Host'],c:0,e:'Cache hoặc replica thay vì primary lớn hơn.'},
+    {q:'Hai tầng ứng dụng trao đổi lượng lớn dữ liệu xuyên AZ, làm tăng chi phí. HA được xử lý ở lớp khác. Cái gì giảm chi phí?',o:['Giữ các thành phần nói chuyện nhiều trong cùng một AZ và giao tiếp qua private IP','Dùng public IP giữa chúng','Thêm một NAT gateway','Bật VPC Flow Logs'],c:0,e:'Traffic private cùng AZ miễn phí; cross-AZ bị tính cả hai chiều.'}
+  ];
+
+  const C=[
+    ['Trực quan hóa / dự báo chi tiêu','Cost Explorer'],['Cảnh báo theo ngưỡng (và hành động)','AWS Budgets (+ action)'],['Đột biến bất ngờ, không ngưỡng','Cost Anomaly Detection'],['Dữ liệu từng dòng cho Athena','Cost and Usage Report'],['Chi phí theo đội','Cost allocation tag đã kích hoạt'],['Chia sẻ chiết khấu giữa các tài khoản','Consolidated billing'],['Báo cáo tài nguyên nhàn rỗi','Trusted Advisor'],['Right-size','Compute Optimizer'],
+    ['Ổn định, linh hoạt, Fargate/Lambda','Compute Savings Plan'],['Ổn định, một family/Region','EC2 Instance Savings Plan'],['Ổn định, bán lại nếu cần','Standard RI (Marketplace)'],['Có thể gián đoạn / batch','Spot'],['License theo core','Dedicated Host'],['Dung lượng, không cam kết','On-Demand Capacity Reservation'],['Nền + đỉnh','Cam kết nền, On-Demand/Spot cho đỉnh'],
+    ['Truy cập S3 không rõ','Intelligent-Tiering'],['S3 già đi theo mẫu đã biết','Lifecycle rule'],['Lưu trữ rẻ nhất','Glacier Deep Archive'],['EBS rẻ hơn, cùng hiệu năng','gp2 → gp3'],['Snapshot cũ','Snapshot Archive'],['Chi phí ẩn của S3','Version cũ + multipart upload dang dở'],
+    ['Traffic S3 qua NAT','Gateway VPC endpoint'],['Egress internet cao','CloudFront'],['Nói chuyện nhiều xuyên AZ','Cùng AZ, private IP'],['Dữ liệu đi vào','Miễn phí'],
+    ['Phần lớn thời gian rảnh','Lambda / serverless'],['DynamoDB bùng phát','Chế độ on-demand'],['DB dev ban đêm','Stop RDS (≤ 7 ngày)'],['DB nặng về đọc','Cache / read replica'],['Price-performance tốt hơn','Graviton']
+  ];
+
+
+  /* game */
+  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=Math.ceil(G.length*0.8)?'Rất tốt. Bạn ghép được mỗi tình huống với đúng dịch vụ.':'Xem lại các bài học ở những câu bạn làm sai, rồi chơi lại.'}</p><div class="dots">${gr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="gR">Chơi lại</button></div>`;
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
+    game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Tiếp →</button></div>`;
+      $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* quiz */
+  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Bạn đã sẵn sàng cho module này.':pct>=65?'Gần đạt. Nhắm 75–80%. Làm lại các câu sai.':'Xem lại các bài học rồi làm lại.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Làm lại bài thi</button></div>`;
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+    const s0=Q[qi],n=s0.o.length,rot=(qi*3)%n,s={q:s0.q,e:s0.e,o:s0.o.map((_,j)=>s0.o[(j+rot)%n]),c:(s0.c-rot+n)%n};
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* cheat */
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+</body></html>

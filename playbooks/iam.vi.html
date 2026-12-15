@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA IAM Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive panels sit inside lessons as "consoles". */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --code-bg:#121A2E; --code-fg:#E4E9F3; --code-key:#F2B652; --code-str:#8FD3A8; --code-dim:#7D88A3; --code-hi:#24325A;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714;
+  --code-bg:#080C17; --code-hi:#1E2A4D; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714;
+  --code-bg:#080C17; --code-hi:#1E2A4D; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+.rail button[aria-selected="true"] .n::after{color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:12px}
+h3{font-size:1.2rem;font-weight:700}
+
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid2>*{min-width:0}
+
+/* 4 questions */
+.q4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.q4 div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:4px}
+.q4 .k{font-family:var(--f-mono);font-size:.8rem;color:var(--amber)}
+.q4 .w{font-family:var(--f-display);font-weight:700;font-size:1.1rem}
+.q4 .d{font-size:.9rem;color:var(--muted)}
+.sentence{font-family:var(--f-display);font-size:1.15rem;line-height:1.5;padding:16px;border-radius:var(--r);background:var(--accent-soft)}
+.sentence mark{background:none;color:var(--accent);font-weight:700}
+
+/* analogy table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+
+/* identity cards */
+.id-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.idc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px;align-content:start}
+.idc header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.idc h3{font-size:1.15rem}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.idc ul{margin:0;padding-left:18px;font-size:.92rem;display:grid;gap:4px}
+.idc .lbl{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* code / policy reader */
+.reader{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:720px){.reader{grid-template-columns:1fr}}
+pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:var(--r);padding:14px 0;overflow-x:auto;font-family:var(--f-mono);font-size:.84rem;line-height:1.7}
+pre.code .ln{display:block;padding:0 16px;border-left:3px solid transparent;white-space:pre}
+pre.code .ln[data-k]{cursor:pointer}
+pre.code .ln[data-k]:hover{background:var(--code-hi)}
+pre.code .ln.on{background:var(--code-hi);border-left-color:var(--code-key)}
+.ck{color:var(--code-key)} .cs{color:var(--code-str)} .cd{color:var(--code-dim)}
+.explain{position:sticky;top:120px}
+.explain .box{display:grid;gap:8px}
+.explain h3{font-family:var(--f-mono);font-size:1rem;color:var(--amber)}
+.hint{font-size:.85rem;color:var(--muted)}
+
+.arn{display:flex;flex-wrap:wrap;gap:2px;font-family:var(--f-mono);font-size:.85rem}
+.arn span{display:grid;gap:2px;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.arn small{font-family:var(--f-body);font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.arn i{font-style:normal;color:var(--muted);align-self:end;padding-bottom:6px}
+
+/* builder */
+.builder{display:grid;gap:14px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.controls label{display:grid;gap:4px;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.say{font-size:1rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.say.deny{background:var(--deny-soft)}
+.note{font-size:.88rem;color:var(--amber);font-weight:500}
+
+/* policy types */
+.types{display:grid;gap:10px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 16px}
+.type .badge{grid-row:span 3;align-self:start;font-family:var(--f-mono);font-size:.72rem;font-weight:500;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.badge.grant{background:var(--allow-soft);color:var(--allow)}
+.badge.limit{background:var(--deny-soft);color:var(--deny)}
+.type h3{font-size:1.05rem}
+.type p{font-size:.92rem}
+.type .eg{font-size:.85rem;color:var(--muted)}
+@media (max-width:480px){.type{grid-template-columns:1fr}.type .badge{grid-row:auto;justify-self:start}}
+
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:720px){.sim{grid-template-columns:1fr}}
+.toggles{display:grid;gap:8px}
+.tg{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.tg .t{font-size:.9rem;font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:.82rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+.flow li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:.9rem;transition:opacity .2s}
+.flow li::before{content:counter(s);font-family:var(--f-mono);font-size:.8rem;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--muted)}
+.flow li b{display:block}
+.flow li small{color:var(--muted)}
+.flow li.pass::before{background:var(--allow-soft);color:var(--allow);content:"✓"}
+.flow li.stop{border-color:var(--deny);background:var(--deny-soft)}
+.flow li.stop::before{background:var(--deny);color:#fff;content:"✕"}
+.flow li.win{border-color:var(--allow);background:var(--allow-soft)}
+.flow li.win::before{background:var(--allow);color:#fff;content:"✓"}
+.flow li.skip{opacity:.45}
+.verdict{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r);font-weight:600}
+.verdict .big{font-family:var(--f-display);font-size:1.6rem;font-weight:800;letter-spacing:.02em}
+.verdict.allow{background:var(--allow-soft);color:var(--allow)}
+.verdict.deny{background:var(--deny-soft);color:var(--deny)}
+.verdict .why{font-weight:400;color:var(--ink);font-size:.92rem}
+
+/* roles flow */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:r}
+.steps li{counter-increment:r;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(r);font-family:var(--f-display);font-weight:800;font-size:1.05rem;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:#fff}
+.steps li div{padding-top:4px}
+
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.use{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:6px;align-content:start}
+.use h3{font-size:1rem}
+.use p{font-size:.9rem}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.05rem}
+.facts{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.95rem}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.allowb{color:var(--allow);border-color:var(--allow)}
+.btn.denyb{color:var(--deny);border-color:var(--deny)}
+.btn:disabled{opacity:.5;cursor:default}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+
+.cheat{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.92rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>IAM <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="iam.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · Domain 1 Thiết kế kiến trúc bảo mật</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- 1 BIG IDEA -->
+<section class="lesson" data-id="idea" data-name="Ý tưởng chính">
+  <div class="eyebrow">Bài 1 · 5 phút</div>
+  <h2>Mỗi request tới AWS đều trả lời bốn câu hỏi</h2>
+  <p class="lede">IAM chỉ là một cuốn sổ luật. Mỗi khi ai đó gọi AWS, AWS đọc luật và trả lời có hoặc không. Chỉ vậy thôi.</p>
+
+  <div class="q4">
+    <div><span class="k">Principal</span><span class="w">Ai?</span><span class="d">Một user, một role, một dịch vụ, một tài khoản.</span></div>
+    <div><span class="k">Action</span><span class="w">Làm gì?</span><span class="d"><code>s3:GetObject</code>, <code>ec2:StartInstances</code></span></div>
+    <div><span class="k">Resource</span><span class="w">Trên thứ nào?</span><span class="d">Một bucket, một table, hoặc <code>*</code> (tất cả).</span></div>
+    <div><span class="k">Condition</span><span class="w">Khi nào?</span><span class="d">Chỉ khi có MFA, chỉ từ IP này, chỉ trong Region này.</span></div>
+  </div>
+
+  <p class="sentence"><mark>Ai</mark> được làm <mark>gì</mark> trên <mark>tài nguyên nào</mark> trong <mark>điều kiện nào</mark>. Mọi policy bạn từng đọc đều là đúng một câu này.</p>
+
+  <div class="grid2">
+    <div class="box prose"><h3>Authentication (xác thực)</h3><p><b>"Bạn là ai?"</b> Mật khẩu, MFA, access key hoặc thông tin xác thực tạm thời chứng minh danh tính.</p></div>
+    <div class="box prose"><h3>Authorization (phân quyền)</h3><p><b>"Bạn có được phép không?"</b> Policy quyết định. Đây là nơi phần lớn câu hỏi thi nằm.</p></div>
+  </div>
+
+  <h3>So sánh với tòa nhà văn phòng</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Trong AWS</th><th>Trong tòa nhà văn phòng</th></tr></thead>
+    <tbody>
+      <tr><td>Root user</td><td>Chủ tòa nhà. Có chìa khóa vạn năng mở mọi cửa. Hãy cất trong két sắt.</td></tr>
+      <tr><td>IAM user</td><td>Một nhân viên có thẻ ra vào cố định.</td></tr>
+      <tr><td>IAM group</td><td>Một phòng ban. Cấp quyền cho "Finance", mọi người trong Finance đều có.</td></tr>
+      <tr><td>IAM role</td><td>Thẻ khách. Bạn mượn, nó hết hạn, bạn trả lại.</td></tr>
+      <tr><td>Identity policy</td><td>Bản mô tả công việc của bạn: <i>bạn</i> được làm gì.</td></tr>
+      <tr><td>Resource policy</td><td>Tấm biển trên cửa: ai được vào <i>căn phòng này</i>.</td></tr>
+      <tr><td>Permissions boundary</td><td>Trần cấp phép cho một người. Công việc của bạn có ghi gì thì bạn cũng không vượt qua được.</td></tr>
+      <tr><td>SCP</td><td>Quy định của trụ sở chính áp cho cả chi nhánh. Giám đốc chi nhánh cũng phải tuân theo.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="remember"><b>Quy tắc vàng.</b> Mặc định mọi thứ đều bị từ chối. Một Allow mở được một cánh cửa. Một Deny ở bất kỳ đâu sẽ đóng sập nó lại, và không Allow nào mở lại được.</div>
+</section>
+
+<!-- 2 IDENTITIES -->
+<section class="lesson" data-id="identities" data-name="Danh tính">
+  <div class="eyebrow">Bài 2 · 7 phút</div>
+  <h2>Bốn loại "ai"</h2>
+  <p class="lede">Ba loại trong đó nắm quyền trực tiếp. Group chỉ là một thư mục chứa các user.</p>
+
+  <div class="id-cards">
+    <article class="idc">
+      <header><h3>Root user</h3><span class="tag warn">toàn quyền</span></header>
+      <p>Email + mật khẩu dùng để tạo tài khoản. IAM policy không hạn chế được nó (chỉ SCP mới làm được, trong tài khoản thành viên).</p>
+      <div><div class="lbl">Chỉ dùng cho</div><ul><li>Đóng tài khoản, đổi email root</li><li>Đổi gói support</li><li>Khôi phục quyền truy cập khi admin tự khóa mình</li></ul></div>
+      <div><div class="lbl">Đáp án trong đề thi</div><ul><li>Bật MFA</li><li>Xóa root access key</li><li>Không bao giờ dùng cho công việc hằng ngày</li></ul></div>
+    </article>
+    <article class="idc">
+      <header><h3>IAM user</h3><span class="tag">credential lâu dài</span></header>
+      <p>Một người hoặc một ứng dụng có thông tin xác thực cố định: mật khẩu console và/hoặc access key (cho CLI/SDK).</p>
+      <div><div class="lbl">Cần nhớ</div><ul><li>Key cố định có thể bị lộ, nên phải xoay vòng</li><li>Với con người hiện nay, AWS ưu tiên IAM Identity Center</li><li>Với ứng dụng chạy trên AWS, hãy dùng role</li></ul></div>
+    </article>
+    <article class="idc">
+      <header><h3>IAM group</h3><span class="tag">chỉ là thư mục</span></header>
+      <p>Một tập hợp các user. Gắn policy vào group thì mọi thành viên đều có.</p>
+      <div><div class="lbl">Bẫy trong đề thi</div><ul><li>Group không chứa được group khác</li><li>Group không đăng nhập được và không có credential</li><li>Group không thể là <code>Principal</code> trong resource policy</li></ul></div>
+    </article>
+    <article class="idc">
+      <header><h3>IAM role</h3><span class="tag ok">credential tạm thời</span></header>
+      <p>Quyền hạn không có mật khẩu và không có key cố định. Ai đó <i>assume</i> nó và nhận credential ngắn hạn từ STS.</p>
+      <div><div class="lbl">Có hai policy</div><ul><li><b>Trust policy</b>: ai được assume tôi</li><li><b>Permissions policy</b>: tôi được làm gì</li></ul></div>
+      <div><div class="lbl">Được dùng bởi</div><ul><li>EC2, Lambda, ECS task</li><li>User từ tài khoản khác</li><li>User liên kết (SSO)</li></ul></div>
+    </article>
+  </div>
+
+  <div class="remember"><b>Mẹo cho kỳ thi.</b> Nếu một đáp án lưu access key trên server, trong code hoặc trong user data, gần như chắc chắn nó sai. Đáp án đúng là một role.</div>
+</section>
+
+<!-- 3 READ A POLICY -->
+<section class="lesson" data-id="policies" data-name="Đọc một policy">
+  <div class="eyebrow">Bài 3 · 10 phút</div>
+  <h2>Policy là một danh sách quy tắc dạng JSON</h2>
+  <p class="lede">Bấm vào bất kỳ dòng nào của policy để xem nó có nghĩa gì.</p>
+
+  <div class="reader">
+    <pre class="code" id="policyCode"></pre>
+    <div class="explain"><div class="box" id="explainBox"></div></div>
+  </div>
+
+  <h3>Cách đọc một ARN</h3>
+  <p class="prose">ARN (Amazon Resource Name) là địa chỉ đầy đủ của một tài nguyên. Gồm sáu phần, ngăn cách bằng dấu hai chấm.</p>
+  <div class="arn">
+    <span><small>prefix</small>arn</span><i>:</i>
+    <span><small>partition</small>aws</span><i>:</i>
+    <span><small>service</small>dynamodb</span><i>:</i>
+    <span><small>region</small>eu-south-1</span><i>:</i>
+    <span><small>account</small>111122223333</span><i>:</i>
+    <span><small>resource</small>table/Orders</span>
+  </div>
+  <p class="hint">ARN của S3 bucket để trống Region và account: <code>arn:aws:s3:::my-bucket</code>. IAM là global nên ARN của IAM để trống Region.</p>
+
+  <h3>Tự tạo một statement</h3>
+  <div class="box builder">
+    <div class="controls">
+      <label for="bEffect">Effect<select id="bEffect"><option>Allow</option><option>Deny</option></select></label>
+      <label for="bAction">Action<select id="bAction">
+        <option value="s3:GetObject">s3:GetObject (đọc file)</option>
+        <option value="s3:PutObject">s3:PutObject (upload file)</option>
+        <option value="s3:ListBucket">s3:ListBucket (liệt kê file)</option>
+        <option value="s3:*">s3:* (mọi thứ trong S3)</option>
+        <option value="ec2:StartInstances">ec2:StartInstances</option>
+        <option value="dynamodb:GetItem">dynamodb:GetItem</option>
+      </select></label>
+      <label for="bRes">Resource<select id="bRes"><option value="one">Một tài nguyên cụ thể</option><option value="all">* (mọi tài nguyên)</option></select></label>
+      <label for="bCond">Condition<select id="bCond">
+        <option value="none">Không có</option>
+        <option value="mfa">Chỉ khi có MFA</option>
+        <option value="ip">Chỉ từ dải IP văn phòng</option>
+        <option value="region">Chỉ trong eu-south-1</option>
+      </select></label>
+    </div>
+    <p class="say" id="bSay"></p>
+    <pre class="code" id="bOut"></pre>
+    <p class="note" id="bNote" hidden></p>
+  </div>
+</section>
+
+<!-- 4 POLICY TYPES -->
+<section class="lesson" data-id="types" data-name="Các loại policy">
+  <div class="eyebrow">Bài 4 · 8 phút</div>
+  <h2>Có policy cấp quyền. Có policy chỉ giới hạn.</h2>
+  <p class="lede">Ý tưởng này giải quyết phần lớn câu hỏi dạng "loại policy nào?".</p>
+
+  <div class="remember"><b>Chỉ hai loại có thể CẤP quyền truy cập:</b> identity-based và resource-based policy. Permissions boundary, SCP và session policy không bao giờ cấp gì cả. Chúng chỉ đặt ra mức trần.</div>
+
+  <div class="types">
+    <div class="type"><span class="badge grant">CẤP QUYỀN</span><h3>Identity-based policy</h3><p>Gắn vào một user, group hoặc role. Nói <i>danh tính đó</i> được làm gì. Không có trường <code>Principal</code>, vì principal chính là đối tượng được gắn policy.</p><p class="eg"><b>AWS managed</b> (do AWS tạo, ví dụ <code>ReadOnlyAccess</code>) · <b>Customer managed</b> (của bạn, dùng lại được, có phiên bản) · <b>Inline</b> (dính chặt vào một danh tính, xóa cùng nó)</p></div>
+    <div class="type"><span class="badge grant">CẤP QUYỀN</span><h3>Resource-based policy</h3><p>Gắn vào tài nguyên. Có trường <code>Principal</code>: ai được đụng vào thứ này. Cho phép tài khoản khác vào mà không cần assume role.</p><p class="eg">S3 bucket policy · SQS queue policy · SNS topic policy · KMS key policy · Lambda resource policy</p></div>
+    <div class="type"><span class="badge grant">CẤP QUYỀN</span><h3>Role trust policy</h3><p>Một resource-based policy gắn trên role. Chỉ trả lời một câu hỏi: ai được assume role này.</p><p class="eg">"ec2.amazonaws.com được assume tôi" · "Account 444455556666 được assume tôi"</p></div>
+    <div class="type"><span class="badge limit">GIỚI HẠN</span><h3>Permissions boundary</h3><p>Một managed policy đặt trên một user hoặc role làm mức tối đa. Quyền hiệu lực = identity policy ∩ boundary.</p><p class="eg">Từ khóa đề thi: "cho developer tạo role an toàn", "ủy quyền admin mà không leo thang đặc quyền"</p></div>
+    <div class="type"><span class="badge limit">GIỚI HẠN</span><h3>Service Control Policy (SCP)</h3><p>Thuộc AWS Organizations. Gắn vào org root, một OU hoặc một account. Đặt trần cho mọi danh tính trong tài khoản thành viên, kể cả root user của chúng.</p><p class="eg">KHÔNG ảnh hưởng tới management account · không ảnh hưởng service-linked role · từ khóa đề thi: "mọi tài khoản", "kể cả administrator"</p></div>
+    <div class="type"><span class="badge limit">GIỚI HẠN</span><h3>Session policy</h3><p>Được truyền vào khi assume role hoặc federate. Chỉ thu hẹp quyền của đúng phiên đó.</p><p class="eg">Hiếm gặp trong đề thi. Chỉ cần biết là có tồn tại.</p></div>
+  </div>
+
+  <h3>Trường hợp đặc biệt: KMS key policy</h3>
+  <p class="prose">Mọi KMS key đều phải có key policy. IAM policy chỉ có tác dụng với một key nếu key policy của nó cho phép tài khoản dùng IAM (key policy mặc định làm điều này). Nếu key policy không tin tưởng tài khoản, không IAM policy nào giúp được.</p>
+</section>
+
+<!-- 5 EVALUATION -->
+<section class="lesson" data-id="evaluate" data-name="Allow hay Deny?">
+  <div class="eyebrow">Bài 5 · 10 phút · ý tưởng thi nhiều nhất</div>
+  <h2>AWS quyết định thế nào: logic đánh giá</h2>
+  <p class="lede">Gạt các công tắc. Xem bước nào chặn request.</p>
+
+  <div class="sim">
+    <div class="toggles" id="toggles"></div>
+    <div style="display:grid;gap:10px">
+      <div id="verdict" class="verdict"></div>
+      <ol class="flow" id="flow"></ol>
+    </div>
+  </div>
+  <p class="hint">Đã đơn giản hóa cho trường hợp một tài khoản. Một resource policy nêu trực tiếp user hoặc role session có thể cho phép dù không có identity policy.</p>
+
+  <div class="remember"><b>Ba dòng cần thuộc.</b> 1) Explicit Deny luôn thắng. 2) Im lặng là Deny (implicit deny). 3) Mọi tầng giới hạn (SCP, boundary, session) cũng phải cho phép.</div>
+
+  <h3>Cross-account thì khác</h3>
+  <div class="box prose">
+    <p>Một user ở Account A muốn dùng thứ gì đó ở Account B. <b>Cả hai phía đều phải đồng ý.</b></p>
+    <p>Account A: identity policy của user phải cho phép action.<br>Account B: resource policy (hoặc trust policy của role) phải cho phép Account A.</p>
+    <p class="hint">Chỉ một phía thì chưa đủ.</p>
+  </div>
+</section>
+
+<!-- 6 ROLES -->
+<section class="lesson" data-id="roles" data-name="Role & STS">
+  <div class="eyebrow">Bài 6 · 10 phút</div>
+  <h2>Role: mượn quyền rồi trả lại</h2>
+  <p class="lede">STS (Security Token Service) cấp khóa tạm thời. Không có gì cố định để bị lộ.</p>
+
+  <ol class="steps">
+    <li><div><b>Yêu cầu.</b> Một user, ứng dụng hoặc dịch vụ gọi <code>sts:AssumeRole</code> trên ARN của một role.</div></li>
+    <li><div><b>Kiểm tra trust policy.</b> Người gọi có nằm trong danh sách được phép assume role không?</div></li>
+    <li><div><b>Nhận credential tạm thời.</b> Access key + secret + session token. Hết hạn sau thời lượng phiên (mặc định 1 giờ, role tối đa tới 12 giờ).</div></li>
+    <li><div><b>Hành động.</b> Các lời gọi giờ chạy với permissions policy của role, không phải quyền riêng của người gọi.</div></li>
+  </ol>
+
+  <div class="grid2">
+    <div style="display:grid;gap:6px;min-width:0"><div class="eyebrow">Trust policy · ai được assume</div><pre class="code" id="trustCode"></pre></div>
+    <div style="display:grid;gap:6px;min-width:0"><div class="eyebrow">Permissions policy · được làm gì</div><pre class="code" id="permCode"></pre></div>
+  </div>
+
+  <h3>Role xuất hiện ở đâu trong đề thi</h3>
+  <div class="uses">
+    <div class="use"><h3>EC2 instance profile</h3><p>Một "hộp" mang role lên EC2 instance. SDK lấy credential từ instance metadata và chúng tự xoay vòng.</p></div>
+    <div class="use"><h3>Lambda execution role</h3><p>Điều function của bạn được làm (ghi log, đọc DynamoDB). Mỗi function có một role.</p></div>
+    <div class="use"><h3>Cross-account role</h3><p>Role ở Account B tin tưởng Account A. User của A cần <code>sts:AssumeRole</code> trên role đó. Sau đó họ "switch role".</p></div>
+    <div class="use"><h3>Bên thứ ba + ExternalId</h3><p>Với tài khoản của một nhà cung cấp, thêm điều kiện <code>sts:ExternalId</code> vào trust policy. Ngăn vấn đề "confused deputy".</p></div>
+    <div class="use"><h3>IAM Identity Center</h3><p>Single sign-on cho nhân sự vào nhiều tài khoản. Kết nối với Active Directory, Okta, Entra ID. User nhận role qua permission set.</p></div>
+    <div class="use"><h3>Amazon Cognito</h3><p>Dành cho người dùng cuối của ứng dụng bạn (mobile, web). User pool = đăng nhập. Identity pool = credential AWS tạm thời.</p></div>
+    <div class="use"><h3>Federation SAML 2.0 / OIDC</h3><p>IdP của doanh nghiệp hoặc web identity được IAM tin tưởng trực tiếp. User dùng <code>AssumeRoleWithSAML</code> / <code>AssumeRoleWithWebIdentity</code>.</p></div>
+    <div class="use"><h3>iam:PassRole</h3><p>Để gán một role cho một dịch vụ (launch EC2 kèm role, tạo Lambda), bạn cần <code>iam:PassRole</code> trên role đó.</p></div>
+  </div>
+
+  <h3>Công cụ kiểm toán IAM</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Công cụ</th><th>Trả lời câu hỏi</th></tr></thead>
+    <tbody>
+      <tr><td>IAM Access Analyzer</td><td>Cái gì đang được chia sẻ ra ngoài tài khoản hoặc org của tôi? Quyền nào không được dùng? Sinh policy đặc quyền tối thiểu từ CloudTrail.</td></tr>
+      <tr><td>Credential report</td><td>Danh sách mọi user kèm trạng thái mật khẩu, access key và MFA (cấp tài khoản, tải về dạng CSV).</td></tr>
+      <tr><td>Access Advisor</td><td>User hoặc role này đã dùng dịch vụ nào và khi nào? Gỡ phần còn lại.</td></tr>
+      <tr><td>Policy Simulator</td><td>Policy này có cho phép action này không? Thử trước khi triển khai.</td></tr>
+      <tr><td>CloudTrail</td><td>Ai đã gọi API nào, khi nào, từ đâu?</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 7 PRACTICE -->
+<section class="lesson" data-id="practice" data-name="Cho phép hay từ chối?">
+  <div class="eyebrow">Bài 7 · trò chơi</div>
+  <h2>Cho phép hay từ chối?</h2>
+  <p class="lede">Đọc tình huống. Quyết định. Rồi đọc lý do.</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 8 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 8 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA</h2>
+  <p class="lede">12 câu theo phong cách đề thi thật. Hãy tìm từ khóa trong mỗi câu.</p>
+  <div class="card" id="quizBox"></div>
+
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store = {
+    get(k,d){try{const v=localStorage.getItem('iampb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('iampb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  /* ---------- tabs ---------- */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');
+  let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;
+    rail.appendChild(li);
+  });
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{
+      b.setAttribute('aria-selected',b.dataset.id===cur);
+      b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur);
+    });
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+
+      (next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);
+    try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab','idea'));
+
+  /* ---------- JSON highlighter ---------- */
+  function hl(line){
+    return esc(line)
+      .replace(/(&quot;[^&]*?&quot;)(\s*:)/g,'<span class="ck">$1</span>$2')
+      .replace(/(:\s*|\[\s*|,\s*|^\s*)(&quot;[^&]*?&quot;)/g,'$1<span class="cs">$2</span>');
+  }
+  function renderCode(el,lines){
+    el.innerHTML=lines.map(l=>{const [t,k]=Array.isArray(l)?l:[l,null];return `<span class="ln"${k?` data-k="${k}"`:''}>${hl(t)||' '}</span>`}).join('');
+  }
+
+  /* ---------- policy reader ---------- */
+  const P=[
+    ['{','doc'],
+    ['  "Version": "2012-10-17",','version'],
+    ['  "Statement": [','statement'],
+    ['    {',null],
+    ['      "Sid": "ReadReportsWithMFA",','sid'],
+    ['      "Effect": "Allow",','effect'],
+    ['      "Action": [','action'],
+    ['        "s3:GetObject",','action'],
+    ['        "s3:ListBucket"','action'],
+    ['      ],','action'],
+    ['      "Resource": [','resource'],
+    ['        "arn:aws:s3:::reports",','resbucket'],
+    ['        "arn:aws:s3:::reports/*"','resobj'],
+    ['      ],','resource'],
+    ['      "Condition": {','condition'],
+    ['        "Bool": { "aws:MultiFactorAuthPresent": "true" }','condition'],
+    ['      }','condition'],
+    ['    }',null],
+    ['  ]','statement'],
+    ['}','doc']
+  ];
+  const EX={
+    doc:['Toàn bộ policy','Một tài liệu JSON. Đây là một identity-based policy: bạn gắn nó vào một user, group hoặc role. Nói đơn giản: "Đọc bucket reports, nhưng chỉ khi đăng nhập có MFA."'],
+    version:['"Version"','Phiên bản của ngôn ngữ policy. Luôn viết <code>"2012-10-17"</code>. Đó không phải ngày hôm nay và bạn không bao giờ đổi nó.'],
+    statement:['"Statement"','Một danh sách các quy tắc. Một policy có thể có nhiều statement. Mỗi statement được đánh giá độc lập.'],
+    sid:['"Sid"','Nhãn tùy chọn, giống một chú thích. Giúp con người đọc. AWS bỏ qua nó khi quyết định.'],
+    effect:['"Effect"','Chỉ có hai giá trị: <code>Allow</code> hoặc <code>Deny</code>. Nếu không statement nào khớp, kết quả là implicit deny.'],
+    action:['"Action"','Những API call nào. Định dạng <code>service:Operation</code>. Có thể dùng wildcard: <code>s3:Get*</code>, <code>s3:*</code>, <code>*</code>.'],
+    resource:['"Resource"','Những thứ nào, dưới dạng ARN. <code>*</code> nghĩa là tất cả. Có action áp dụng cho bucket, có action áp dụng cho object, nên policy S3 thường liệt kê cả hai.'],
+    resbucket:['ARN của bucket','<code>arn:aws:s3:::reports</code> là chính bucket. <code>s3:ListBucket</code> cần ARN này.'],
+    resobj:['ARN của object','<code>arn:aws:s3:::reports/*</code> nghĩa là mọi object bên trong. <code>s3:GetObject</code> cần ARN này. Quên <code>/*</code> là lỗi AccessDenied kinh điển.'],
+    condition:['"Condition"','Các kiểm tra bổ sung. Cấu trúc: <code>operator → key → value</code>. Ở đây: chỉ cho phép nếu người gọi đã dùng MFA. Các key phổ biến khác: <code>aws:SourceIp</code>, <code>aws:RequestedRegion</code>, <code>aws:PrincipalOrgID</code>.']
+  };
+  const pc=$('#policyCode');renderCode(pc,P);
+  function explain(k){
+    const [t,d]=EX[k];
+    $('#explainBox').innerHTML=`<h3>${t}</h3><p>${d}</p><p class="hint">Không có ở đây: <code>Principal</code>. Nó chỉ xuất hiện trong resource-based policy (như bucket policy), vì ở đó bạn phải nói rõ ai.</p>`;
+    pc.querySelectorAll('.ln').forEach(l=>l.classList.toggle('on',l.dataset.k===k));
+  }
+  pc.addEventListener('click',e=>{const l=e.target.closest('.ln[data-k]');if(l)explain(l.dataset.k)});
+  explain('effect');
+
+  /* ---------- builder ---------- */
+  const RES={
+    's3:GetObject':['arn:aws:s3:::my-bucket/*','đọc file trong my-bucket'],
+    's3:PutObject':['arn:aws:s3:::my-bucket/*','upload file lên my-bucket'],
+    's3:ListBucket':['arn:aws:s3:::my-bucket','liệt kê các file trong my-bucket'],
+    's3:*':['arn:aws:s3:::my-bucket/*','làm mọi thứ với object trong my-bucket'],
+    'ec2:StartInstances':['arn:aws:ec2:eu-south-1:111122223333:instance/i-0abc1234','khởi động instance i-0abc1234'],
+    'dynamodb:GetItem':['arn:aws:dynamodb:eu-south-1:111122223333:table/Orders','đọc item từ table Orders']
+  };
+  const ALLTXT={'s3:GetObject':'đọc mọi file trong mọi bucket','s3:PutObject':'upload lên mọi bucket','s3:ListBucket':'liệt kê mọi bucket','s3:*':'làm mọi thứ trong S3','ec2:StartInstances':'khởi động mọi instance','dynamodb:GetItem':'đọc mọi DynamoDB table'};
+  const COND={
+    none:[null,''],
+    mfa:[['      "Condition": {','        "Bool": { "aws:MultiFactorAuthPresent": "true" }','      }'],', chỉ khi đăng nhập có MFA'],
+    ip:[['      "Condition": {','        "IpAddress": { "aws:SourceIp": "203.0.113.0/24" }','      }'],', chỉ từ mạng văn phòng 203.0.113.0/24'],
+    region:[['      "Condition": {','        "StringEquals": { "aws:RequestedRegion": "eu-south-1" }','      }'],', chỉ trong Region eu-south-1 (Milan)']
+  };
+  function build(){
+    const ef=$('#bEffect').value,ac=$('#bAction').value,rs=$('#bRes').value,cd=$('#bCond').value;
+    const arn=rs==='all'?'*':RES[ac][0];
+    const c=COND[cd][0];
+    const lines=['{','  "Version": "2012-10-17",','  "Statement": [{',`      "Effect": "${ef}",`,`      "Action": "${ac}",`,`      "Resource": "${arn}"${c?',':''}`];
+    if(c)lines.push(...c);
+    lines.push('  }]','}');
+    renderCode($('#bOut'),lines);
+    const what=rs==='all'?ALLTXT[ac]:RES[ac][1];
+    const say=$('#bSay');
+    say.className='say'+(ef==='Deny'?' deny':'');
+    say.innerHTML=`<b>${ef==='Allow'?'Cho phép':'Không bao giờ cho phép'}</b> danh tính này ${what}${COND[cd][1]}.${ef==='Deny'?' Kể cả khi policy khác ghi Allow.':''}`;
+    const n=$('#bNote');
+    if(ac==='s3:ListBucket'&&rs==='one'){n.hidden=false;n.textContent='Lưu ý: ListBucket dùng ARN của bucket (không có /*). GetObject và PutObject dùng ARN của object (có /*).'}
+    else if(rs==='all'&&ef==='Allow'){n.hidden=false;n.textContent='Cẩn thận: "Resource": "*" phá vỡ nguyên tắc đặc quyền tối thiểu. Trong đề thi, ARN cụ thể nhất thường là đáp án tốt hơn.'}
+    else n.hidden=true;
+  }
+  ['#bEffect','#bAction','#bRes','#bCond'].forEach(s=>$(s).addEventListener('change',build));
+  build();
+
+  /* ---------- simulator ---------- */
+  /* Giá trị nội bộ (o, v) giữ nguyên tiếng Anh để logic đánh giá không đổi; chỉ nhãn hiển thị được dịch. */
+  const LB={'No':'Không','Yes':'Có','Allow':'Cho phép','Not allowed':'Không cho phép','Not mentioned':'Không nhắc tới','Allows':'Cho phép'};
+  const T=[
+    {k:'deny',t:'Có explicit Deny trong bất kỳ policy nào không?',o:['No','Yes'],v:'No'},
+    {k:'org',t:'Tài khoản có nằm trong AWS Organizations (tài khoản thành viên) không?',o:['No','Yes'],v:'Yes'},
+    {k:'scp',t:'SCP có cho phép action này không?',o:['Allow','Not allowed'],v:'Allow',dep:'org'},
+    {k:'rbp',t:'Resource policy (ví dụ bucket policy) có cho phép user này không?',o:['Not mentioned','Allows'],v:'Not mentioned'},
+    {k:'idp',t:'Identity-based policy có cho phép không?',o:['Allows','Not mentioned'],v:'Allows'},
+    {k:'pbt',t:'Có gắn permissions boundary không?',o:['No','Yes'],v:'No'},
+    {k:'pb',t:'Boundary có cho phép action này không?',o:['Allows','Not mentioned'],v:'Allows',dep:'pbt'},
+    {k:'sst',t:'Đây có phải role session có session policy không?',o:['No','Yes'],v:'No'},
+    {k:'ss',t:'Session policy có cho phép không?',o:['Allows','Not mentioned'],v:'Allows',dep:'sst'}
+  ];
+  const st=Object.fromEntries(T.map(x=>[x.k,x.v]));
+  const tg=$('#toggles');
+  function drawToggles(){
+    tg.innerHTML=T.filter(x=>!x.dep||st[x.dep]==='Yes').map(x=>`<div class="tg"><span class="t">${x.t}</span><div class="seg" data-k="${x.k}">${x.o.map(o=>`<button type="button" data-v="${o}" aria-pressed="${st[x.k]===o}">${LB[o]}</button>`).join('')}</div></div>`).join('');
+  }
+  tg.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;st[b.parentNode.dataset.k]=b.dataset.v;drawToggles();evalSim()});
+  const STEPS=[
+    ['Có explicit Deny?','Được kiểm tra đầu tiên, trong mọi loại policy.'],
+    ['SCP có cho phép?','Chỉ với tài khoản thành viên trong một Organization.'],
+    ['Resource policy có cho phép?','Một Allow trực tiếp ở đây có thể kết thúc quyết định.'],
+    ['Identity policy có cho phép?','Không có Allow ở đây = implicit deny.'],
+    ['Boundary có cho phép?','Chỉ khi có gắn boundary.'],
+    ['Session policy có cho phép?','Chỉ với các session có session policy.']
+  ];
+  function evalSim(){
+    const cls=Array(6).fill('skip');let res,why;
+    const done=()=>{};
+    if(st.deny==='Yes'){cls[0]='stop';res='deny';why='Tìm thấy một explicit Deny. Không gì ghi đè được nó.'}
+    else{cls[0]='pass';
+      if(st.org==='Yes'&&st.scp!=='Allow'){cls[1]='stop';res='deny';why='SCP không cho phép. SCP đặt trần cho mọi người trong tài khoản, kể cả admin và root.'}
+      else{cls[1]=st.org==='Yes'?'pass':'skip';
+        if(st.rbp==='Allows'){cls[2]='win';res='allow';why='Resource policy cho phép trực tiếp principal này (cùng tài khoản), nên request được cho phép.'}
+        else{cls[2]='pass';
+          if(st.idp!=='Allows'){cls[3]='stop';res='deny';why='Không policy nào cho phép. Im lặng nghĩa là implicit deny.'}
+          else{cls[3]='pass';
+            if(st.pbt==='Yes'&&st.pb!=='Allows'){cls[4]='stop';res='deny';why='Identity policy cho phép, nhưng permissions boundary thì không. Quyền hiệu lực chỉ là phần giao nhau.'}
+            else{cls[4]=st.pbt==='Yes'?'pass':'skip';
+              if(st.sst==='Yes'&&st.ss!=='Allows'){cls[5]='stop';res='deny';why='Session policy thu hẹp phiên này và không bao gồm action đó.'}
+              else{cls[5]=st.sst==='Yes'?'win':'skip';if(cls[5]==='skip'){ (st.pbt==='Yes'?cls[4]='win':cls[3]='win') }res='allow';why='Mọi tầng áp dụng đều đồng ý, và không có gì từ chối.'}
+            }
+          }
+        }
+      }
+    }
+    $('#flow').innerHTML=STEPS.map((s,i)=>`<li class="${cls[i]}"><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join('');
+    const v=$('#verdict');v.className='verdict '+res;
+    v.innerHTML=`<span class="big">${res==='allow'?'ALLOW':'DENY'}</span><span class="why">${why}</span>`;
+  }
+  drawToggles();evalSim();
+
+  /* ---------- roles code ---------- */
+  renderCode($('#trustCode'),['{','  "Version": "2012-10-17",','  "Statement": [{','    "Effect": "Allow",','    "Principal": {','      "Service": "ec2.amazonaws.com"','    },','    "Action": "sts:AssumeRole"','  }]','}']);
+  renderCode($('#permCode'),['{','  "Version": "2012-10-17",','  "Statement": [{','    "Effect": "Allow",','    "Action": "dynamodb:PutItem",','    "Resource":','      "arn:aws:dynamodb:eu-south-1:','       111122223333:table/Orders"','  }]','}']);
+
+  /* ---------- game ---------- */
+  const G=[
+    {f:['Maria thuộc group "Admins" với AdministratorAccess.','S3 bucket policy có <code>"Effect": "Deny"</code> trên <code>s3:DeleteObject</code> cho Maria.','Maria xóa một file.'],a:false,e:'Explicit Deny thắng mọi Allow, bất kể Allow đến từ đâu.'},
+    {f:['Luca là một IAM user không có policy nào cả.','Một bucket trong cùng tài khoản có bucket policy cho phép user ARN của Luca dùng <code>s3:GetObject</code>.','Luca tải một file xuống.'],a:true,e:'Cùng tài khoản: một resource policy nêu đích danh principal là đủ, không cần gì thêm.'},
+    {f:['Một developer có AdministratorAccess.','Một permissions boundary chỉ cho phép <code>s3:*</code> và <code>ec2:*</code>.','Developer gọi <code>iam:CreateUser</code>.'],a:false,e:'Quyền hiệu lực là phần giao nhau của identity policy và boundary. IAM nằm ngoài boundary.'},
+    {f:['Một tài khoản thành viên nằm trong OU có SCP từ chối mọi action ngoài <code>eu-west-1</code>.','Admin của tài khoản launch EC2 ở <code>us-east-1</code>.'],a:false,e:'SCP đặt trần cho mọi người trong tài khoản thành viên, kể cả administrator.'},
+    {f:['User ở Account A có identity policy cho phép <code>s3:GetObject</code> trên một bucket ở Account B.','Bucket policy ở Account B không nhắc tới Account A.','User đọc một object.'],a:false,e:'Cross-account cần cả hai phía. Account B chưa từng đồng ý.'},
+    {f:['Giống trên, nhưng giờ bucket policy ở Account B cho phép Account A dùng <code>s3:GetObject</code>.','User đọc một object.'],a:true,e:'Cả hai phía cùng cho phép: identity policy ở A và resource policy ở B.'},
+    {f:['Một EC2 instance có role cho phép <code>dynamodb:PutItem</code> trên table Orders.','Ứng dụng dùng AWS SDK mà không cấu hình key nào.','Nó ghi vào Orders.'],a:true,e:'SDK tự động lấy credential tạm thời của role từ instance metadata.'},
+    {f:['Root user của một tài khoản thành viên thử <code>ec2:TerminateInstances</code>.','Một SCP trên OU của nó từ chối <code>ec2:TerminateInstances</code>.'],a:false,e:'SCP hạn chế cả root user của tài khoản thành viên. IAM policy không làm được, nhưng SCP làm được.'},
+    {f:['Policy của một user cho phép <code>s3:GetObject</code> trên <code>arn:aws:s3:::photos</code>.','User tải <code>photos/cat.jpg</code> xuống.'],a:false,e:'Object cần <code>arn:aws:s3:::photos/*</code>. ARN được cấp chỉ là bucket.'},
+    {f:['Một policy cho phép <code>ec2:*</code> với điều kiện <code>aws:MultiFactorAuthPresent = true</code>.','User chỉ đăng nhập bằng mật khẩu, không có MFA.','Họ dừng một instance.'],a:false,e:'Điều kiện không thỏa nên Allow không áp dụng. Kết quả: implicit deny.'},
+    {f:['Một SCP gắn vào organization root từ chối <code>s3:DeleteBucket</code>.','Một admin trong <b>management account</b> xóa một bucket.'],a:true,e:'SCP không bao giờ ảnh hưởng tới management account. Đó là lý do bạn không nên chạy workload trong đó.'},
+    {f:['Một user không có policy nào. Họ thuộc hai group.','Group 1 cho phép <code>s3:PutObject</code>. Group 2 không nói gì về S3.','Họ upload một file.'],a:true,e:'Quyền từ mọi group cộng dồn. Một Allow là đủ khi không có gì từ chối.'}
+  ];
+  let gi=store.get('gi',0),gr=store.get('gr',[]);
+  const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){
+      const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario"><b>${ok>=10?'Rất tốt.':ok>=7?'Khá. Hãy xem lại các câu sai ở Bài 5.':'Quay lại Bài 5, chơi với các công tắc, rồi thử lại.'}</b></p><div class="choices"><button class="btn primary" id="gReset">Chơi lại</button></div>`;
+      $('#gReset').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return;
+    }
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <ul class="facts">${s.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="choices"><button class="btn allowb" data-a="1">Được phép</button><button class="btn denyb" data-a="0">Bị từ chối</button></div>
+      <div id="gFb"></div>`;
+    game.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+      const pick=b.dataset.a==='1',ok=pick===s.a;
+      gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Chưa đúng'} · ${s.a?'ĐƯỢC PHÉP':'BỊ TỪ CHỐI'}</b>${s.e}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gNext">Tình huống tiếp →</button></div>`;
+      $('#gNext').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* ---------- quiz ---------- */
+  const Q=[
+    {q:'Một ứng dụng trên EC2 phải ghi item vào một DynamoDB table. Cách AN TOÀN NHẤT để cấp credential cho nó là gì?',o:['Lưu access key của một IAM user trong file cấu hình của ứng dụng','Gắn một IAM role vào instance thông qua instance profile','Dùng access key của root user','Truyền access key trong script user data của EC2'],c:1,e:'Role cấp credential tạm thời, tự động xoay vòng. Mọi đáp án có lưu key đều sai.'},
+    {q:'Không ai trong bất kỳ tài khoản thành viên nào, kể cả administrator của tài khoản, được phép dừng CloudTrail logging. Bạn nên dùng gì?',o:['Một IAM policy gắn vào mọi user','Một permissions boundary trên mọi role','Một SCP từ chối cloudtrail:StopLogging và cloudtrail:DeleteTrail','Một AWS Config rule'],c:2,e:'"Mọi tài khoản" + "kể cả administrator" = SCP. Config chỉ phát hiện, không ngăn chặn.'},
+    {q:'Developer phải tạo IAM role cho các Lambda function của họ, nhưng các role đó không bao giờ được vượt quá một tập quyền đã phê duyệt. Giải pháp TỐT NHẤT là gì?',o:['Permissions boundary, và yêu cầu developer gắn boundary vào các role mới','Cấp AdministratorAccess cho developer và xem lại CloudTrail hằng tuần','Tạo role tập trung rồi chia sẻ access key','Chỉ dùng inline policy'],c:0,e:'Permissions boundary sinh ra để ủy quyền an toàn. Một condition trên iam:CreateRole có thể bắt buộc dùng boundary.'},
+    {q:'Một công ty kiểm toán bên ngoài cần quyền chỉ-đọc vào tài khoản AWS của bạn. Cách AN TOÀN NHẤT là gì?',o:['Tạo một IAM user và gửi mật khẩu cho họ qua email','Tạo một role tin tưởng tài khoản AWS của kiểm toán viên, kèm điều kiện sts:ExternalId','Chia sẻ credential root user trong thời gian kiểm toán','Tạo access key và lưu trong Secrets Manager cho họ'],c:1,e:'Bên thứ ba = cross-account role + ExternalId (ngăn vấn đề confused deputy).'},
+    {q:'300 nhân viên đăng nhập bằng Microsoft Active Directory. Họ cần truy cập console của 20 tài khoản AWS bằng một lần đăng nhập. Bạn nên dùng gì?',o:['Một IAM user cho mỗi nhân viên ở từng tài khoản','Amazon Cognito user pools','AWS IAM Identity Center kết nối với Active Directory','Một IAM user dùng chung cho mỗi nhóm'],c:2,e:'Nhân sự + nhiều tài khoản + thư mục doanh nghiệp = IAM Identity Center.'},
+    {q:'Người dùng của một ứng dụng mobile phải upload ảnh trực tiếp lên S3, mỗi người vào prefix riêng. Giải pháp AN TOÀN NHẤT là gì?',o:['Nhúng access key của một IAM user vào ứng dụng','Để bucket public-write','Dùng Amazon Cognito identity pool để cấp credential tạm thời cho từng người dùng','Tạo một IAM user cho mỗi người dùng ứng dụng'],c:2,e:'Người dùng cuối của app = Cognito. Identity pool đổi một lần đăng nhập lấy credential AWS tạm thời, có phạm vi giới hạn.'},
+    {q:'Một IAM user có AdministratorAccess. Một bucket policy explicit deny user đó dùng s3:DeleteObject. Chuyện gì xảy ra khi họ xóa một object?',o:['Được phép, vì AdministratorAccess bao gồm mọi thứ','Được phép, vì identity policy được kiểm tra trước','Bị từ chối, vì explicit deny luôn thắng','Tùy policy nào được tạo sau cùng'],c:2,e:'Explicit Deny ghi đè mọi Allow. Thứ tự tạo không bao giờ quan trọng.'},
+    {q:'Đội bảo mật phải tìm các S3 bucket, KMS key và IAM role đang được chia sẻ cho principal bên ngoài organization. Dùng dịch vụ nào?',o:['IAM credential report','IAM Access Analyzer','IAM Policy Simulator','Amazon Inspector'],c:1,e:'Access Analyzer báo cáo các tài nguyên được chia sẻ ra ngoài vùng tin cậy của bạn (tài khoản hoặc organization).'},
+    {q:'Một user ở Account 111 phải đọc object từ một bucket ở Account 222. Cần những gì?',o:['Chỉ cần bucket policy ở Account 222','Chỉ cần identity policy ở Account 111','Identity policy ở Account 111 VÀ bucket policy ở Account 222 cho phép Account 111','Một SCP ở Account 222'],c:2,e:'Truy cập cross-account cần Allow ở cả hai phía. SCP không bao giờ cấp quyền.'},
+    {q:'Một policy cho phép s3:GetObject trên "arn:aws:s3:::reports". User nhận AccessDenied khi đọc reports/q3.pdf. Vì sao?',o:['GetObject cần ARN của object: arn:aws:s3:::reports/*','S3 không hỗ trợ identity policy','Version phải là ngày hôm nay','Policy phải có Principal'],c:0,e:'ARN của bucket dùng cho action trên bucket (ListBucket). ARN của object kèm /* dùng cho action trên object.'},
+    {q:'Phát biểu nào về Service Control Policy là ĐÚNG?',o:['Chúng cấp quyền cho mọi user trong một OU','Chúng cũng áp dụng cho management account','Chúng đặt quyền tối đa nhưng không bao giờ cấp quyền nào','Chúng thay thế IAM identity policy'],c:2,e:'SCP chỉ là mức trần. User vẫn cần một Allow từ identity hoặc resource policy.'},
+    {q:'Bạn cần danh sách mọi IAM user cho biết họ có mật khẩu, access key và đã bật MFA hay chưa. Bạn dùng gì?',o:['IAM credential report','IAM Access Advisor','AWS CloudTrail','IAM Policy Simulator'],c:0,e:'Credential report = mọi user + trạng thái credential. Access Advisor = các dịch vụ được dùng gần nhất của một danh tính.'}
+  ];
+  let qi=store.get('qi',0),qr=store.get('qr',[]);
+  const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){
+      const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario"><b>${pct>=80?'Bạn đã sẵn sàng cho phần IAM.':pct>=65?'Gần đạt. Mục tiêu là 75–80%. Làm lại các câu sai.':'Xem lại Bài 4–6 rồi thử lại.'}</b></p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qReset">Làm lại bài thi</button></div>`;
+      $('#qReset').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return;
+    }
+    const s=Q[qi];
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;
+      qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qNext">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qNext').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* ---------- cheat sheet ---------- */
+  const C=[
+    ['App trên EC2 / Lambda / ECS cần truy cập AWS','IAM role (instance profile / execution role / task role)'],
+    ['User từ tài khoản AWS khác','Cross-account role, hoặc resource-based policy'],
+    ['Nhà cung cấp bên thứ ba cần truy cập','Role có điều kiện sts:ExternalId'],
+    ['Chặn một thứ ở mọi tài khoản, kể cả với admin','SCP'],
+    ['Cho developer tạo role mà không leo thang đặc quyền','Permissions boundary'],
+    ['Thư mục doanh nghiệp, SSO vào nhiều tài khoản','IAM Identity Center'],
+    ['Người dùng app mobile hoặc web cần truy cập AWS','Cognito identity pool'],
+    ['Tìm tài nguyên được chia sẻ ra ngoài tài khoản hoặc org','IAM Access Analyzer'],
+    ['Mọi user + trạng thái MFA và access key','Credential report'],
+    ['Gỡ quyền không dùng (đặc quyền tối thiểu)','Access Advisor / Access Analyzer policy generation'],
+    ['Ai đã thực hiện API call này?','CloudTrail'],
+    ['Thử một policy trước khi dùng','IAM Policy Simulator'],
+    ['Bắt buộc MFA cho một thao tác nhạy cảm','Condition aws:MultiFactorAuthPresent'],
+    ['Chỉ cho phép một số Region nhất định','SCP với aws:RequestedRegion'],
+    ['Chỉ principal thuộc organization của tôi','Resource policy với aws:PrincipalOrgID'],
+    ['Gán role cho EC2 hoặc Lambda','Bạn cần iam:PassRole']
+  ];
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+
+</body></html>

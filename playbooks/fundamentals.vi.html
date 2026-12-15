@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA Fundamentals Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive consoles inside lessons. Same system as the other SAA playbooks. */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+section.lesson>*{min-width:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:10px}
+h3{font-size:1.2rem;font-weight:700}
+.hint{font-size:.85rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;min-width:0}
+.box>*{min-width:0}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c h3{font-size:1.05rem}
+.c p,.c li{font-size:.9rem}
+.c ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.c .kw{font-size:.82rem;color:var(--accent);font-weight:500}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.tag.amb{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td.y{color:var(--allow);font-weight:600} td.n{color:var(--deny);font-weight:600} td.m{color:var(--amber);font-weight:600}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tg .t{font-size:.88rem;font-weight:500}
+.say{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.say b{font-family:var(--f-display);font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.86rem;text-align:left}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sliders label{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.85rem;font-weight:500}
+.sliders label span{display:flex;justify-content:space-between;gap:8px}
+.sliders label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.sliders input{accent-color:var(--accent);width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.stat .v{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.work{font-family:var(--f-mono);font-size:.84rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:grid;gap:2px;overflow-x:auto}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.08rem;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.svc button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:.86rem;font-weight:500;text-align:left}
+.svc button:hover:not(:disabled){border-color:var(--accent)}
+.svc button.right{border-color:var(--allow);background:var(--allow-soft)}
+.svc button.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.svc button:disabled{cursor:default}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+.cheat{display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* infrastructure tiers */
+.tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tiers div{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 8px;display:grid;gap:4px;align-content:start;transition:border-color .15s,box-shadow .15s}
+.tiers div.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tiers b{font-family:var(--f-display);font-size:.98rem}
+.tiers span{font-size:.76rem;color:var(--muted);line-height:1.35}
+.tiers .eff{font-family:var(--f-mono);font-size:.68rem;color:var(--accent)}
+@media (max-width:760px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* scope sorter */
+.scopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scope{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;display:grid;gap:6px;align-content:start}
+.scope b{font-family:var(--f-display)}
+.scope .sub{font-size:.78rem;color:var(--muted)}
+.scope ul{margin:0;padding-left:18px;font-size:.86rem;display:grid;gap:3px;min-height:20px}
+.scope li.new{color:var(--accent);font-weight:600}
+@media (max-width:640px){.scopes{grid-template-columns:1fr}}
+/* responsibility matrix */
+.who{font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.who.aws{background:var(--accent-soft);color:var(--accent)}
+.who.you{background:var(--amber-soft);color:var(--amber)}
+.who.na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+/* arn */
+.arnin{width:100%;font-family:var(--f-mono);font-size:.88rem;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.arnparts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.arnparts div{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 10px;display:grid;gap:2px;min-width:0}
+.arnparts .k{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.arnparts .v{font-family:var(--f-mono);font-size:.84rem;overflow-wrap:anywhere}
+.arnparts .v.empty{color:var(--muted);font-style:italic}
+@media (max-width:640px){.arnparts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* org tree */
+.tree{font-family:var(--f-mono);font-size:.84rem;padding:12px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:pre;overflow-x:auto;line-height:1.6}
+.tree em{font-style:normal;color:var(--accent);font-weight:500}
+.tree i{font-style:normal;color:var(--muted)}
+
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>AWS Fundamentals <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="fundamentals.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · Module 01 · Hạ tầng toàn cầu, phạm vi dịch vụ, mô hình trách nhiệm chung, công cụ, tài khoản, Well-Architected</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- 1 GLOBAL INFRASTRUCTURE -->
+<section class="lesson" data-id="infra" data-name="Hạ tầng toàn cầu">
+  <div class="eyebrow">Bài 1 · 12 phút</div>
+  <h2>AWS chạy ở đâu: Region, AZ và edge</h2>
+  <p class="lede">Mọi câu hỏi về khả năng chịu lỗi đều quay về bản đồ này. Hãy nắm rõ từng tầng là gì, các tầng cách nhau bao xa và thứ gì sẽ hỏng cùng nhau.</p>
+
+  <div class="tiers" id="tierStrip"></div>
+
+  <div class="cards">
+    <div class="c"><header><h3>Region</h3><span class="tag">cô lập</span></header><ul><li>Một vùng địa lý có <b>ít nhất ba AZ</b></li><li>Hoàn toàn độc lập với các Region khác: dữ liệu ở lại trong Region trừ khi bạn tự sao chép đi</li><li>Hầu hết dịch vụ có phạm vi Region: bạn chọn Region cho từng tài nguyên</li></ul></div>
+    <div class="c"><header><h3>Availability Zone</h3><span class="tag ok">ranh giới lỗi</span></header><ul><li>Một hoặc nhiều data center có nguồn điện, làm mát và mạng riêng</li><li>Tách biệt vật lý (cách nhau vài dặm, trong khoảng ~100 km) và nối với nhau bằng cáp quang riêng độ trễ thấp</li><li>Trải trên ≥ 2 AZ để sống sót khi một data center hỏng</li></ul></div>
+    <div class="c"><header><h3>Tên AZ và AZ ID</h3><span class="tag amb">bẫy</span></header><p><code>us-east-1a</code> ánh xạ tới một AZ vật lý <b>khác nhau</b> ở mỗi tài khoản. <b>AZ ID</b> (<code>use1-az1</code>) thì giống nhau ở mọi nơi. Hãy dùng AZ ID để đối chiếu tài nguyên giữa các tài khoản.</p></div>
+    <div class="c"><header><h3>Edge location</h3><span class="tag">600+ PoP</span></header><p>Các điểm hiện diện (PoP) có ở nhiều thành phố hơn hẳn số Region. Chạy các điểm vào của <b>CloudFront</b>, <b>Route 53</b>, <b>Global Accelerator</b>, AWS WAF và Shield ở rìa mạng. Bạn không triển khai server ở đó.</p></div>
+  </div>
+
+  <h3>Chọn Region: bốn yếu tố</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Yếu tố</th><th>Câu hỏi cần đặt ra</th><th>Cách diễn đạt trong đề</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td>Tuân thủ / lưu trú dữ liệu</td><td>Luật có bắt buộc dữ liệu phải ở lại trong một quốc gia không?</td><td>"dữ liệu không được rời khỏi EU" → yếu tố này thắng mọi thứ</td></tr>
+      <tr><td>Độ trễ</td><td>Phần lớn người dùng ở đâu?</td><td>"người dùng ở Nhật" → ap-northeast-1</td></tr>
+      <tr><td>Dịch vụ có sẵn</td><td>Dịch vụ hoặc tính năng đã ra mắt ở đó chưa?</td><td>Dịch vụ mới đến từng Region một</td></tr>
+      <tr><td>Giá</td><td>Cùng một tài nguyên nhưng giá mỗi Region khác nhau</td><td>Chỉ để phân thắng bại khi các yếu tố trên đã đạt</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Nên chạy ở đâu?</h3>
+  <div class="chips" id="tierQ"></div>
+  <p class="say" id="tierSay">Hãy chọn một yêu cầu.</p>
+</section>
+
+<!-- 2 SCOPE -->
+<section class="lesson" data-id="scope" data-name="Phạm vi dịch vụ">
+  <div class="eyebrow">Bài 2 · 12 phút · thi rất nhiều</div>
+  <h2>Global, Regional hay Zonal? Biết cái gì hỏng cùng cái gì</h2>
+  <p class="lede">Tài nguyên theo phạm vi AZ sẽ chết cùng AZ của nó. Dịch vụ Regional đã tự trải trên nhiều AZ. Dịch vụ global chỉ có một control plane cho mọi Region. Bấm vào từng dịch vụ để xếp vào đúng nhóm.</p>
+
+  <div class="chips" id="scQ"></div>
+  <div class="scopes">
+    <div class="scope"><b>Global</b><span class="sub">Một namespace / control plane cho mọi Region</span><ul id="scG"></ul></div>
+    <div class="scope"><b>Regional</b><span class="sub">Trải trên các AZ của một Region</span><ul id="scR"></ul></div>
+    <div class="scope"><b>Zonal (một AZ)</b><span class="sub">Nằm trong đúng một AZ</span><ul id="scZ"></ul></div>
+  </div>
+  <p class="say" id="scSay">Hãy chọn một dịch vụ.</p>
+
+  <div class="remember"><b>Các hệ quả đề thi hay hỏi:</b> một EBS volume chỉ gắn được vào instance trong cùng AZ của nó (muốn chuyển thì dùng snapshot). AMI và snapshot có phạm vi Region: hãy copy sang Region khác để làm DR. Chứng chỉ ACM dùng cho CloudFront phải nằm ở <b>us-east-1</b>. Tên S3 bucket là duy nhất toàn cầu, nhưng mỗi bucket nằm trong một Region.</div>
+</section>
+
+<!-- 3 SHARED RESPONSIBILITY -->
+<section class="lesson" data-id="shared" data-name="Trách nhiệm chung">
+  <div class="eyebrow">Bài 3 · 10 phút</div>
+  <h2>Ai vá lỗi cái gì? Mô hình trách nhiệm chung</h2>
+  <p class="lede">AWS bảo mật <b>bản thân đám mây</b> (cơ sở vật chất, phần cứng, hypervisor, mạng toàn cầu). Bạn bảo mật những gì bạn đặt <b>trong đám mây</b>. Ranh giới này dịch lên cao khi dịch vụ càng được quản lý nhiều.</p>
+
+  <div class="box">
+    <div class="tg"><span class="t">Dịch vụ</span><div class="seg" id="srSvc"></div></div>
+    <div class="tablewrap"><table><thead><tr><th>Tầng</th><th>Ai chịu trách nhiệm</th><th>Ghi chú</th></tr></thead><tbody id="srRows"></tbody></table></div>
+    <p class="say" id="srSay"></p>
+  </div>
+
+  <div class="cards">
+    <div class="c"><header><h3>Luôn là của bạn</h3><span class="tag amb">mọi dịch vụ</span></header><ul><li>Dữ liệu của bạn và cách phân loại nó</li><li>IAM: ai được truy cập cái gì</li><li>Quyết định mã hóa và quản lý các khóa bạn sở hữu</li><li>Cấu hình do bạn đặt (bucket policy, security group)</li></ul></div>
+    <div class="c"><header><h3>Luôn là của AWS</h3><span class="tag">mọi dịch vụ</span></header><ul><li>An ninh vật lý của data center</li><li>Phần cứng, thiết bị lưu trữ, hạ tầng mạng</li><li>Tầng ảo hóa</li></ul></div>
+    <div class="c"><header><h3>Kiểm soát dùng chung</h3><span class="tag">cả hai</span></header><p><b>Quản lý bản vá</b> (AWS vá hạ tầng, bạn vá guest OS và ứng dụng), <b>quản lý cấu hình</b>, và <b>nâng cao nhận thức và đào tạo</b> đều do cả hai bên thực hiện, mỗi bên ở tầng của mình.</p></div>
+  </div>
+</section>
+
+<!-- 4 TOOLS -->
+<section class="lesson" data-id="tools" data-name="Công cụ & ARN">
+  <div class="eyebrow">Bài 4 · 12 phút</div>
+  <h2>Cách giao tiếp với AWS: công cụ, thông tin xác thực và ARN</h2>
+
+  <div class="cards">
+    <div class="c"><header><h3>Console</h3><span class="tag">trình duyệt</span></header><p>Giao diện web. Phù hợp để học và làm việc một lần. Không lặp lại được.</p></div>
+    <div class="c"><header><h3>CLI &amp; SDK</h3><span class="tag">API</span></header><p>Mọi thao tác đều là một API call. CLI dùng cho script, SDK (Python boto3, Java, JS…) dùng bên trong ứng dụng. Cả hai đều ký request bằng thông tin xác thực của bạn.</p></div>
+    <div class="c"><header><h3>CloudShell</h3><span class="tag ok">không cần cài</span></header><p>Shell trên trình duyệt đã đăng nhập sẵn bằng danh tính console của bạn, cài sẵn CLI, có thư mục home nhỏ được lưu bền theo từng Region.</p></div>
+    <div class="c"><header><h3>CloudFormation</h3><span class="tag ok">IaC</span></header><p>Template (YAML/JSON) → <b>stack</b>. Lặp lại được, có phiên bản, tự rollback khi lỗi. <b>StackSets</b> triển khai tới nhiều tài khoản và Region. CDK sinh ra CloudFormation từ code.</p></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Ai / ở đâu</th><th>Thông tin xác thực nên dùng</th><th>Cần tránh</th></tr></thead>
+    <tbody>
+      <tr><td>Ứng dụng trên EC2</td><td><b>IAM role</b> qua instance profile (khóa tạm thời)</td><td>Access key trong code hoặc trên đĩa</td></tr>
+      <tr><td>Lambda / ECS task</td><td>Execution role / task role</td><td>Key hard-code</td></tr>
+      <tr><td>Con người trên laptop</td><td>IAM Identity Center (SSO), <code>aws configure sso</code></td><td>Key của IAM user dùng lâu dài</td></tr>
+      <tr><td>Root user</td><td>MFA, chỉ dùng cho các việc chỉ root làm được</td><td>Root access key, dùng hằng ngày</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Giải mã ARN</h3>
+  <div class="box">
+    <div class="chips" id="arnPre"></div>
+    <input class="arnin" id="arnIn" aria-label="ARN cần giải mã" spellcheck="false" autocomplete="off">
+    <div class="arnparts" id="arnParts"></div>
+    <p class="say" id="arnSay"></p>
+    <p class="hint">Định dạng: <code>arn:partition:service:region:account-id:resource</code>. Partition là <code>aws</code>, <code>aws-cn</code> hoặc <code>aws-us-gov</code>. Dịch vụ global (IAM) và S3 bucket để trống một số trường.</p>
+  </div>
+</section>
+
+<!-- 5 ACCOUNTS -->
+<section class="lesson" data-id="accounts" data-name="Tài khoản & hỗ trợ">
+  <div class="eyebrow">Bài 5 · 12 phút</div>
+  <h2>Tài khoản, Organizations, quota và hỗ trợ</h2>
+
+  <div class="grid2">
+    <div class="box prose"><h3>Tài khoản là ranh giới</h3><p>Một tài khoản AWS là ranh giới cứng cho bảo mật, thanh toán và quota. Tách tài khoản cho prod, dev và security giúp giới hạn phạm vi ảnh hưởng của một sai sót.</p>
+      <h3>Root user</h3><ul><li>Bật MFA, xóa root access key, cất kỹ</li><li>Chỉ dùng cho các việc chỉ root làm được: đổi email hoặc mật khẩu root, đóng tài khoản, bật S3 MFA Delete, khôi phục quyền truy cập IAM khi mọi người bị khóa</li><li>Công việc quản trị hằng ngày → dùng IAM Identity Center hoặc danh tính IAM có quyền admin</li></ul></div>
+    <div class="box prose"><h3>AWS Organizations</h3>
+      <div class="tree">Root
+├─ <em>Management account</em>  <i>thanh toán, SCP không áp dụng</i>
+├─ OU: Security   ── Log archive · Audit
+├─ OU: Prod       ── App-A prod · App-B prod
+└─ OU: Dev        ── Sandboxes</div>
+      <ul><li><b>Consolidated billing</b>: một hóa đơn, gộp chiết khấu theo khối lượng, dùng chung RI và Savings Plans</li><li><b>SCP</b>: quyền tối đa cho các tài khoản trong một OU (bản thân không cấp quyền nào)</li><li><b>Control Tower</b>: dựng landing zone nhiều tài khoản kèm guardrail</li><li><b>RAM</b>: chia sẻ subnet, Transit Gateway và nhiều thứ khác giữa các tài khoản</li></ul></div>
+  </div>
+
+  <div class="cards">
+    <div class="c"><header><h3>Service Quotas</h3><span class="tag amb">giới hạn</span></header><p>Tính theo từng tài khoản, từng Region (ví dụ vCPU cho On-Demand instance, Elastic IP). Yêu cầu tăng trong console Service Quotas; đặt cảnh báo mức sử dụng bằng CloudWatch. "Không launch thêm được instance" mà không có lỗi nào khác → là quota.</p></div>
+    <div class="c"><header><h3>Cơ bản về giá</h3><span class="tag">thanh toán</span></header><p>Trả theo mức dùng, trả ít hơn khi cam kết (Savings Plans, RI), đơn giá giảm khi khối lượng lớn. Dữ liệu <b>vào</b> AWS miễn phí; dữ liệu <b>ra</b> internet bị tính phí. Ước tính bằng Pricing Calculator.</p></div>
+    <div class="c"><header><h3>Gói hỗ trợ</h3><span class="tag">đang thay đổi</span></header><p>Basic miễn phí. Các gói trả phí bổ sung kỹ sư 24/7, phản hồi nhanh hơn và đầy đủ các kiểm tra của Trusted Advisor. AWS sẽ ngừng gói Developer, Business và Enterprise On-Ramp vào <b>1/1/2027</b> để chuyển sang <b>Business Support+</b> và <b>Enterprise Support</b> (có TAM riêng, phản hồi sự cố nghiêm trọng trong 15 phút). SAA-C03 hiếm khi hỏi về các gói hỗ trợ.</p></div>
+  </div>
+</section>
+
+<!-- 6 WELL-ARCHITECTED -->
+<section class="lesson" data-id="wa" data-name="Well-Architected">
+  <div class="eyebrow">Bài 6 · 10 phút</div>
+  <h2>Sáu trụ cột Well-Architected</h2>
+  <p class="lede">Bốn domain của đề thi đều quy về các trụ cột này. Đáp án bám sát các nguyên tắc thiết kế thường là đáp án đúng.</p>
+
+  <div class="cards">
+    <div class="c"><header><h3>Operational excellence</h3><span class="tag">vận hành</span></header><p>Hạ tầng dưới dạng code, thay đổi nhỏ có thể hoàn tác, runbook, học từ thất bại.</p></div>
+    <div class="c"><header><h3>Security</h3><span class="tag warn">domain 1 · 30%</span></header><p>Danh tính mạnh, đặc quyền tối thiểu, truy vết được, bảo mật ở mọi tầng, mã hóa dữ liệu khi truyền và khi lưu.</p></div>
+    <div class="c"><header><h3>Reliability</h3><span class="tag ok">domain 2 · 26%</span></header><p>Tự phục hồi, mở rộng theo chiều ngang, thôi đoán dung lượng, kiểm thử việc phục hồi.</p></div>
+    <div class="c"><header><h3>Performance efficiency</h3><span class="tag">domain 3 · 24%</span></header><p>Dùng dịch vụ managed và serverless, phủ toàn cầu trong vài phút, thử nghiệm, chọn đúng loại tài nguyên.</p></div>
+    <div class="c"><header><h3>Cost optimization</h3><span class="tag amb">domain 4 · 20%</span></header><p>Chỉ trả cho phần dùng thật, đo hiệu quả, ngừng chi tiền cho những việc nặng nhọc không tạo khác biệt.</p></div>
+    <div class="c"><header><h3>Sustainability</h3><span class="tag ok">mới nhất</span></header><p>Tối đa hóa mức sử dụng, dùng dịch vụ managed và phần cứng hiệu quả (Graviton), giảm lượng dữ liệu lưu giữ và di chuyển.</p></div>
+  </div>
+
+  <h3>Đây là trụ cột nào?</h3>
+  <div class="chips" id="waQ"></div>
+  <p class="say" id="waSay">Hãy chọn một thực hành.</p>
+  <div class="remember"><b>AWS Well-Architected Tool</b> (miễn phí, có trong console) rà soát một workload theo các trụ cột và theo dõi các rủi ro bạn tìm ra.</div>
+</section>
+
+<!-- 7 GAME -->
+<section class="lesson" data-id="practice" data-name="Chọn đáp án">
+  <div class="eyebrow">Bài 7 · trò chơi</div>
+  <h2>Chọn đúng khái niệm</h2>
+  <p class="lede">16 tình huống về hạ tầng, phạm vi, trách nhiệm và tài khoản.</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 8 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 8 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA về Fundamentals</h2>
+  <p class="lede">20 câu theo phong cách đề thi thật.</p>
+  <div class="card" id="quizBox"></div>
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store={
+    get(k,d){try{const v=localStorage.getItem('fndpb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('fndpb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=(n,d=0)=>n.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const seg=(el,opts,cur)=>{el.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('')};
+  const onSeg=(el,fn)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)fn(b.textContent)});
+
+  /* tabs */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;rail.appendChild(li)});
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur)});
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+(next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab',lessons[0].dataset.id));
+
+  /* ---------- playbook widgets + data ---------- */
+  /* 1 tiers */
+  const TIERS=[
+    ['Region','Vùng địa lý độc lập','30+ trên toàn thế giới'],
+    ['Availability Zone','Các data center cô lập trong một Region','≥ 3 mỗi Region'],
+    ['Local Zone','Mở rộng Region tới một khu vực đô thị','độ trễ một chữ số ms'],
+    ['Wavelength Zone','Nằm trong mạng 5G của nhà mạng','mobile edge'],
+    ['Outposts','Rack AWS đặt trong data center của bạn','on-prem, cùng API'],
+    ['Edge location','PoP của CloudFront / Route 53','cache, DNS, điểm vào']
+  ];
+  const TQ=[
+    ['Sống sót khi mất một data center.',1,'Triển khai trên ít nhất hai Availability Zone trong Region.'],
+    ['Sống sót khi mất cả một Region.',0,'Sao chép dữ liệu và chạy (hoặc sẵn sàng khởi động) workload ở một Region thứ hai.'],
+    ['Độ trễ một chữ số mili-giây cho người dùng ở một thành phố không có Region gần.',2,'Local Zone mở rộng Region mẹ với EC2, EBS, VPC subnet đặt gần thành phố đó.'],
+    ['Độ trễ cực thấp cho ứng dụng trên thiết bị di động 5G.',3,'Wavelength đặt compute bên trong mạng của nhà mạng; lưu lượng tới đó qua carrier gateway.'],
+    ['Dữ liệu phải ở lại trong tòa nhà của chúng tôi nhưng vẫn muốn dùng API và dịch vụ của AWS.',4,'Outposts chạy hạ tầng AWS tại chỗ, được quản lý từ Region mẹ.'],
+    ['Cache nội dung tĩnh gần người dùng trên toàn thế giới.',5,'CloudFront phục vụ từ các edge location; bạn không chạy server ở đó.'],
+    ['Dữ liệu khách hàng bắt buộc phải ở lại Đức theo luật.',0,'Lưu trú dữ liệu quyết định Region (eu-central-1). Region không tự sao chép dữ liệu.']
+  ];
+  let tI=-1;
+  function tiers(){$('#tierStrip').innerHTML=TIERS.map((t,i)=>`<div class="${tI>=0&&TQ[tI][1]===i?'on':''}"><b>${t[0]}</b><span>${t[1]}</span><span class="eff">${t[2]}</span></div>`).join('')}
+  $('#tierQ').innerHTML=TQ.map((t,i)=>`<button type="button" class="chip" data-i="${i}">${t[0]}</button>`).join('');
+  $('#tierQ').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tI=+b.dataset.i;
+    $('#tierQ').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===tI));
+    $('#tierSay').innerHTML='<b>'+TIERS[TQ[tI][1]][0]+'.</b> '+TQ[tI][2];tiers()});
+  tiers();
+
+  /* 2 scope sorter */
+  const SC=[
+    ['IAM user, role, policy','G','IAM là global: một role dùng được ở mọi Region. Control plane của nó nằm ở us-east-1.'],
+    ['Route 53 hosted zone','G','DNS là dịch vụ global, phục vụ từ các edge location.'],
+    ['CloudFront distribution','G','Global; chứng chỉ cho nó phải nằm ở us-east-1.'],
+    ['AWS Organizations / SCP','G','Một organization bao trùm mọi Region.'],
+    ['S3 bucket','R','Tên bucket là duy nhất toàn cầu, nhưng mỗi bucket và dữ liệu của nó nằm trong một Region (trên ≥ 3 AZ).'],
+    ['VPC','R','Một VPC trải trên mọi AZ trong Region của nó.'],
+    ['Application Load Balancer','R','Phạm vi Region, có node ở mỗi AZ bạn bật.'],
+    ['DynamoDB table','R','Phạm vi Region và được nhân bản trên các AZ. Global tables thêm các Region khác.'],
+    ['Lambda function','R','Tự động chạy ở bất kỳ AZ nào trong Region của nó.'],
+    ['AMI','R','Phạm vi Region. Copy sang Region khác để launch ở đó.'],
+    ['EBS snapshot','R','Phạm vi Region (ngầm lưu trong S3). Khôi phục vào bất kỳ AZ nào trong Region.'],
+    ['KMS key','R','Phạm vi Region. Có Multi-Region key cho mã hóa xuyên Region.'],
+    ['Subnet','Z','Một subnet nằm trong đúng một AZ.'],
+    ['EC2 instance','Z','Chạy trong một AZ. Dùng Auto Scaling group trải nhiều AZ để đạt HA.'],
+    ['EBS volume','Z','Chỉ gắn được vào instance trong cùng AZ.'],
+    ['RDS DB instance (Single-AZ)','Z','Một AZ. Multi-AZ thêm một standby ở AZ khác.']
+  ];
+  const placed={G:[],R:[],Z:[]};let last=-1;
+  $('#scQ').innerHTML=SC.map((s,i)=>`<button type="button" class="chip" data-i="${i}">${s[0]}</button>`).join('');
+  function scopes(){['G','R','Z'].forEach(k=>{$('#sc'+k).innerHTML=placed[k].map(i=>`<li class="${i===last?'new':''}">${SC[i][0]}</li>`).join('')})}
+  $('#scQ').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i,k=SC[i][1];
+    if(!placed[k].includes(i))placed[k].push(i);last=i;b.setAttribute('aria-pressed','true');
+    $('#scSay').innerHTML='<b>'+{G:'Global',R:'Regional',Z:'Zonal'}[k]+'.</b> '+SC[i][2];scopes()});
+  scopes();
+
+  /* 3 shared responsibility */
+  const LAY=['Data center vật lý & phần cứng','Ảo hóa / host OS','Bản vá guest operating system','Bản vá runtime / database engine','Cấu hình mạng (security group)','Code ứng dụng','Lựa chọn mã hóa dữ liệu & khóa','Quyền IAM truy cập tài nguyên','Sao lưu'];
+  const SR={
+    'EC2':['aws','aws','you','you','you','you','you','you','you'],
+    'RDS':['aws','aws','aws','aws','you','na','you','you','aws'],
+    'Lambda':['aws','aws','aws','aws','you','you','you','you','na'],
+    'S3':['aws','aws','aws','aws','na','na','you','you','aws']
+  };
+  const SRN={
+    'EC2':['','','Bạn tự vá OS (Systems Manager Patch Manager hỗ trợ).','Bạn tự cài và vá phần mềm của mình.','Security group và NACL là việc của bạn.','','Mã hóa EBS là quyết định của bạn.','IAM role và key pair.','Snapshot hoặc AWS Backup: bạn tự thiết lập.'],
+    'RDS':['','','AWS vá OS.','AWS vá engine trong khung giờ bảo trì bạn chọn.','Bạn chỉ mở cổng cho tầng ứng dụng.','Không có server nào để đặt code lên.','Bạn chọn mã hóa lúc tạo (KMS).','DB user và IAM auth là của bạn.','AWS tự động sao lưu; bạn đặt thời gian lưu giữ.'],
+    'Lambda':['','','Không có OS để bạn quản.','AWS vá các managed runtime.','Chỉ khi bạn gắn function vào VPC.','Code của function và các dependency.','Mã hóa biến môi trường, dữ liệu bạn ghi ra.','Execution role và resource policy.','Không có gì để sao lưu ngoài code và các kho dữ liệu.'],
+    'S3':['','','','','Không có security group; dùng bucket policy và VPC endpoint.','','SSE-S3 bật mặc định; SSE-KMS hoặc client-side do bạn chọn.','Bucket policy, Block Public Access, ACL.','AWS lưu dữ liệu bền vững; versioning và replication do bạn chọn.']
+  };
+  let svc='EC2';
+  function sr(){
+    seg($('#srSvc'),Object.keys(SR),svc);
+    $('#srRows').innerHTML=LAY.map((l,i)=>{const w=SR[svc][i];return `<tr><td>${l}</td><td><span class="who ${w}">${w==='aws'?'AWS':w==='you'?'Bạn':'n/a'}</span></td><td class="hint">${SRN[svc][i]}</td></tr>`}).join('');
+    const n=SR[svc].filter(x=>x==='you').length;
+    $('#srSay').innerHTML=`<b>${svc}:</b> bạn chịu trách nhiệm ${n} / ${LAY.length} tầng. `+({EC2:'IaaS: kiểm soát nhiều nhất, việc cũng nhiều nhất.',RDS:'Managed: AWS chạy OS và engine; bạn vẫn sở hữu quyền truy cập, mạng và dữ liệu.',Lambda:'Serverless: bạn sở hữu code, quyền hạn và dữ liệu.',S3:'Lưu trữ managed hoàn toàn: việc của bạn là kiểm soát truy cập và chọn cách mã hóa.'})[svc];
+  }
+  onSeg($('#srSvc'),t=>{svc=t;sr()});sr();
+
+  /* 4 ARN decoder */
+  const ARNS=[
+    ['arn:aws:iam::123456789012:role/AppRole','IAM là global nên trường Region để trống.'],
+    ['arn:aws:s3:::my-report-bucket/2026/q4.csv','ARN của S3 bucket và object không có Region hay account: tên bucket là duy nhất toàn cầu.'],
+    ['arn:aws:ec2:eu-west-1:123456789012:instance/i-0abc123def4567890','Tài nguyên Regional: điền đủ mọi trường.'],
+    ['arn:aws:lambda:us-east-1:123456789012:function:resize:prod','Phần sau tên function là version hoặc alias (prod).'],
+    ['arn:aws:dynamodb:ap-south-1:123456789012:table/Orders','ARN của table; stream và index thêm /stream/… hoặc /index/….'],
+    ['arn:aws-cn:s3:::china-bucket','Partition aws-cn: các Region ở Trung Quốc tách biệt với partition tiêu chuẩn.']
+  ];
+  $('#arnPre').innerHTML=ARNS.map((a,i)=>`<button type="button" class="chip" data-i="${i}">${a[0].split(':')[2]}${a[0].includes('aws-cn')?' (Trung Quốc)':''}</button>`).join('');
+  function arn(note){
+    const v=$('#arnIn').value.trim(),p=v.split(':');
+    const K=['arn','partition','service','region','account','resource'];
+    if(p.length<6||p[0]!=='arn'){$('#arnParts').innerHTML='';$('#arnSay').innerHTML='<b>Không phải ARN.</b> ARN cần ít nhất 6 phần ngăn cách bằng dấu hai chấm và bắt đầu bằng <code>arn</code>.';return}
+    const parts=p.slice(0,5).concat([p.slice(5).join(':')]);
+    $('#arnParts').innerHTML=parts.map((x,i)=>`<div><span class="k">${K[i]}</span><span class="v ${x?'':'empty'}">${x?esc(x):'(trống)'}</span></div>`).join('');
+    const bad=!['aws','aws-cn','aws-us-gov'].includes(parts[1]);
+    $('#arnSay').innerHTML=(bad?'<b>Partition không hợp lệ.</b> ':'')+(note||(parts[3]?'Tài nguyên Regional ở '+esc(parts[3])+'.':'Không có Region: dịch vụ global hoặc tài nguyên S3.'));
+  }
+  $('#arnPre').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const a=ARNS[+b.dataset.i];$('#arnIn').value=a[0];
+    $('#arnPre').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));arn(a[1])});
+  $('#arnIn').addEventListener('input',()=>{$('#arnPre').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));arn()});
+  $('#arnIn').value=ARNS[0][0];arn(ARNS[0][1]);
+
+  /* 6 pillars */
+  const WA=[
+    ['Định nghĩa hạ tầng bằng CloudFormation và triển khai các thay đổi nhỏ, có thể hoàn tác.','Operational excellence'],
+    ['Cấp đặc quyền tối thiểu và bật CloudTrail ở mọi tài khoản.','Security'],
+    ['Trải instance trên ba AZ với cơ chế tự động thay thế.','Reliability'],
+    ['Dùng DynamoDB với DAX thay vì tinh chỉnh một database tự quản.','Performance efficiency'],
+    ['Tắt môi trường dev vào ban đêm và mua Savings Plans cho phần tải nền.','Cost optimization'],
+    ['Chuyển sang Graviton và xóa dữ liệu không ai cần.','Sustainability'],
+    ['Thường xuyên kiểm thử failover bằng game day.','Reliability'],
+    ['Làm post-incident review và cập nhật runbook.','Operational excellence']
+  ];
+  $('#waQ').innerHTML=WA.map((w,i)=>`<button type="button" class="chip" data-i="${i}">${w[0]}</button>`).join('');
+  $('#waQ').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const w=WA[+b.dataset.i];
+    $('#waQ').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#waSay').innerHTML='<b>'+w[1]+'.</b>'});
+
+  /* game data */
+  const SVC=['Nhiều AZ','Nhiều Region','Local Zone','Wavelength Zone','AWS Outposts','Edge location / CloudFront','AZ ID','Dịch vụ global','Dịch vụ Regional','Copy AMI','Trách nhiệm của khách hàng','Trách nhiệm của AWS','IAM role','Service Quotas','AWS Organizations SCP','CloudFormation StackSets'];
+  const G=[
+    ['Một ứng dụng phải tiếp tục chạy nếu một data center mất điện.','Nhiều AZ','AZ là ranh giới lỗi ở mức data center.'],
+    ['Doanh nghiệp cần ứng dụng sống sót khi cả một Region ngừng hoạt động.','Nhiều Region','Chỉ một Region thứ hai mới bảo vệ được khi Region hỏng.'],
+    ['Game server cần độ trễ một chữ số ms ở một thành phố xa mọi Region.','Local Zone','Phần mở rộng của Region tới khu vực đô thị.'],
+    ['Một ứng dụng AR cho điện thoại 5G cần độ trễ thấp nhất có thể.','Wavelength Zone','Compute nằm trong mạng của nhà mạng.'],
+    ['Một nhà máy phải xử lý dữ liệu tại chỗ bằng API của AWS do quy định lưu trú dữ liệu.','AWS Outposts','Hạ tầng AWS đặt tại chỗ.'],
+    ['Cache hình ảnh cho người dùng trên khắp thế giới.','Edge location / CloudFront','Các PoP ở edge phục vụ nội dung đã cache.'],
+    ['Hai tài khoản phải đặt subnet trong cùng một AZ vật lý.','AZ ID','Tên AZ khác nhau theo tài khoản; AZ ID thì không.'],
+    ['Một IAM role tạo một lần phải dùng được ở mọi Region.','Dịch vụ global','IAM là global.'],
+    ['Một DynamoDB table tự động được nhân bản trên các AZ.','Dịch vụ Regional','Dịch vụ Regional tự trải trên các AZ cho bạn.'],
+    ['Launch cùng một server image ở Region khác để làm DR.','Copy AMI','AMI có phạm vi Region.'],
+    ['Vá guest OS trên các EC2 instance.','Trách nhiệm của khách hàng','IaaS: OS là của bạn.'],
+    ['Vá database engine trên RDS.','Trách nhiệm của AWS','Dịch vụ managed: AWS vá engine.'],
+    ['Một app trên EC2 cần gọi S3 mà không lưu key.','IAM role','Instance profile cấp thông tin xác thực tạm thời.'],
+    ['Launch thêm instance bị lỗi vượt giới hạn.','Service Quotas','Yêu cầu tăng quota.'],
+    ['Không tài khoản nào trong Dev OU được rời eu-west-1, kể cả admin.','AWS Organizations SCP','SCP đặt trần quyền cho cả OU.'],
+    ['Triển khai cùng một stack nền tảng tới 40 tài khoản và 3 Region.','CloudFormation StackSets','IaC đa tài khoản, đa Region.']
+  ];
+
+  /* quiz */
+  const Q=[
+    {q:'Một công ty cần ứng dụng web luôn sẵn sàng khi một data center hỏng, với chi phí thấp nhất. Solutions architect nên đề xuất gì?',o:['Triển khai instance trong Auto Scaling group trải trên nhiều Availability Zone','Triển khai ở hai Region','Dùng instance lớn hơn trong một AZ','Dùng AWS Outposts'],c:0,e:'Multi-AZ xử lý được sự cố data center; multi-Region dành cho sự cố Region và tốn kém hơn.'},
+    {q:'Quy định yêu cầu dữ liệu khách hàng phải ở lại trong một quốc gia. Yếu tố chính khi chọn Region là gì?',o:['Tuân thủ và lưu trú dữ liệu','Giá thấp nhất','Số lượng AZ','Danh mục dịch vụ lớn nhất'],c:0,e:'Yêu cầu pháp lý được ưu tiên hơn độ trễ và giá.'},
+    {q:'Một công ty muốn đặt tài nguyên trong cùng một Availability Zone vật lý ở hai tài khoản AWS.',o:['Dùng AZ ID như use1-az2','Dùng tên AZ us-east-1a ở cả hai tài khoản','Dùng cùng CIDR cho subnet','Dùng placement group'],c:0,e:'Tên AZ được ánh xạ khác nhau theo tài khoản; AZ ID thì nhất quán.'},
+    {q:'Một ứng dụng phục vụ người dùng ở một khu đô thị lớn cần độ trễ một chữ số mili-giây, nhưng Region gần nhất ở rất xa.',o:['AWS Local Zones','AWS Wavelength','Chỉ dùng CloudFront','Một VPC thứ hai'],c:0,e:'Local Zones mở rộng Region tới gần các trung tâm dân cư.'},
+    {q:'Một công ty truyền thông phải chạy compute bên trong mạng 5G cho xe kết nối.',o:['AWS Wavelength Zones','AWS Local Zones','AWS Outposts','Edge locations'],c:0,e:'Wavelength nhúng compute vào mạng 5G của nhà mạng viễn thông.'},
+    {q:'Một bệnh viện cần dịch vụ AWS tại chỗ cho dữ liệu không được rời khỏi data center của họ, với cùng API và công cụ như trên cloud.',o:['AWS Outposts','AWS Snowball Edge cho mọi yêu cầu','VPN tới Region gần nhất','Local Zones'],c:0,e:'Outposts mang hạ tầng AWS về tại chỗ.'},
+    {q:'Một EBS volume ở us-east-1a phải được gắn vào một instance ở us-east-1b.',o:['Tạo snapshot và khôi phục volume ở us-east-1b','Detach rồi attach trực tiếp','Bật Multi-Attach','Copy AMI'],c:0,e:'EBS volume có phạm vi zonal; snapshot có phạm vi Region.'},
+    {q:'Một công ty phải có khả năng launch EC2 instance của mình ở Region thứ hai trong lúc xảy ra thảm họa.',o:['Copy AMI và snapshot sang Region thứ hai','Chia sẻ AMI với tài khoản khác','Dùng cùng AMI ID ở Region kia','Bật Multi-AZ'],c:0,e:'AMI có phạm vi Region; hãy copy chúng.'},
+    {q:'Theo mô hình trách nhiệm chung, việc nào là của khách hàng đối với Amazon EC2?',o:['Vá guest operating system','Thay đĩa hỏng','Bảo mật hypervisor','Kiểm soát ra vào vật lý'],c:0,e:'Với IaaS, OS và mọi thứ phía trên đều là của bạn.'},
+    {q:'Theo mô hình trách nhiệm chung, ai vá database engine của một Amazon RDS instance?',o:['AWS, trong khung giờ bảo trì','Khách hàng, bằng cách đăng nhập vào host','Không ai, engine không bao giờ được vá','DBA của khách hàng qua SSH'],c:0,e:'RDS là managed; AWS vá cả OS và engine.'},
+    {q:'Việc nào luôn là trách nhiệm của khách hàng, bất kể dịch vụ nào?',o:['Quản lý quyền IAM và phân loại dữ liệu của mình','Bảo trì phần cứng','An ninh data center','Vá hypervisor'],c:0,e:'Quyền truy cập và dữ liệu luôn là của bạn.'},
+    {q:'Một ứng dụng trên EC2 cần đọc từ DynamoDB. Cách AN TOÀN NHẤT để cấp thông tin xác thực cho nó là gì?',o:['Gắn IAM role qua instance profile','Lưu access key trong AMI','Đặt access key vào biến môi trường trong user data','Dùng key của root user'],c:0,e:'Role cấp thông tin xác thực tạm thời, tự động xoay vòng.'},
+    {q:'Nên làm gì với root user của một tài khoản AWS mới?',o:['Bật MFA, xóa mọi access key và chỉ dùng cho các việc chỉ root làm được','Dùng cho quản trị hằng ngày','Chia sẻ mật khẩu cho nhóm admin','Tạo access key cho tự động hóa'],c:0,e:'Cất kỹ nó; dùng IAM Identity Center hoặc danh tính IAM cho công việc hằng ngày.'},
+    {q:'ARN nào thuộc về một dịch vụ global nên không có Region?',o:['arn:aws:iam::123456789012:role/Admin','arn:aws:ec2:us-east-1:123456789012:instance/i-1','arn:aws:lambda:eu-west-1:123456789012:function:f','arn:aws:sqs:us-west-2:123456789012:q'],c:0,e:'IAM là global nên trường Region để trống.'},
+    {q:'Một công ty muốn triển khai cùng một baseline bảo mật tới mọi tài khoản và Region trong organization chỉ bằng một template.',o:['CloudFormation StackSets','Tạo tay một CloudFormation stack ở từng tài khoản','Chỉ dùng AWS Config','Script CloudShell'],c:0,e:'StackSets triển khai xuyên nhiều tài khoản và Region.'},
+    {q:'Các developer liên tục nhận lỗi báo đã đạt số instance chạy tối đa.',o:['Yêu cầu tăng trong Service Quotas','Chuyển sang Region khác vĩnh viễn','Dùng instance lớn hơn','Bật detailed monitoring'],c:0,e:'Quota tính theo tài khoản, theo Region và có thể được nâng lên.'},
+    {q:'Một công ty muốn một hóa đơn duy nhất cho 25 tài khoản và dùng chung chiết khấu theo khối lượng.',o:['AWS Organizations với consolidated billing','Các phương thức thanh toán riêng lẻ','Chỉ dùng Cost Explorer','Trusted Advisor'],c:0,e:'Consolidated billing gộp mức sử dụng lại.'},
+    {q:'Đội bảo mật phải ngăn mọi tài khoản trong Sandbox OU dùng các Region ngoài EU, kể cả với administrator.',o:['Một service control policy trên Sandbox OU','IAM policy trong từng tài khoản','AWS Config rule','Permission boundary trên root user'],c:0,e:'SCP đặt quyền tối đa cho mọi principal trong các tài khoản thành viên.'},
+    {q:'Chứng chỉ ACM cho một CloudFront distribution phải được yêu cầu ở Region nào?',o:['us-east-1 (N. Virginia)','Region của origin','Bất kỳ Region nào','eu-west-1'],c:0,e:'CloudFront dùng chứng chỉ từ us-east-1.'},
+    {q:'Trụ cột Well-Architected nào tập trung vào việc phục hồi sau sự cố và mở rộng để đáp ứng nhu cầu?',o:['Reliability','Performance efficiency','Operational excellence','Sustainability'],c:0,e:'Reliability: tự phục hồi, mở rộng theo chiều ngang, kiểm thử việc phục hồi.'}
+  ];
+
+  const C=[
+    ['Sống sót khi data center hỏng','Nhiều AZ'],['Sống sót khi Region hỏng','Nhiều Region'],['Dữ liệu phải ở lại trong một quốc gia','Chọn Region đó (ưu tiên lưu trú dữ liệu)'],['Cùng một AZ vật lý giữa các tài khoản','AZ ID'],['Độ trễ thấp ở đô thị','Local Zones'],['Mobile edge 5G','Wavelength'],['AWS tại chỗ','Outposts'],['Cache toàn cầu','CloudFront edge locations'],
+    ['IAM, Route 53, CloudFront, Organizations','Global'],['S3, VPC, ELB, DynamoDB, Lambda, AMI, snapshot, KMS','Regional'],['Subnet, EC2 instance, EBS volume','Zonal'],['Chuyển EBS sang AZ khác','Snapshot → khôi phục'],['Launch ở Region khác','Copy AMI'],['Chứng chỉ CloudFront','ACM ở us-east-1'],
+    ['Vá guest OS của EC2','Khách hàng'],['Vá engine của RDS','AWS'],['Dữ liệu, IAM, lựa chọn mã hóa','Luôn là khách hàng'],['Vật lý, phần cứng, hypervisor','Luôn là AWS'],
+    ['Thông tin xác thực cho app trên EC2','IAM role (instance profile)'],['Con người dùng CLI','IAM Identity Center (SSO)'],['Root user','MFA, không có key, chỉ việc dành riêng cho root'],['Hạ tầng lặp lại được','CloudFormation'],['Nhiều tài khoản và Region','StackSets'],['Có shell mà không cần cài gì','CloudShell'],
+    ['Chạm giới hạn','Service Quotas'],['Một hóa đơn, chia sẻ chiết khấu','Consolidated billing'],['Đặt trần quyền cho một OU','SCP'],['Landing zone nhiều tài khoản','Control Tower'],['Rà soát theo best practice','Well-Architected Tool']
+  ];
+
+
+  /* game */
+  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=Math.ceil(G.length*0.8)?'Rất tốt. Bạn đã ánh xạ được từng tình huống tới đúng dịch vụ.':'Hãy xem lại các bài học cho những câu bạn làm sai, rồi chơi lại.'}</p><div class="dots">${gr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="gR">Chơi lại</button></div>`;
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
+    game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Tiếp →</button></div>`;
+      $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* quiz */
+  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Bạn đã sẵn sàng cho đề thi ở module này.':pct>=65?'Gần đạt. Hãy nhắm 75–80%. Làm lại các câu sai.':'Hãy xem lại các bài học rồi làm lại.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Làm lại bài thi</button></div>`;
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+    const s0=Q[qi],n=s0.o.length,rot=(qi*3)%n,s={q:s0.q,e:s0.e,o:s0.o.map((_,j)=>s0.o[(j+rot)%n]),c:(s0.c-rot+n)%n};
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* cheat */
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+</body></html>

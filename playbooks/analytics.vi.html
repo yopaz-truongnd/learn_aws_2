@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAA Analytics Playbook (Tiếng Việt)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+
+/* Layout: sticky lesson rail across the top, one lesson at a time in a reading column; interactive consoles inside lessons. Same system as the other SAA playbooks. */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#121A2E; --muted:#58627A; --line:#D9DFEA;
+  --accent:#2446C6; --accent-soft:#E5EAFB; --amber:#A86400; --amber-soft:#FBF0DC;
+  --allow:#17734A; --allow-soft:#E1F2E9; --deny:#B42318; --deny-soft:#FBE6E3;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C111E; --surface:#141B2C; --ink:#E6EAF3; --muted:#97A1B7; --line:#26304A;
+  --accent:#8299FF; --accent-soft:#1C2647; --amber:#F0B44C; --amber-soft:#33260F;
+  --allow:#4CC38A; --allow-soft:#10301F; --deny:#FF7B6F; --deny-soft:#3B1714; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 6px;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand h1 span{color:var(--accent)}
+.brand .meta{font-size:.8rem;color:var(--muted)}
+.rail{overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;width:max-content}
+.rail button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.rail button .n{font-family:var(--f-mono);font-size:.75rem}
+.rail button.seen .n::after{content:" ✓";color:var(--allow)}
+.rail button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+main{padding-block:28px 64px}
+section.lesson{display:grid;gap:22px}
+section.lesson>*{min-width:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lesson h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:10px}
+h3{font-size:1.2rem;font-weight:700}
+.hint{font-size:.85rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;min-width:0}
+.box>*{min-width:0}
+.remember{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.remember b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c h3{font-size:1.05rem}
+.c p,.c li{font-size:.9rem}
+.c ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.c .kw{font-size:.82rem;color:var(--accent);font-weight:500}
+.tag{font-size:.72rem;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--allow-soft);color:var(--allow)}
+.tag.amb{background:var(--amber-soft);color:var(--amber)}
+.tag.warn{background:var(--deny-soft);color:var(--deny)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td.y{color:var(--allow);font-weight:600} td.n{color:var(--deny);font-weight:600} td.m{color:var(--amber);font-weight:600}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tg .t{font-size:.88rem;font-weight:500}
+.say{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.say b{font-family:var(--f-display);font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.86rem;text-align:left}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sliders label{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.85rem;font-weight:500}
+.sliders label span{display:flex;justify-content:space-between;gap:8px}
+.sliders label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.sliders input{accent-color:var(--accent);width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.stat .v{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.work{font-family:var(--f-mono);font-size:.84rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:grid;gap:2px;overflow-x:auto}
+
+/* game + quiz */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scenario{font-size:1.08rem;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.svc button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:.86rem;font-weight:500;text-align:left}
+.svc button:hover:not(:disabled){border-color:var(--accent)}
+.svc button.right{border-color:var(--allow);background:var(--allow-soft)}
+.svc button.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.svc button:disabled{cursor:default}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.feedback{padding:12px 14px;border-radius:8px;font-size:.95rem}
+.feedback.good{background:var(--allow-soft)}
+.feedback.bad{background:var(--deny-soft)}
+.feedback b{display:block;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.95rem;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--allow);background:var(--allow-soft)}
+.opt.wrong{border-color:var(--deny);background:var(--deny-soft)}
+.opt:disabled{cursor:default}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--allow)} .dots i.b{background:var(--deny)} .dots i.c{outline:2px solid var(--accent);outline-offset:1px}
+.cheat{display:grid;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.cheat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat div:last-child{border-bottom:0}
+.cheat div span:first-child{color:var(--muted)}
+.cheat div span:last-child{font-weight:600}
+@media (max-width:520px){.cheat div{grid-template-columns:1fr;gap:2px}}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.btn{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;position:relative}
+.stage{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;display:grid;gap:6px;align-content:start;position:relative}
+.stage:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+.stage .sl{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stage b{font-family:var(--f-display);font-size:1rem;line-height:1.25}
+.stage span{font-size:.8rem;color:var(--muted)}
+@media (max-width:720px){.pipe{grid-template-columns:1fr;gap:18px}.stage:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}}
+
+.limit{font-size:.85rem;font-weight:600;padding:8px 12px;border-radius:8px;background:var(--amber-soft);color:var(--amber)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:.88rem}
+.bar .track{height:16px;border-radius:4px;background:var(--bg);overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:4px;min-width:2px;transition:width .25s}
+.bar.now .fill{background:var(--allow)}
+.bar.now span:first-child{font-weight:600}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 84px}.bar .track{grid-column:1/-1;grid-row:2}}
+.s3path{font-family:var(--f-mono);font-size:.84rem;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);overflow-x:auto;white-space:pre}
+.s3path em{font-style:normal;color:var(--accent);font-weight:500}
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Analytics <span>Playbook</span></h1>
+      <div class="meta"><a href="./" style="color:var(--accent);font-weight:600;text-decoration:none;margin-right:6px">← Tất cả playbook</a> · <a href="analytics.html" style="color:var(--accent);text-decoration:none;margin-right:6px">🇬🇧 English</a> · SAA-C03 · Kinesis, MSK, Glue, Athena, Lake Formation, EMR, QuickSight</div>
+    </div>
+    <nav class="rail" aria-label="Bài học"><ol id="rail"></ol></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 PIPELINE -->
+<section class="lesson" data-id="pipeline" data-name="Pipeline">
+  <div class="eyebrow">Bài 1 · 8 phút</div>
+  <h2>Mọi câu hỏi về analytics là một pipeline gồm năm giai đoạn</h2>
+  <p class="lede">Dữ liệu đi vào, được lưu, được xử lý, được truy vấn, được hiển thị. Hãy tìm xem câu hỏi nói về giai đoạn nào, và danh sách đáp án thu lại còn hai hoặc ba dịch vụ.</p>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Giai đoạn</th><th>Dịch vụ</th></tr></thead>
+    <tbody>
+      <tr><td>Ingest (thu nạp)</td><td>Kinesis Data Streams, Data Firehose, MSK (Kafka), IoT Core, DMS, DataSync</td></tr>
+      <tr><td>Store (lưu trữ)</td><td>S3 (data lake), Redshift, OpenSearch, DynamoDB, Timestream</td></tr>
+      <tr><td>Process (xử lý)</td><td>Glue ETL, EMR, Managed Service for Apache Flink, Lambda</td></tr>
+      <tr><td>Analyze (phân tích)</td><td>Athena, Redshift (+ Spectrum), OpenSearch, EMR</td></tr>
+      <tr><td>Visualize (trực quan hóa)</td><td>QuickSight, OpenSearch Dashboards</td></tr>
+      <tr><td>Govern (bao quanh tất cả)</td><td>Glue Data Catalog, Lake Formation</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Dựng một pipeline</h3>
+  <div class="chips" id="pPicks"></div>
+  <div class="pipe" id="pipe"></div>
+  <p class="say" id="pSay"></p>
+
+  <div class="grid2">
+    <div class="box prose"><h3>Real time</h3><p>Mili-giây tới vài giây. Kinesis Data Streams, MSK, Managed Flink, Lambda. Từ khóa: "real-time", "ngay lập tức", "dưới một giây".</p></div>
+    <div class="box prose"><h3>Near real time và batch</h3><p>Firehose đệm vài giây tới vài phút. Glue, EMR, Redshift cho các batch theo lịch. Từ khóa: "trong vòng vài phút", "hằng đêm", "hằng giờ".</p></div>
+  </div>
+</section>
+
+<!-- 2 STREAMING -->
+<section class="lesson" data-id="stream" data-name="Kinesis & MSK">
+  <div class="eyebrow">Bài 2 · 15 phút · thi rất nhiều</div>
+  <h2>Streaming: Kinesis và Kafka</h2>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Kinesis Data Streams</th><th>Data Firehose</th><th>SQS</th></tr></thead>
+    <tbody>
+      <tr><td>Là gì</td><td>Stream có thứ tự, phát lại được</td><td>Ống giao dữ liệu tới một đích</td><td>Hàng đợi các tác vụ</td></tr>
+      <tr><td>Độ trễ</td><td>Real time (~200 ms)</td><td>Near real time (đệm theo kích thước hoặc thời gian)</td><td>Real time</td></tr>
+      <tr><td>Lưu dữ liệu</td><td class="y">Mặc định 24 giờ, tối đa 365 ngày</td><td class="n">Không, chỉ giao</td><td>Tới 14 ngày, cho tới khi bị xóa</td></tr>
+      <tr><td>Replay</td><td class="y">Có</td><td class="n">Không</td><td class="n">Không, message đã tiêu thụ bị xóa</td></tr>
+      <tr><td>Consumer</td><td>Nhiều ứng dụng đọc cùng dữ liệu</td><td>Một đích mỗi stream</td><td>Worker chia nhau các message</td></tr>
+      <tr><td>Thứ tự</td><td>Theo shard (partition key)</td><td>—</td><td>Chỉ FIFO queue</td></tr>
+      <tr><td>Bạn quản lý</td><td>Shard (hoặc chế độ on-demand), code consumer</td><td>Không gì cả, quản lý hoàn toàn</td><td>Không gì cả</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Công cụ tính shard (chế độ provisioned)</h3>
+  <div class="box">
+    <div class="sliders">
+      <label for="kRec"><span>Số record mỗi giây <b id="kRecV"></b></span><input type="range" id="kRec" min="100" max="20000" step="100" value="3000"></label>
+      <label for="kSize"><span>Kích thước record trung bình <b id="kSizeV"></b></span><input type="range" id="kSize" min="1" max="100" value="2"></label>
+      <label for="kCon"><span>Số ứng dụng consumer <b id="kConV"></b></span><input type="range" id="kCon" min="1" max="6" value="3"></label>
+    </div>
+    <div class="tg"><span class="t">Loại consumer</span><div class="seg" id="kFan"></div></div>
+    <div class="stats"><div class="stat"><div class="v" id="kIn"></div><div class="k">Throughput ghi</div></div><div class="stat"><div class="v" id="kOut"></div><div class="k">Tổng throughput đọc</div></div><div class="stat"><div class="v" id="kShards"></div><div class="k">Số shard cần</div></div></div>
+    <p class="limit" id="kWhy"></p>
+    <p class="hint">Mỗi shard: ghi 1 MB/s hoặc 1.000 record/s; đọc 2 MB/s chia sẻ giữa mọi consumer tiêu chuẩn, hoặc 2 MB/s cho <b>mỗi</b> consumer enhanced fan-out. Chế độ on-demand tự định cỡ shard cho bạn.</p>
+  </div>
+
+  <div class="cards">
+    <div class="c"><header><h3>Partition key</h3><span class="tag">thứ tự</span></header><p>Cùng key → cùng shard → theo thứ tự. Một key quá bận = <b>hot shard</b> và bị throttle (<code>ProvisionedThroughputExceeded</code>). Cách sửa: key có cardinality cao, hoặc tách shard.</p></div>
+    <div class="c"><header><h3>Consumer</h3><span class="tag">đọc</span></header><ul><li>Lambda (event source mapping)</li><li>Ứng dụng Kinesis Client Library trên EC2/ECS</li><li>Managed Flink, Firehose</li><li><b>Enhanced fan-out</b>: 2 MB/s riêng cho mỗi consumer, mô hình push, độ trễ thấp hơn</li></ul></div>
+    <div class="c"><header><h3>Chế độ capacity</h3><span class="tag">giá</span></header><p><b>Provisioned</b>: bạn chọn shard, trả theo shard-giờ. <b>On-demand</b>: tự scale theo traffic, trả theo GB. Traffic không rõ → on-demand.</p></div>
+  </div>
+
+  <h3>Chi tiết về Data Firehose</h3>
+  <div class="cards">
+    <div class="c"><h3>Nguồn</h3><p>PUT trực tiếp từ ứng dụng hoặc agent, Kinesis Data Streams, MSK, CloudWatch Logs, AWS IoT, EventBridge.</p></div>
+    <div class="c"><h3>Đích</h3><p>S3, Redshift (qua S3 + <code>COPY</code>), OpenSearch, Splunk, HTTP endpoint và đối tác (Datadog, Snowflake…), bảng Apache Iceberg.</p></div>
+    <div class="c"><h3>Biến đổi trên đường đi</h3><ul><li>Lambda để làm sạch hoặc bổ sung record</li><li><b>Chuyển JSON sang Parquet hoặc ORC</b> (dùng schema của bảng Glue)</li><li>Nén (gzip, Snappy)</li><li>Dynamic partitioning trong S3</li><li>Record lỗi được sao lưu vào S3</li></ul></div>
+  </div>
+
+  <h3>Phần còn lại của họ dịch vụ</h3>
+  <div class="cards">
+    <div class="c"><header><h3>Managed Service for Apache Flink</h3><span class="tag">xử lý</span></header><p>Xử lý real-time trên stream từ Kinesis hoặc MSK: window, aggregation, phát hiện bất thường, bằng SQL, Java hoặc Python. Trước đây gọi là Kinesis Data Analytics.</p></div>
+    <div class="c"><header><h3>Amazon MSK</h3><span class="tag">Kafka</span></header><p>Apache Kafka được quản lý (và MSK Serverless). Chọn nó khi ứng dụng đã dùng <b>Kafka API</b>, hoặc cần message rất lớn và lưu giữ lâu. MSK Connect chạy các Kafka connector.</p></div>
+    <div class="c"><header><h3>Kinesis Video Streams</h3><span class="tag">video</span></header><p>Thu nạp video từ camera và thiết bị, lưu trữ, rồi đưa cho Rekognition hoặc ứng dụng ML.</p></div>
+  </div>
+</section>
+
+<!-- 3 DATA LAKE -->
+<section class="lesson" data-id="lake" data-name="Data lake & Athena">
+  <div class="eyebrow">Bài 3 · 15 phút</div>
+  <h2>Data lake trên S3: Glue, Lake Formation, Athena</h2>
+  <p class="lede">Đặt dữ liệu thô vào S3, mô tả nó trong một catalog, rồi truy vấn bằng SQL mà không phải nạp nó đi đâu.</p>
+
+  <div class="cards">
+    <div class="c"><header><h3>Glue Data Catalog</h3><span class="tag">metadata</span></header><p>Một danh sách trung tâm các bảng, cột, định dạng và partition cho dữ liệu trong S3 (và database). Được Athena, Redshift Spectrum, EMR và Lake Formation dùng.</p></div>
+    <div class="c"><header><h3>Glue crawler</h3><span class="tag">khám phá</span></header><p>Quét S3 hoặc database, suy ra schema và partition, tạo hoặc cập nhật bảng trong catalog. Chạy theo lịch.</p></div>
+    <div class="c"><header><h3>Glue ETL job</h3><span class="tag ok">Spark serverless</span></header><ul><li>Biến đổi và chuyển định dạng (CSV → Parquet), join, làm sạch</li><li><b>Job bookmark</b>: mỗi lần chạy chỉ xử lý dữ liệu mới</li><li>Glue Studio (trực quan), streaming ETL, workflow và trigger</li></ul></div>
+    <div class="c"><header><h3>Glue DataBrew</h3><span class="tag">không cần code</span></header><p>Chuẩn bị dữ liệu trực quan với hơn 250 phép biến đổi dựng sẵn, cho analyst không viết code.</p></div>
+    <div class="c"><header><h3>Lake Formation</h3><span class="tag amb">quản trị</span></header><p>Dựng và bảo mật data lake trên nền Glue Catalog. Phân quyền tập trung tới mức <b>cột, dòng và ô</b>, kiểm soát truy cập theo tag, chia sẻ xuyên tài khoản.</p><p class="kw">"truy cập chi tiết vào data lake" → Lake Formation</p></div>
+    <div class="c"><header><h3>Athena</h3><span class="tag ok">SQL serverless</span></header><ul><li>SQL chuẩn trực tiếp trên S3, không có server</li><li><b>Trả theo TB được quét</b></li><li>Federated query tới RDS, DynamoDB và nơi khác qua Lambda connector</li><li>Workgroup đặt giới hạn và kiểm soát chi phí cho từng đội</li><li>Kết quả lưu vào S3</li></ul></div>
+  </div>
+
+  <h3>Công cụ tính chi phí Athena</h3>
+  <div class="box">
+    <div class="sliders">
+      <label for="aTb"><span>Kích thước bảng <b id="aTbV"></b></span><input type="range" id="aTb" min="1" max="100" value="10"></label>
+      <label for="aQ"><span>Số truy vấn mỗi ngày <b id="aQV"></b></span><input type="range" id="aQ" min="1" max="100" value="20"></label>
+    </div>
+    <div class="tg"><span class="t">Định dạng file</span><div class="seg" id="aFmt"></div></div>
+    <div class="tg"><span class="t">Truy vấn đọc</span><div class="seg" id="aCol"></div></div>
+    <div class="tg"><span class="t">Partition theo tháng, truy vấn lọc một tháng</span><div class="seg" id="aPart"></div></div>
+    <div class="stats"><div class="stat"><div class="v" id="aScan"></div><div class="k">Được quét mỗi truy vấn</div></div><div class="stat"><div class="v" id="aMonth"></div><div class="k">Mỗi tháng</div></div><div class="stat"><div class="v" id="aSave"></div><div class="k">Tiết kiệm so với CSV thuần</div></div></div>
+    <p class="hint">Khoảng $5 mỗi TB được quét. Mức tiết kiệm của nén và cột là giá trị điển hình; dữ liệu thật sẽ khác. Định dạng cột chỉ đọc các cột bạn chọn. CSV luôn đọc cả dòng.</p>
+  </div>
+
+  <h3>Partitioning trong S3</h3>
+  <div class="s3path">s3://sales-lake/orders/<em>year=2026/month=10/day=28</em>/part-0001.parquet</div>
+  <p class="prose">Một truy vấn với <code>WHERE year=2026 AND month=10</code> chỉ đọc đúng thư mục đó. Partition theo các cột bạn lọc nhiều nhất, thường là ngày.</p>
+  <div class="remember"><b>Làm Athena rẻ hơn và nhanh hơn:</b> định dạng cột (Parquet/ORC) + nén + partitioning + file lớn hơn (tránh hàng triệu file nhỏ). Chuyển đổi bằng Glue job hoặc Athena CTAS.</div>
+</section>
+
+<!-- 4 PROCESS & BI -->
+<section class="lesson" data-id="process" data-name="EMR, BI & tìm kiếm">
+  <div class="eyebrow">Bài 4 · 12 phút</div>
+  <h2>Xử lý lớn, dashboard và tìm kiếm</h2>
+
+  <h3>EMR: Hadoop và Spark được quản lý</h3>
+  <div class="cards">
+    <div class="c"><h3>Chạy được gì</h3><p>Spark, Hadoop, Hive, Presto/Trino, HBase, Flink. Cho các batch job khổng lồ, pipeline ML, và những đội cần toàn quyền kiểm soát framework big data.</p></div>
+    <div class="c"><h3>Loại node</h3><ul><li><b>Primary</b>: điều phối cluster</li><li><b>Core</b>: chạy task và lưu dữ liệu HDFS</li><li><b>Task</b>: chỉ compute, không có dữ liệu. <b>Tốt nhất cho Spot</b></li></ul></div>
+    <div class="c"><h3>Chi phí và triển khai</h3><ul><li>Lưu dữ liệu trong S3 (EMRFS), nên cluster có thể <b>tạm thời (transient)</b>: khởi động, chạy, terminate</li><li>On-Demand hoặc RI cho primary/core, Spot cho task node</li><li><b>EMR Serverless</b> hoặc EMR on EKS: không có cluster để quản lý</li></ul></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Nhu cầu</th><th>Glue ETL</th><th>EMR</th></tr></thead>
+    <tbody>
+      <tr><td>Server</td><td>Serverless</td><td>Cluster (hoặc EMR Serverless)</td></tr>
+      <tr><td>Kiểm soát</td><td>Spark với tính năng của Glue</td><td>Framework bất kỳ, phiên bản, thư viện tùy chỉnh, tinh chỉnh</td></tr>
+      <tr><td>Đáp án tốt nhất khi</td><td>"ETL serverless", "ít công vận hành nhất", "tích hợp catalog"</td><td>"cluster Hadoop / Spark", "migrate Hadoop on-prem", "framework tùy chỉnh", "petabyte"</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>QuickSight: dashboard cho doanh nghiệp</h3>
+  <div class="cards">
+    <div class="c"><h3>Là gì</h3><p>Dịch vụ BI serverless. Kết nối với Athena, Redshift, RDS, S3, OpenSearch, ứng dụng SaaS. Reader trả phí theo phiên.</p></div>
+    <div class="c"><h3>SPICE</h3><p>Engine in-memory nhập dữ liệu để có dashboard tương tác nhanh.</p></div>
+    <div class="c"><h3>Tính năng thêm</h3><p>ML insight (bất thường, dự báo), hỏi bằng ngôn ngữ tự nhiên, <b>row-level security</b>, nhúng dashboard vào ứng dụng của bạn.</p></div>
+  </div>
+
+  <h3>OpenSearch Service</h3>
+  <div class="cards">
+    <div class="c"><h3>Tìm kiếm và log</h3><p>Tìm kiếm toàn văn (từ một phần, lỗi chính tả, xếp hạng) và phân tích log với OpenSearch Dashboards. Là phiên bản kế nhiệm của Elasticsearch trên AWS.</p></div>
+    <div class="c"><h3>Cấp dữ liệu cho nó</h3><p>Firehose, OpenSearch Ingestion, CloudWatch Logs subscription, DynamoDB stream qua Lambda. OpenSearch Serverless không có cluster để định cỡ.</p></div>
+    <div class="c"><h3>Mẫu phổ biến</h3><p>DynamoDB là kho chính; các thay đổi được stream vào OpenSearch để người dùng tìm theo bất kỳ trường nào.</p></div>
+  </div>
+
+  <div class="remember"><b>Engine SQL nào?</b> Ad-hoc trên S3, serverless → <b>Athena</b>. BI phức tạp thường xuyên trên dữ liệu đã nạp → <b>Redshift</b>. Người dùng Redshift cũng cần dữ liệu S3 → <b>Redshift Spectrum</b>. Spark/Hadoop tùy chỉnh → <b>EMR</b>.</div>
+</section>
+
+<!-- 5 GAME -->
+<section class="lesson" data-id="practice" data-name="Chọn dịch vụ">
+  <div class="eyebrow">Bài 5 · trò chơi</div>
+  <h2>Chọn dịch vụ analytics</h2>
+  <p class="lede">16 tình huống. Nhận ra giai đoạn và từ khóa.</p>
+  <div class="card" id="game"></div>
+</section>
+
+<!-- 6 QUIZ -->
+<section class="lesson" data-id="quiz" data-name="Đề thi thử">
+  <div class="eyebrow">Bài 6 · dạng đề thi</div>
+  <h2>Câu hỏi kiểu SAA về analytics</h2>
+  <p class="lede">20 câu theo phong cách đề thi thật.</p>
+  <div class="card" id="quizBox"></div>
+  <h3>Bảng tra nhanh: từ khóa → đáp án</h3>
+  <div class="cheat" id="cheat"></div>
+</section>
+
+<nav class="next" id="nextNav" aria-label="Điều hướng bài học"></nav>
+</main>
+
+<script>
+(function(){
+  const store={
+    get(k,d){try{const v=localStorage.getItem('anapb-vi:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('anapb-vi:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const seg=(el,opts,cur)=>{el.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('')};
+
+  /* tabs */
+  const lessons=[...document.querySelectorAll('section.lesson')];
+  const rail=$('#rail');let seen=store.get('seen',[]);
+  lessons.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" role="tab" data-id="${s.dataset.id}"><span class="n">${i+1}</span>${s.dataset.name}</button>`;rail.appendChild(li)});
+  function show(id,scroll){
+    const idx=Math.max(0,lessons.findIndex(s=>s.dataset.id===id));
+    lessons.forEach((s,i)=>s.hidden=i!==idx);
+    const cur=lessons[idx].dataset.id;
+    if(!seen.includes(cur)){seen.push(cur);store.set('seen',seen)}
+    rail.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.id===cur);b.classList.toggle('seen',seen.includes(b.dataset.id)&&b.dataset.id!==cur)});
+    const btn=rail.querySelector(`[data-id="${cur}"]`);btn&&btn.scrollIntoView({inline:'center',block:'nearest'});
+    const prev=lessons[idx-1],next=lessons[idx+1];
+    $('#nextNav').innerHTML=(prev?`<button class="btn" data-go="${prev.dataset.id}">← ${prev.dataset.name}</button>`:'<span></span>')+(next?`<button class="btn primary" data-go="${next.dataset.id}">Tiếp: ${next.dataset.name} →</button>`:'');
+    store.set('tab',cur);try{history.replaceState(null,'','#'+cur)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+  $('#nextNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,true)});
+  const h=(location.hash||'').slice(1);
+  show(lessons.some(s=>s.dataset.id===h)?h:store.get('tab','pipeline'));
+
+  /* 1 pipeline */
+  const ST=['Ingest','Store','Process','Analyze','Visualize'];
+  const PL=[
+    {n:'Dashboard clickstream thời gian thực',s:[['Kinesis Data Streams','Event có thứ tự, nhiều reader'],['S3 + OpenSearch','Archive thô + index tìm kiếm được'],['Managed Flink','Window và aggregate theo thời gian thực'],['OpenSearch','Truy vấn trực tiếp trên dữ liệu mới'],['OpenSearch Dashboards','Biểu đồ trực tiếp']],w:'Real time từ đầu đến cuối. Firehose sẽ thêm độ trễ do đệm.'},
+    {n:'Đưa log ứng dụng lên S3, truy vấn sau, không cần code',s:[['Data Firehose','Từ CloudWatch Logs, có đệm'],['S3 (Parquet)','Firehose chuyển đổi và partition'],['Glue crawler','Đưa các partition mới vào catalog'],['Athena','SQL ad-hoc, trả theo lượng quét'],['QuickSight','Dashboard trên Athena']],w:'Quản lý hoàn toàn và serverless. Firehose chuyển sang Parquet để Athena quét ít hơn.'},
+    {n:'File CSV hằng đêm vào một warehouse',s:[['S3 upload / DataSync','File đáp xuống một bucket thô'],['S3 raw zone','Nơi hạ cánh rẻ và bền'],['Glue ETL job','Làm sạch, chuyển đổi, bookmark cho file mới'],['Redshift','COPY vào bảng cho BI'],['QuickSight','Dashboard kinh doanh']],w:'Batch ETL kinh điển. Glue là serverless; Redshift cho truy vấn phức tạp thường xuyên.'},
+    {n:'Job Spark cỡ petabyte với thư viện tùy chỉnh',s:[['S3','Dữ liệu đã ở sẵn trong lake'],['S3 (EMRFS)','Cluster có thể là transient'],['EMR','Spark với task node Spot'],['Athena / Redshift Spectrum','Truy vấn kết quả tại chỗ'],['QuickSight','Báo cáo']],w:'Framework tùy chỉnh và quy mô khổng lồ chỉ về EMR thay vì Glue.'},
+    {n:'Producer Kafka sẵn có chuyển lên AWS',s:[['Amazon MSK','Cùng Kafka API, không đổi code'],['S3','Qua MSK Connect hoặc Firehose'],['Managed Flink','Xử lý stream trên các Kafka topic'],['Athena','SQL trên S3'],['QuickSight','Dashboard']],w:'"Kafka" trong câu hỏi → MSK, không phải Kinesis.'},
+    {n:'Analyst cần truy cập cấp cột vào lake',s:[['Firehose / Glue','Nạp dữ liệu'],['S3 data lake','Nguồn dữ liệu duy nhất'],['Glue Data Catalog','Bảng và schema'],['Athena','Truy vấn tuân theo phân quyền'],['QuickSight','Có cả row-level security']],w:'Lake Formation bao quanh catalog và cấp quyền cấp cột/dòng/ô cho từng đội.'}
+  ];
+  let pi=0;
+  $('#pPicks').innerHTML=PL.map((p,i)=>`<button type="button" class="chip" data-i="${i}">${p.n}</button>`).join('');
+  function pipe(){
+    $('#pPicks').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===pi));
+    $('#pipe').innerHTML=PL[pi].s.map((x,i)=>`<div class="stage"><span class="sl">${ST[i]}</span><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+    $('#pSay').innerHTML='<b>Vì sao:</b> '+PL[pi].w;
+  }
+  $('#pPicks').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){pi=+b.dataset.i;pipe()}});pipe();
+
+  /* 2 shards: fan 'Tiêu chuẩn (chia sẻ)' / 'Enhanced fan-out' */
+  let fan='Tiêu chuẩn (chia sẻ)';
+  function shards(){
+    seg($('#kFan'),['Tiêu chuẩn (chia sẻ)','Enhanced fan-out'],fan);
+    const r=+$('#kRec').value,sz=+$('#kSize').value,c=+$('#kCon').value;
+    $('#kRecV').textContent=fmt(r);$('#kSizeV').textContent=sz+' KB';$('#kConV').textContent=c;
+    const inMB=r*sz/1024,byMB=Math.ceil(inMB),byRec=Math.ceil(r/1000),outMB=inMB*c;
+    const byRead=fan==='Enhanced fan-out'?Math.ceil(inMB/2):Math.ceil(outMB/2);
+    const n=Math.max(byMB,byRec,byRead,1);
+    $('#kIn').textContent=fmt(inMB,inMB<10?2:1)+' MB/s';$('#kOut').textContent=fmt(outMB,outMB<10?2:1)+' MB/s';$('#kShards').textContent=n;
+    let why;
+    if(n===byRead&&byRead>Math.max(byMB,byRec))why=`Việc đọc quyết định: ${c} consumer chia sẻ 2 MB/s mỗi shard, nên ${fmt(outMB,1)} MB/s ÷ 2 = ${byRead} shard. Enhanced fan-out sẽ gỡ giới hạn này.`;
+    else if(n===byRec&&byRec>=byMB)why=`Số record quyết định: ${fmt(r)} record/s ÷ 1.000 mỗi shard = ${byRec} shard. Gộp các record nhỏ lại với nhau (KPL aggregation) để cần ít shard hơn.`;
+    else why=`Kích thước ghi quyết định: ${fmt(inMB,2)} MB/s ÷ 1 MB/s mỗi shard = ${byMB} shard.`;
+    $('#kWhy').textContent=why;
+  }
+  ['#kRec','#kSize','#kCon'].forEach(id=>$(id).addEventListener('input',shards));
+  $('#kFan').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fan=b.textContent;shards()}});shards();
+
+  /* 3 athena: colSel kiểm tra startsWith('3'); partSel 'Không'/'Có' */
+  let fmtSel='CSV',colSel='Cả 30 cột',partSel='Không';
+  function athena(){
+    seg($('#aFmt'),['CSV','CSV + gzip','Parquet (Snappy)'],fmtSel);
+    seg($('#aCol'),['Cả 30 cột','3 trong 30 cột'],colSel);
+    seg($('#aPart'),['Không','Có'],partSel);
+    const tb=+$('#aTb').value,q=+$('#aQ').value;$('#aTbV').textContent=tb+' TB';$('#aQV').textContent=q;
+    let f=fmtSel==='CSV'?1:fmtSel==='CSV + gzip'?0.33:0.25;
+    if(fmtSel.startsWith('Parquet')&&colSel.startsWith('3'))f*=0.1;
+    if(partSel==='Có')f/=12;
+    const scan=tb*f,month=scan*5*q*30,base=tb*5*q*30;
+    $('#aScan').textContent=scan>=1?fmt(scan,2)+' TB':fmt(scan*1024,1)+' GB';
+    $('#aMonth').textContent='$'+fmt(month,month<100?2:0);
+    $('#aSave').textContent=fmt((1-month/base)*100,1)+'%';
+  }
+  ['#aTb','#aQ'].forEach(id=>$(id).addEventListener('input',athena));
+  $('#aFmt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fmtSel=b.textContent;athena()}});
+  $('#aCol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){colSel=b.textContent;athena()}});
+  $('#aPart').addEventListener('click',e=>{const b=e.target.closest('button');if(b){partSel=b.textContent;athena()}});
+  athena();
+
+  /* 5 game */
+  const SVC=['Kinesis Data Streams','Data Firehose','Managed Flink','Amazon MSK','Kinesis Video Streams','SQS','Glue crawler','Glue ETL','Glue DataBrew','Lake Formation','Athena','Redshift','Redshift Spectrum','EMR','QuickSight','OpenSearch'];
+  const G=[
+    ['Thu nạp 50.000 event/s, nhiều ứng dụng phải đọc cùng các event, giữ 7 ngày để replay.','Kinesis Data Streams','Có thứ tự, phát lại được, nhiều consumer.'],
+    ['Giao JSON streaming vào S3 dưới dạng Parquet không cần code, trong vòng vài phút.','Data Firehose','Giao dữ liệu được quản lý kèm chuyển đổi định dạng.'],
+    ['Phát hiện bất thường trong một stream trong vòng vài giây bằng SQL window.','Managed Flink','Xử lý stream real-time.'],
+    ['Các ứng dụng on-prem đã publish vào các topic Apache Kafka.','Amazon MSK','Giữ Kafka API.'],
+    ['Stream video từ 500 camera an ninh để phân tích ML.','Kinesis Video Streams','Thu nạp video.'],
+    ['Mỗi đơn hàng phải được xử lý một lần bởi một worker, rồi bị xóa.','SQS','Hàng đợi công việc, không phải stream.'],
+    ['Các thư mục CSV mới đáp xuống S3 mỗi ngày; các bảng phải tự xuất hiện để truy vấn.','Glue crawler','Suy ra schema và partition.'],
+    ['Job serverless chuyển CSV thô sang Parquet có partition mỗi đêm.','Glue ETL','Spark ETL serverless.'],
+    ['Business analyst phải làm sạch và chuẩn hóa dữ liệu bằng giao diện trực quan, không viết code.','Glue DataBrew','Chuẩn bị dữ liệu không cần code.'],
+    ['Marketing chỉ được xem một số cột; finance chỉ xem các dòng của mình, xuyên tài khoản.','Lake Formation','Phân quyền chi tiết cho data lake.'],
+    ['Thỉnh thoảng chạy SQL trên log S3 không có server, chỉ trả tiền theo truy vấn.','Athena','Serverless, trả theo TB được quét.'],
+    ['Hàng trăm người dùng BI chạy join phức tạp trên dữ liệu đã nạp suốt cả ngày.','Redshift','Data warehouse.'],
+    ['Người dùng Redshift phải join bảng warehouse với file thô vẫn nằm trong S3.','Redshift Spectrum','Truy vấn S3 từ Redshift.'],
+    ['Migrate một cluster Hadoop on-prem với thư viện Spark tùy chỉnh.','EMR','Hadoop/Spark được quản lý.'],
+    ['Dashboard tương tác cho lãnh đạo với giá theo phiên.','QuickSight','BI serverless.'],
+    ['Tìm kiếm toàn văn trên đánh giá sản phẩm có chịu lỗi chính tả.','OpenSearch','Search engine.']
+  ];
+  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  function drawGame(){
+    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+      game.innerHTML=`<div class="top"><span>Hoàn thành</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=13?'Rất tốt. Bạn ghép được từng giai đoạn với dịch vụ của nó.':'Xem lại Bài 1–4, rồi chơi lại.'}</p><div class="choices"><button class="btn primary" id="gR">Chơi lại</button></div>`;
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+    const s=G[gi];
+    game.innerHTML=`<div class="top"><span>Tình huống ${gi+1} / ${G.length}</span><span>Điểm ${gr.filter(Boolean).length}</span></div>
+      <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
+    game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Tiếp →</button></div>`;
+      $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
+    });
+  }
+  drawGame();
+
+  /* 6 quiz */
+  const Q=[
+    {q:'Một ứng dụng phải thu nạp event real-time mà nhiều ứng dụng độc lập cùng đọc, với khả năng phát lại dữ liệu của 3 ngày gần nhất.',o:['Amazon SQS Standard','Amazon Kinesis Data Streams','Amazon Data Firehose','Amazon SNS'],c:1,e:'Lưu giữ + replay + nhiều consumer = Kinesis Data Streams.'},
+    {q:'Một công ty muốn nạp dữ liệu streaming vào S3 và Redshift với công vận hành ÍT NHẤT. Chấp nhận trễ vài phút.',o:['Kinesis Data Streams với consumer tùy chỉnh trên EC2','Amazon Data Firehose','Amazon MSK','AWS Glue streaming ETL'],c:1,e:'Firehose là dịch vụ giao dữ liệu được quản lý hoàn toàn, near real time.'},
+    {q:'Các record JSON streaming phải được lưu trong S3 ở định dạng Parquet để giảm chi phí Athena, không cần code tùy chỉnh.',o:['Chuyển đổi định dạng record của Firehose','Lambda ghi file Parquet','EMR cluster','Kinesis Video Streams'],c:0,e:'Firehose chuyển JSON sang Parquet/ORC bằng schema Glue.'},
+    {q:'Một công ty phải phát hiện bất thường trong stream cảm biến IoT trong vòng vài giây bằng SQL trên các window thời gian.',o:['Athena','Managed Service for Apache Flink','Redshift','Glue ETL'],c:1,e:'Xử lý theo window real-time = Flink.'},
+    {q:'Một ứng dụng on-premises dùng Apache Kafka và phải chuyển sang AWS với thay đổi code tối thiểu.',o:['Kinesis Data Streams','Amazon MSK','Amazon SQS','Amazon MQ'],c:1,e:'Tương thích Kafka API = MSK.'},
+    {q:'Một Kinesis data stream báo lỗi ProvisionedThroughputExceeded trên một shard trong khi các shard khác rảnh.',o:['Thêm consumer','Dùng partition key có nhiều giá trị khác nhau hơn','Tăng retention period','Chuyển sang Firehose'],c:1,e:'Hot shard đến từ partition key có cardinality thấp.'},
+    {q:'Năm ứng dụng consumer đọc cùng một Kinesis stream và bị tụt lại vì chia sẻ throughput đọc.',o:['Enhanced fan-out','Record lớn hơn','Retention dài hơn','Một stream thứ hai'],c:0,e:'Enhanced fan-out cho mỗi consumer 2 MB/s riêng trên mỗi shard.'},
+    {q:'Một đội muốn chạy truy vấn SQL ad-hoc trên các file log trong S3 mà không quản lý hạ tầng.',o:['Amazon Redshift','Amazon Athena','Amazon EMR','Amazon RDS'],c:1,e:'SQL serverless trên S3.'},
+    {q:'Truy vấn Athena trên các file CSV trong S3 vừa chậm vừa đắt. Cái gì giảm chi phí NHIỀU NHẤT?',o:['Dùng Athena workgroup lớn hơn','Chuyển sang Parquet nén và partition theo ngày','Bật S3 Versioning','Chuyển dữ liệu sang S3 Glacier'],c:1,e:'Dạng cột + nén + partition = quét ít dữ liệu hơn rất nhiều.'},
+    {q:'Các dataset mới đến S3 hằng tuần với schema thay đổi. Đội muốn bảng được tạo tự động cho Athena.',o:['Một Glue crawler cập nhật Glue Data Catalog','S3 Inventory','Chỉ Lake Formation blueprint','CloudTrail data events'],c:0,e:'Crawler suy ra schema và partition vào catalog.'},
+    {q:'Một job serverless hằng đêm phải biến đổi file CSV thành Parquet và chỉ xử lý các file được thêm từ lần chạy trước.',o:['Glue ETL job với job bookmark','EMR với cluster chạy lâu dài','Lambda với timeout 15 phút','Athena view'],c:0,e:'Glue job bookmark theo dõi dữ liệu đã xử lý.'},
+    {q:'Một data lake phải cho các đội khác nhau truy cập các cột và dòng cụ thể, quản lý tập trung và chia sẻ xuyên tài khoản.',o:['S3 bucket policy','AWS Lake Formation','IAM policy theo S3 prefix','Glue DataBrew'],c:1,e:'Lake Formation: phân quyền cấp cột, dòng và ô.'},
+    {q:'Một công ty đang migrate cluster Hadoop/Spark on-premises dùng thư viện tùy chỉnh và muốn giảm chi phí compute.',o:['Glue ETL','EMR với Spot Instance cho task node','Athena','Redshift Serverless'],c:1,e:'EMR chạy được framework tùy chỉnh; task node không giữ dữ liệu nên Spot an toàn.'},
+    {q:'Loại node EMR nào an toàn nhất để chạy trên Spot Instance?',o:['Primary node','Core node','Task node','Tất cả như nhau'],c:2,e:'Task node chỉ compute. Mất chúng không mất dữ liệu HDFS.'},
+    {q:'Lãnh đạo cần dashboard tương tác trên dữ liệu Redshift và Athena, mỗi người dùng chỉ thấy các dòng thuộc khu vực của mình.',o:['Amazon QuickSight với row-level security','OpenSearch Dashboards','Athena workgroup','CloudWatch dashboard'],c:0,e:'QuickSight BI với RLS.'},
+    {q:'Một ứng dụng cần tìm kiếm toàn văn có xếp hạng độ liên quan trên mô tả sản phẩm lưu trong DynamoDB.',o:['DynamoDB Scan','Amazon OpenSearch Service được cấp dữ liệu từ DynamoDB Streams','Athena','Redshift'],c:1,e:'Search engine cho văn bản; stream các thay đổi vào nó.'},
+    {q:'Analyst Redshift cần join bảng warehouse với nhiều năm dữ liệu thô vẫn nằm trong S3.',o:['Nạp toàn bộ dữ liệu bằng COPY','Redshift Spectrum','Athena federated query','DMS'],c:1,e:'Spectrum truy vấn S3 trực tiếp từ Redshift.'},
+    {q:'Video từ hàng nghìn camera phải được thu nạp và phân tích bởi các dịch vụ ML.',o:['Kinesis Data Streams','Kinesis Video Streams','Data Firehose','S3 Transfer Acceleration'],c:1,e:'Được xây riêng cho video.'},
+    {q:'Business analyst phải làm sạch và chuẩn hóa dataset bằng giao diện trực quan, không viết code.',o:['Glue ETL script','Glue DataBrew','EMR notebook','Athena CTAS'],c:1,e:'DataBrew là công cụ chuẩn bị dữ liệu không cần code.'},
+    {q:'Mỗi đơn hàng phải được xử lý đúng một lần bởi một trong nhiều worker rồi bị xóa. Không cần replay.',o:['Kinesis Data Streams','Amazon SQS','Data Firehose','Amazon MSK'],c:1,e:'Ngữ nghĩa task queue = SQS. Stream dành cho nhiều reader và replay.'}
+  ];
+  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  function drawQuiz(){
+    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+      qb.innerHTML=`<div class="top"><span>Xong</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Bạn đã sẵn sàng cho phần analytics.':pct>=65?'Gần đạt. Nhắm 75–80%. Làm lại các câu sai.':'Xem lại các bài học rồi làm lại.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Làm lại bài thi</button></div>`;
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+    const s0=Q[qi],n=s0.o.length,rot=(qi*3)%n,s={q:s0.q,e:s0.e,o:s0.o.map((_,j)=>s0.o[(j+rot)%n]),c:(s0.c-rot+n)%n};
+    qb.innerHTML=`<div class="top"><span>Câu ${qi+1} / ${Q.length}</span><span>Điểm ${qr.filter(Boolean).length}</span></div>
+      <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
+      <p class="scenario">${esc(s.q)}</p>
+      <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Chính xác':'Đáp án: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả'}</button></div>`;
+      $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};
+    });
+  }
+  drawQuiz();
+
+  /* cheat */
+  const C=[
+    ['Real-time, nhiều reader, replay','Kinesis Data Streams'],['Lượng stream không rõ','Kinesis chế độ on-demand'],['Hot shard / bị throttle','Partition key có cardinality cao hơn'],['Consumer chia sẻ giới hạn đọc','Enhanced fan-out'],['Nạp stream vào S3/Redshift, không code','Data Firehose'],['JSON → Parquet trên đường đi','Firehose format conversion'],['SQL real-time / window','Managed Service for Apache Flink'],['Kafka API','Amazon MSK'],['Video camera','Kinesis Video Streams'],['Một worker cho mỗi message','SQS'],
+    ['Khám phá schema trong S3','Glue crawler'],['Metadata bảng tập trung','Glue Data Catalog'],['ETL serverless','Glue ETL job'],['Chỉ xử lý dữ liệu mới','Glue job bookmarks'],['Chuẩn bị dữ liệu không code','Glue DataBrew'],['Truy cập lake cấp cột/dòng','Lake Formation'],
+    ['SQL ad-hoc trên S3','Athena'],['Giảm chi phí Athena','Parquet + nén + partition'],['SQL xuyên RDS/DynamoDB từ Athena','Athena federated query'],['Giới hạn truy vấn theo đội','Athena workgroup'],['BI phức tạp trên dữ liệu đã nạp','Redshift'],['Redshift + dữ liệu S3','Redshift Spectrum'],
+    ['Spark / Hadoop tùy chỉnh','EMR'],['Compute EMR rẻ','Spot task node'],['Spark không cluster','EMR Serverless (hoặc Glue)'],['Dashboard cho người dùng doanh nghiệp','QuickSight'],['Mỗi người dùng chỉ thấy dòng của mình','QuickSight row-level security'],['Tìm kiếm toàn văn / log','OpenSearch']
+  ];
+  $('#cheat').innerHTML=C.map(c=>`<div><span>${c[0]}</span><span>${c[1]}</span></div>`).join('');
+})();
+</script>
+
+</body></html>
