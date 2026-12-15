@@ -340,6 +340,16 @@ tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   };
   const $=s=>document.querySelector(s);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  /* Gửi kết quả lên server.py (/api/result) để AI phân tích; im lặng nếu trang không chạy qua server.py. */
+  const PB_MOD='Migration',PB_ID='migration',LT='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const pbLt=k=>k>=0&&k<26?LT[k]:'';
+  const pbSend=(kind,items)=>{try{fetch('/api/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'playbook',title:document.title+' \u2014 '+kind,mode:kind.toLowerCase(),lang:document.documentElement.lang||'en',answers:items.map((x,i)=>Object.assign({id:PB_ID+'-'+kind.toLowerCase()+'#'+(i+1),module:PB_MOD},x))})}).catch(()=>{})}catch(e){}};
+  const pbDone=(k,fn)=>{if(!store.get(k+'sent',false)){store.set(k+'sent',true);fn()}};
+  const pbGame=()=>G.map((s,i)=>Array.isArray(s)
+    ?{question:s[0],options:Object.fromEntries(SVC.map((v,k)=>[pbLt(k),v])),selected:[pbLt(ga[i])].filter(Boolean),correct:[pbLt(SVC.indexOf(s[1]))],explanation:s[2]}
+    :{question:s.f.join(' ').replace(/<[^>]+>/g,''),options:document.documentElement.lang==='vi'?{A:'Được phép',B:'Bị từ chối'}:{A:'Allowed',B:'Denied'},selected:ga[i]===0?['A']:ga[i]===1?['B']:[],correct:[s.a?'A':'B'],explanation:String(s.e).replace(/<[^>]+>/g,'')});
+  const pbQuiz=()=>Q.map((s,i)=>({question:s.q,options:Object.fromEntries(s.o.map((o,k)=>[pbLt(k),o])),selected:[pbLt(qa[i])].filter(Boolean),correct:[pbLt(s.c)],explanation:s.e}));
   const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
   const seg=(el,opts,cur)=>{el.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('')};
   const onSeg=(el,fn)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)fn(b.textContent)});
@@ -465,17 +475,17 @@ tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 
 
   /* game */
-  let gi=store.get('gi',0),gr=store.get('gr',[]);const game=$('#game');
+  let gi=store.get('gi',0),gr=store.get('gr',[]),ga=store.get('ga',[]);const game=$('#game');
   function drawGame(){
-    if(gi>=G.length){const ok=gr.filter(Boolean).length;
+    if(gi>=G.length){pbDone('g',()=>pbSend('Game',pbGame()));const ok=gr.filter(Boolean).length;
       game.innerHTML=`<div class="top"><span>Finished</span><span>${ok} / ${G.length}</span></div><p class="scenario">${ok>=Math.ceil(G.length*0.8)?'Strong. You can map each scenario to its service.':'Review the lessons for the ones you missed, then play again.'}</p><div class="dots">${gr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="gR">Play again</button></div>`;
-      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return}
+      $('#gR').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);ga=[];store.set('ga',[]);store.set('gsent',false);drawGame()};return}
     const s=G[gi];
     game.innerHTML=`<div class="top"><span>Scenario ${gi+1} of ${G.length}</span><span>Score ${gr.filter(Boolean).length}</span></div>
       <div class="dots">${G.map((_,i)=>`<i class="${i<gr.length?(gr[i]?'g':'b'):''}${i===gi?' c':''}"></i>`).join('')}</div>
       <p class="scenario">${s[0]}</p><div class="svc">${SVC.map(v=>`<button type="button">${v}</button>`).join('')}</div><div id="gFb"></div>`;
     game.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{
-      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);
+      const ok=b.textContent===s[1];gr[gi]=ok;store.set('gr',gr);ga[gi]=SVC.indexOf(b.textContent);store.set('ga',ga);
       game.querySelectorAll('.svc button').forEach(x=>{x.disabled=true;if(x.textContent===s[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
       $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Correct':'Answer: '+s[1]}</b>${s[2]}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gN">Next →</button></div>`;
       $('#gN').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
@@ -484,18 +494,18 @@ tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   drawGame();
 
   /* quiz */
-  let qi=store.get('qi',0),qr=store.get('qr',[]);const qb=$('#quizBox');
+  let qi=store.get('qi',0),qr=store.get('qr',[]),qa=store.get('qa',[]);const qb=$('#quizBox');
   function drawQuiz(){
-    if(qi>=Q.length){const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
+    if(qi>=Q.length){pbDone('q',()=>pbSend('Quiz',pbQuiz()));const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
       qb.innerHTML=`<div class="top"><span>Done</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario">${pct>=80?'Exam-ready on this module.':pct>=65?'Close. Target 75–80%. Redo the misses.':'Review the lessons, then retake.'}</p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qR">Retake quiz</button></div>`;
-      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return}
+      $('#qR').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);qa=[];store.set('qa',[]);store.set('qsent',false);drawQuiz()};return}
     const s0=Q[qi],n=s0.o.length,rot=(qi*3)%n,s={q:s0.q,e:s0.e,o:s0.o.map((_,j)=>s0.o[(j+rot)%n]),c:(s0.c-rot+n)%n};
     qb.innerHTML=`<div class="top"><span>Question ${qi+1} of ${Q.length}</span><span>Score ${qr.filter(Boolean).length}</span></div>
       <div class="dots">${Q.map((_,i)=>`<i class="${i<qr.length?(qr[i]?'g':'b'):''}${i===qi?' c':''}"></i>`).join('')}</div>
       <p class="scenario">${esc(s.q)}</p>
       <div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div>`;
     qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);
+      const i=+b.dataset.i,ok=i===s.c;qr[qi]=ok;store.set('qr',qr);qa[qi]=typeof rot==='undefined'?i:(i+rot)%n;store.set('qa',qa);
       qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
       $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Correct':'Answer: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qN">${qi+1<Q.length?'Next question →':'See result'}</button></div>`;
       $('#qN').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};

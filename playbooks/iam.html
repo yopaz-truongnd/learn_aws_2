@@ -466,6 +466,16 @@ select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;color:
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+  /* Gửi kết quả lên server.py (/api/result) để AI phân tích; im lặng nếu trang không chạy qua server.py. */
+  const PB_MOD='IAM',PB_ID='iam',LT='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const pbLt=k=>k>=0&&k<26?LT[k]:'';
+  const pbSend=(kind,items)=>{try{fetch('/api/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'playbook',title:document.title+' \u2014 '+kind,mode:kind.toLowerCase(),lang:document.documentElement.lang||'en',answers:items.map((x,i)=>Object.assign({id:PB_ID+'-'+kind.toLowerCase()+'#'+(i+1),module:PB_MOD},x))})}).catch(()=>{})}catch(e){}};
+  const pbDone=(k,fn)=>{if(!store.get(k+'sent',false)){store.set(k+'sent',true);fn()}};
+  const pbGame=()=>G.map((s,i)=>Array.isArray(s)
+    ?{question:s[0],options:Object.fromEntries(SVC.map((v,k)=>[pbLt(k),v])),selected:[pbLt(ga[i])].filter(Boolean),correct:[pbLt(SVC.indexOf(s[1]))],explanation:s[2]}
+    :{question:s.f.join(' ').replace(/<[^>]+>/g,''),options:document.documentElement.lang==='vi'?{A:'Được phép',B:'Bị từ chối'}:{A:'Allowed',B:'Denied'},selected:ga[i]===0?['A']:ga[i]===1?['B']:[],correct:[s.a?'A':'B'],explanation:String(s.e).replace(/<[^>]+>/g,'')});
+  const pbQuiz=()=>Q.map((s,i)=>({question:s.q,options:Object.fromEntries(s.o.map((o,k)=>[pbLt(k),o])),selected:[pbLt(qa[i])].filter(Boolean),correct:[pbLt(s.c)],explanation:s.e}));
+
   /* ---------- tabs ---------- */
   const lessons=[...document.querySelectorAll('section.lesson')];
   const rail=$('#rail');
@@ -658,13 +668,13 @@ select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;color:
     {f:['An SCP attached to the organization root denies <code>s3:DeleteBucket</code>.','An admin in the <b>management account</b> deletes a bucket.'],a:true,e:'SCPs never affect the management account. That is why you keep workloads out of it.'},
     {f:['A user has no policies. They belong to two groups.','Group 1 allows <code>s3:PutObject</code>. Group 2 says nothing about S3.','They upload a file.'],a:true,e:'Permissions from all groups add up. One Allow is enough when nothing denies.'}
   ];
-  let gi=store.get('gi',0),gr=store.get('gr',[]);
+  let gi=store.get('gi',0),gr=store.get('gr',[]),ga=store.get('ga',[]);
   const game=$('#game');
   function drawGame(){
-    if(gi>=G.length){
+    if(gi>=G.length){pbDone('g',()=>pbSend('Game',pbGame()));
       const ok=gr.filter(Boolean).length;
       game.innerHTML=`<div class="top"><span>Finished</span><span>${ok} / ${G.length}</span></div><p class="scenario"><b>${ok>=10?'Strong.':ok>=7?'Good. Review the ones you missed in Lesson 5.':'Go back to Lesson 5 and play with the switches, then retry.'}</b></p><div class="choices"><button class="btn primary" id="gReset">Play again</button></div>`;
-      $('#gReset').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);drawGame()};return;
+      $('#gReset').onclick=()=>{gi=0;gr=[];store.set('gi',0);store.set('gr',[]);ga=[];store.set('ga',[]);store.set('gsent',false);drawGame()};return;
     }
     const s=G[gi];
     game.innerHTML=`<div class="top"><span>Scenario ${gi+1} of ${G.length}</span><span>Score ${gr.filter(Boolean).length}</span></div>
@@ -674,7 +684,7 @@ select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;color:
       <div id="gFb"></div>`;
     game.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
       const pick=b.dataset.a==='1',ok=pick===s.a;
-      gr[gi]=ok;store.set('gr',gr);
+      gr[gi]=ok;store.set('gr',gr);ga[gi]=pick?0:1;store.set('ga',ga);
       game.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
       $('#gFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Correct':'Not quite'} · ${s.a?'ALLOWED':'DENIED'}</b>${s.e}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="gNext">Next scenario →</button></div>`;
       $('#gNext').onclick=()=>{gi++;store.set('gi',gi);drawGame()};
@@ -697,13 +707,13 @@ select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;color:
     {q:'Which statement about Service Control Policies is TRUE?',o:['They grant permissions to all users in an OU','They apply to the management account too','They set the maximum permissions but never grant any','They replace IAM identity policies'],c:2,e:'SCPs are a ceiling only. Users still need an identity or resource policy Allow.'},
     {q:'You need a list of all IAM users showing whether they have a password, access keys and MFA enabled. What do you use?',o:['IAM credential report','IAM Access Advisor','AWS CloudTrail','IAM Policy Simulator'],c:0,e:'Credential report = every user + credential status. Access Advisor = last-used services for one identity.'}
   ];
-  let qi=store.get('qi',0),qr=store.get('qr',[]);
+  let qi=store.get('qi',0),qr=store.get('qr',[]),qa=store.get('qa',[]);
   const qb=$('#quizBox');
   function drawQuiz(){
-    if(qi>=Q.length){
+    if(qi>=Q.length){pbDone('q',()=>pbSend('Quiz',pbQuiz()));
       const ok=qr.filter(Boolean).length,pct=Math.round(ok/Q.length*100);
       qb.innerHTML=`<div class="top"><span>Done</span><span>${ok} / ${Q.length} · ${pct}%</span></div><p class="scenario"><b>${pct>=80?'Exam-ready on IAM.':pct>=65?'Close. Target is 75–80%. Redo the misses.':'Review Lessons 4–6, then retry.'}</b></p><div class="dots">${qr.map(r=>`<i class="${r?'g':'b'}"></i>`).join('')}</div><div class="choices"><button class="btn primary" id="qReset">Retake quiz</button></div>`;
-      $('#qReset').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);drawQuiz()};return;
+      $('#qReset').onclick=()=>{qi=0;qr=[];store.set('qi',0);store.set('qr',[]);qa=[];store.set('qa',[]);store.set('qsent',false);drawQuiz()};return;
     }
     const s=Q[qi];
     qb.innerHTML=`<div class="top"><span>Question ${qi+1} of ${Q.length}</span><span>Score ${qr.filter(Boolean).length}</span></div>
@@ -713,7 +723,7 @@ select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;color:
       <div id="qFb"></div>`;
     qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       const i=+b.dataset.i,ok=i===s.c;
-      qr[qi]=ok;store.set('qr',qr);
+      qr[qi]=ok;store.set('qr',qr);qa[qi]=typeof rot==='undefined'?i:(i+rot)%n;store.set('qa',qa);
       qb.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===s.c)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
       $('#qFb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Correct':'Answer: '+'ABCD'[s.c]}</b>${esc(s.e)}</div><div class="choices" style="margin-top:10px"><button class="btn primary" id="qNext">${qi+1<Q.length?'Next question →':'See result'}</button></div>`;
       $('#qNext').onclick=()=>{qi++;store.set('qi',qi);drawQuiz()};

@@ -125,7 +125,7 @@ This repository provides a **complete, exam-focused study guide** for the AWS Ce
 python3 server.py        # Windows: run_study.bat  →  http://127.0.0.1:8000/index.html
 ```
 
-`server.py` serves the site and saves every finished quiz / exam-simulator attempt to `data/results.jsonl`
+`server.py` serves the site and saves every finished quiz, playbook game/quiz and exam-simulator attempt to `data/results.jsonl`
 (git-ignored, local only). To get an AI-ready analysis of your mistakes, open
 `http://127.0.0.1:8000/api/analysis?format=text` and paste it into Claude (or `curl` it).
 Endpoints: `POST/GET /api/result`, `GET/DELETE /api/result/<id>`, `GET /api/analysis`.

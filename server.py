@@ -72,7 +72,13 @@ def s(v, n=4000):
 
 
 def letters(v):
-    return [x for x in v if isinstance(x, str) and re.fullmatch(r"[A-F]", x)] if isinstance(v, list) else []
+    return [x for x in v if isinstance(x, str) and re.fullmatch(r"[A-Z]", x)] if isinstance(v, list) else []
+
+
+def norm_module(m):
+    """'01-AWS-Fundamentals' (quiz folder) and 'AWS Fundamentals' (simulator) are the same module."""
+    m = re.sub(r"^\d+[-_ ]*", "", s(m, 200)).replace("-", " ").strip()
+    return m
 
 
 def clean(body):
@@ -95,9 +101,9 @@ def clean(body):
         selected, correct = letters(a.get("selected")), letters(a.get("correct"))
         answers.append({
             "id": s(a.get("id"), 200),
-            "module": s(a.get("module"), 200),
+            "module": norm_module(a.get("module")),
             "question": s(a.get("question")),
-            "options": {k: s(v, 1000) for k, v in opts.items() if re.fullmatch(r"[A-F]", str(k))},
+            "options": {k: s(v, 1000) for k, v in opts.items() if re.fullmatch(r"[A-Z]", str(k))},
             "selected": selected,
             "correct": correct,
             # recomputed here so a client bug cannot skew the statistics
