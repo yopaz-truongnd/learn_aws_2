@@ -821,6 +821,183 @@ D. Manual migration
 
 ---
 
+### Question 101
+Log files are accessed frequently for 30 days and almost never afterward, but must be kept for 7 years at the lowest cost. Retrieval within 12 hours is acceptable. What should be configured?
+
+A. Keep all objects in S3 Standard  
+B. Use S3 Intelligent-Tiering only  
+C. An S3 Lifecycle rule that transitions objects to S3 Glacier Deep Archive after 30 days  
+D. An S3 Lifecycle rule that transitions objects to S3 One Zone-IA  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- Glacier Deep Archive is the lowest-cost storage class for long-term retention with standard retrieval in about 12 hours
+- Lifecycle rules automate the transition after 30 days
+- Option A: S3 Standard is the most expensive for rarely accessed data
+- Option B: Intelligent-Tiering does not reach archive pricing for 7-year retention as cheaply and is for unknown access patterns
+- Option D: One Zone-IA is more expensive than Deep Archive and stores data in a single AZ
+- Ghi nhớ (VI): Giữ lâu, hiếm truy cập, chấp nhận chờ = Glacier Deep Archive qua lifecycle.
+
+**References:** S3 Lifecycle, S3 Glacier Deep Archive
+</details>
+
+---
+
+### Question 102
+Multiple Linux EC2 instances in different Availability Zones need to read and write to the same shared file system. Which service should be used?
+
+A. Amazon EBS  
+B. Amazon EFS  
+C. EC2 instance store  
+D. Amazon S3 Glacier  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Amazon EFS is a managed, elastic NFS file system that can be mounted by many Linux instances across AZs
+- Option A: An EBS volume attaches to one instance in one AZ (Multi-Attach is limited and same-AZ)
+- Option C: Instance store is local, temporary and not shared
+- Option D: Glacier is archival storage, not a file system
+- Ghi nhớ (VI): Nhiều EC2 Linux dùng chung file system = EFS.
+
+**References:** Amazon EFS
+</details>
+
+---
+
+### Question 103
+A company is migrating a Windows-based application that needs SMB file shares integrated with Microsoft Active Directory. Which service should it use?
+
+A. Amazon EFS  
+B. Amazon FSx for Windows File Server  
+C. Amazon S3  
+D. Amazon FSx for Lustre  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- FSx for Windows File Server provides fully managed SMB file shares with Active Directory integration and NTFS
+- Option A: EFS uses NFS and supports Linux only
+- Option C: S3 is object storage, not an SMB file system
+- Option D: FSx for Lustre is for high-performance computing workloads
+- Ghi nhớ (VI): Windows + SMB + AD = FSx for Windows.
+
+**References:** Amazon FSx for Windows File Server
+</details>
+
+---
+
+### Question 104
+A machine learning team runs high-performance computing workloads that need very fast, sub-millisecond file access to datasets stored in Amazon S3. Which service should they use?
+
+A. Amazon EFS  
+B. Amazon FSx for Lustre  
+C. AWS Storage Gateway  
+D. Amazon EBS gp3  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- FSx for Lustre is built for HPC and ML, delivers high throughput and low latency, and integrates with S3
+- Option A: EFS is a general-purpose NFS and is not tuned for HPC throughput
+- Option C: Storage Gateway connects on-premises to AWS storage
+- Option D: EBS volumes are attached to a single instance
+- Ghi nhớ (VI): HPC / ML cần tốc độ cao, nối S3 = FSx for Lustre.
+
+**References:** Amazon FSx for Lustre
+</details>
+
+---
+
+### Question 105
+A critical transactional database on EC2 requires more than 20,000 IOPS with consistent low latency. Which EBS volume type should be used?
+
+A. General Purpose SSD (gp3)  
+B. Throughput Optimized HDD (st1)  
+C. Cold HDD (sc1)  
+D. Provisioned IOPS SSD (io2)  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: D**
+
+**Explanation:**
+- io2 (Provisioned IOPS SSD) is designed for I/O-intensive databases and supports far more than 16,000 IOPS per volume
+- Option A: gp3 is limited to 16,000 IOPS per volume
+- Option B: st1 is optimized for large sequential throughput, not IOPS
+- Option C: sc1 is the cheapest HDD for infrequently accessed data
+- Ghi nhớ (VI): IOPS cao + DB quan trọng = io2; sequential lớn (log, big data) = st1.
+
+**References:** Amazon EBS volume types
+</details>
+
+---
+
+### Question 106
+A company wants to replicate objects from a bucket in us-east-1 to a bucket in eu-west-1 for disaster recovery. Which TWO requirements must be met? (Choose TWO.)
+
+A. Versioning is enabled on both the source and destination buckets  
+B. S3 has an IAM role with permission to replicate objects  
+C. Both buckets must be public  
+D. S3 Transfer Acceleration must be enabled  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A, B**
+
+**Explanation:**
+- Cross-Region Replication requires versioning on both buckets
+- S3 needs an IAM role that allows it to read from the source and write to the destination
+- Option C: Replication does not require public buckets
+- Option D: Transfer Acceleration speeds uploads and is unrelated to replication
+- Ghi nhớ (VI): Replication S3 cần versioning cả hai bucket + IAM role.
+
+**References:** S3 Cross-Region Replication
+</details>
+
+---
+
+### Question 107
+Regulations require that financial records in S3 cannot be deleted or overwritten by anyone, including the root user, for 5 years. What should be used?
+
+A. S3 Versioning only  
+B. MFA Delete on the bucket  
+C. S3 Object Lock in compliance mode with a 5-year retention period  
+D. A bucket policy denying s3:DeleteObject  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- Object Lock provides WORM (write once, read many) protection
+- In compliance mode no user, including root, can delete or shorten retention during the period
+- Option A: Versioning keeps versions but allows deletion of versions
+- Option B: MFA Delete adds a step but still allows deletion
+- Option D: A bucket policy can be changed by an administrator
+- Ghi nhớ (VI): WORM, ngay cả root cũng không xóa = Object Lock compliance mode.
+
+**References:** S3 Object Lock
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 20  

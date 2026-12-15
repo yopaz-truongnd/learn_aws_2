@@ -545,6 +545,106 @@ D. Manual scaling with CloudWatch alarms
 
 ---
 
+### Question 101
+A company has run a production Amazon RDS database at steady load for years and will continue for at least one more year. How can it reduce cost the MOST?
+
+A. Purchase RDS Reserved Instances  
+B. Switch to Spot Instances  
+C. Use Compute Savings Plans  
+D. Use S3 Intelligent-Tiering  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- RDS Reserved Instances give a significant discount for a 1 or 3-year commitment on steady usage
+- Option B: Spot is not available for RDS
+- Option C: Compute Savings Plans cover EC2, Fargate and Lambda but not RDS
+- Option D: Intelligent-Tiering is for S3 objects
+- Ghi nhớ (VI): RDS ổn định lâu dài = RDS Reserved Instances (Savings Plans không áp dụng cho RDS).
+
+**References:** Amazon RDS Reserved Instances
+</details>
+
+---
+
+### Question 102
+A company suspects many of its EC2 instances are over-provisioned. Which service gives right-sizing recommendations based on utilization?
+
+A. AWS Compute Optimizer  
+B. AWS Budgets  
+C. AWS Artifact  
+D. Amazon Route 53  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Compute Optimizer analyzes historical utilization and recommends optimal instance types and sizes
+- Option B: Budgets sets spending thresholds and alerts
+- Option C: Artifact provides compliance reports
+- Option D: Route 53 is DNS
+- Ghi nhớ (VI): Gợi ý đổi cỡ instance = Compute Optimizer.
+
+**References:** AWS Compute Optimizer
+</details>
+
+---
+
+### Question 103
+Private-subnet instances send terabytes to Amazon S3 through a NAT Gateway and data processing charges are high. How can the cost be reduced?
+
+A. Add a second NAT Gateway  
+B. Create an S3 gateway VPC endpoint  
+C. Move to a larger instance type  
+D. Enable S3 Transfer Acceleration  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Gateway endpoints for S3 have no charge and remove traffic from the NAT Gateway, eliminating its data processing fees for that traffic
+- Option A: A second NAT Gateway adds cost
+- Option C: Instance size does not affect NAT charges
+- Option D: Transfer Acceleration adds cost
+- Ghi nhớ (VI): Giảm phí NAT khi truy cập S3 = Gateway endpoint.
+
+**References:** VPC Gateway Endpoints, NAT Gateway pricing
+</details>
+
+---
+
+### Question 104
+Finance wants to see AWS cost broken down by project and team (chargeback). What should be done?
+
+A. Create a separate AWS account for every employee  
+B. Activate cost allocation tags and use AWS Cost Explorer  
+C. Use AWS Trusted Advisor  
+D. Enable AWS Shield  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Tag resources by project or team, activate them as cost allocation tags, and analyze the costs in Cost Explorer or Cost and Usage Reports
+- Option A: One account per employee is impractical
+- Option C: Trusted Advisor gives recommendations, not cost breakdown by tag
+- Option D: Shield is DDoS protection
+- Ghi nhớ (VI): Chia chi phí theo dự án/nhóm = cost allocation tags + Cost Explorer.
+
+**References:** Cost allocation tags, AWS Cost Explorer
+</details>
+
+---
+
 ## Summary
 
 ### Key Concepts Tested:

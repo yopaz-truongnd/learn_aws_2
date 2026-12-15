@@ -785,6 +785,108 @@ D. Organizational Lock
 
 ---
 
+### Question 101
+A company runs its database on Amazon RDS for MySQL. Which task is the customer's responsibility under the AWS Shared Responsibility Model?
+
+A. Patching the operating system of the underlying database host  
+B. Physical security of the data center  
+C. Managing database user permissions and the security group rules that allow access  
+D. Patching the hypervisor  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- With a managed service such as RDS, AWS manages the host OS, patching of the engine host and the hardware
+- The customer still owns configuration: database users and permissions, security groups, encryption settings and data
+- Option A: The OS of an RDS host is managed by AWS (you cannot even log in to it)
+- Option B: Physical security of data centers is always AWS's responsibility
+- Option D: The hypervisor belongs to AWS
+- Ghi nhớ (VI): AWS lo hạ tầng và OS của dịch vụ managed; bạn lo cấu hình, quyền truy cập, security group và dữ liệu.
+
+**References:** Shared Responsibility Model, Amazon RDS
+</details>
+
+---
+
+### Question 102
+A team wants to automate deployments with infrastructure as code, make small frequent reversible changes, and learn from operational failures. Which Well-Architected pillar does this describe?
+
+A. Reliability  
+B. Security  
+C. Cost Optimization  
+D. Operational Excellence  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: D**
+
+**Explanation:**
+- Operational Excellence includes performing operations as code, making frequent small reversible changes, refining procedures and learning from failures
+- Option A: Reliability focuses on recovering from failures and meeting demand
+- Option B: Security focuses on protecting data, systems and assets
+- Option C: Cost Optimization focuses on avoiding unnecessary spend
+- Ghi nhớ (VI): Operations as code, thay đổi nhỏ và hay, học từ lỗi = Operational Excellence.
+
+**References:** AWS Well-Architected Framework - Operational Excellence
+</details>
+
+---
+
+### Question 103
+A company is choosing an AWS Region for a new application. Which TWO factors should be considered? (Choose TWO.)
+
+A. Compliance and data residency requirements  
+B. Latency to the majority of users  
+C. The number of Edge Locations located inside the Region  
+D. The Region with the lowest IAM user limit  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A, B**
+
+**Explanation:**
+- Data residency and compliance rules can force data to stay in a specific country or Region
+- Latency to end users is a primary factor, so choose a Region close to them
+- Other factors: service availability in the Region and pricing, which differs between Regions
+- Option C: Edge Locations are a global network and are not a Region selection criterion
+- Option D: IAM is a global service and limits are not Region-specific
+- Ghi nhớ (VI): Chọn Region theo: tuân thủ/data residency, độ trễ, dịch vụ có sẵn, giá.
+
+**References:** AWS Global Infrastructure, Choosing a Region
+</details>
+
+---
+
+### Question 104
+A company wants to set up a secure, well-architected multi-account AWS environment quickly, with preventive guardrails and automated account provisioning. Which service should the company use?
+
+A. AWS Control Tower  
+B. AWS Cost Explorer  
+C. Amazon Inspector  
+D. AWS Trusted Advisor  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- AWS Control Tower sets up a landing zone on top of AWS Organizations with guardrails (SCPs and Config rules) and an account factory
+- Option B: Cost Explorer analyzes cost and usage
+- Option C: Inspector scans workloads for vulnerabilities
+- Option D: Trusted Advisor gives best-practice checks and recommendations
+- Ghi nhớ (VI): Landing zone nhiều account có guardrail = Control Tower.
+
+**References:** AWS Control Tower, AWS Organizations
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 27  

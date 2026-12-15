@@ -787,6 +787,158 @@ D. AWS Direct Connect
 
 ---
 
+### Question 101
+EC2 instances in a private subnet must access Amazon S3 without traversing the internet, at the lowest cost. What should be used?
+
+A. A NAT Gateway  
+B. An S3 gateway VPC endpoint  
+C. An AWS Direct Connect connection  
+D. A VPC peering connection  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- A gateway endpoint for S3 (and DynamoDB) adds a route in the route table and has no hourly or data processing charge
+- Traffic stays on the AWS network
+- Option A: A NAT Gateway works but adds hourly and data processing charges and uses the internet path
+- Option C: Direct Connect connects on-premises, not S3 from a private subnet
+- Option D: Peering connects VPCs
+- Ghi nhớ (VI): S3/DynamoDB từ private subnet, rẻ nhất = Gateway endpoint.
+
+**References:** VPC Gateway Endpoints
+</details>
+
+---
+
+### Question 102
+A company wants to expose a service running behind a Network Load Balancer to other VPCs and AWS accounts privately, even when their CIDR ranges overlap. Which solution should be used?
+
+A. VPC peering  
+B. AWS PrivateLink  
+C. An internet gateway  
+D. AWS Site-to-Site VPN  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- PrivateLink exposes a service through an endpoint service and interface endpoints with private connectivity and no CIDR overlap issues
+- Option A: Peering does not work with overlapping CIDR ranges and exposes whole networks
+- Option C: An internet gateway exposes traffic to the internet
+- Option D: VPN is for connecting to on-premises networks
+- Ghi nhớ (VI): Chia sẻ một dịch vụ riêng tư, CIDR trùng = PrivateLink.
+
+**References:** AWS PrivateLink
+</details>
+
+---
+
+### Question 103
+A company has 40 VPCs and an on-premises network that all need to communicate through a central hub. Which service simplifies this?
+
+A. VPC peering between every pair of VPCs  
+B. AWS Transit Gateway  
+C. AWS PrivateLink  
+D. Amazon Route 53 Resolver  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Transit Gateway is a regional network hub that connects VPCs and on-premises networks with hub-and-spoke routing
+- Option A: Full-mesh peering becomes unmanageable and is not transitive
+- Option C: PrivateLink exposes individual services
+- Option D: Resolver handles DNS
+- Ghi nhớ (VI): Nhiều VPC + on-premises, mô hình hub-and-spoke = Transit Gateway.
+
+**References:** AWS Transit Gateway
+</details>
+
+---
+
+### Question 104
+An application runs in two Regions. Users should normally reach the primary Region, and traffic should go to the secondary Region only when the primary fails health checks. Which Route 53 routing policy should be used?
+
+A. Weighted routing  
+B. Latency-based routing  
+C. Failover routing  
+D. Geolocation routing  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- Failover routing sends traffic to the primary and switches to the secondary when Route 53 health checks fail (active-passive)
+- Option A: Weighted splits traffic by percentage
+- Option B: Latency-based routes to the lowest-latency Region for active-active
+- Option D: Geolocation routes based on the user's location
+- Ghi nhớ (VI): Active-passive có health check = Failover; nhanh nhất = Latency.
+
+**References:** Amazon Route 53 routing policies
+</details>
+
+---
+
+### Question 105
+A company serves private content from an S3 bucket through Amazon CloudFront and wants users to access the content only through CloudFront, not directly from S3. What should be configured?
+
+A. Make the bucket public  
+B. CloudFront Origin Access Control (OAC) with a bucket policy allowing CloudFront  
+C. An S3 gateway endpoint  
+D. AWS WAF on the bucket  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- OAC lets CloudFront sign requests to a private S3 origin, and the bucket policy allows only the distribution
+- Option A: A public bucket allows direct access
+- Option C: A gateway endpoint is for VPC access to S3
+- Option D: WAF is not attached to S3 buckets
+- Ghi nhớ (VI): S3 riêng tư chỉ qua CloudFront = OAC (thay cho OAI).
+
+**References:** CloudFront Origin Access Control
+</details>
+
+---
+
+### Question 106
+A company uses AWS Direct Connect as its primary link to AWS and needs a low-cost backup path if the connection fails. What should it add?
+
+A. A second Direct Connect connection in the same location only  
+B. An AWS Site-to-Site VPN as a backup  
+C. An internet gateway  
+D. VPC peering  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- A Site-to-Site VPN over the internet is a common low-cost backup for Direct Connect
+- For maximum resilience use a second Direct Connect at a different location
+- Option A: The same location is a single point of failure and costs more
+- Option C: An internet gateway does not connect on-premises
+- Option D: Peering connects VPCs, not on-premises
+- Ghi nhớ (VI): Direct Connect chính + VPN dự phòng là phương án rẻ.
+
+**References:** AWS Direct Connect resiliency
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 21  

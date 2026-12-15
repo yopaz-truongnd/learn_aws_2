@@ -647,6 +647,131 @@ D. AWS Glue Streaming
 
 ---
 
+### Question 101
+A company stores large CSV files in S3 and runs SQL queries with Amazon Athena. Query cost and time must be reduced. What should be done?
+
+A. Store the data as compressed columnar files such as Parquet and partition it  
+B. Move the data to Amazon EBS  
+C. Increase the Athena concurrency  
+D. Convert the data to JSON  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Athena charges by data scanned, so columnar formats (Parquet, ORC), compression and partitioning reduce the amount scanned
+- Option B: Athena queries data in S3, not EBS
+- Option C: Concurrency does not reduce scanned data
+- Option D: JSON is row-based and larger
+- Ghi nhớ (VI): Giảm chi phí Athena = Parquet/ORC + nén + phân vùng.
+
+**References:** Amazon Athena best practices
+</details>
+
+---
+
+### Question 102
+A company needs to run complex analytical SQL queries across petabytes of structured data for business intelligence. Which service should be used?
+
+A. Amazon RDS for MySQL  
+B. Amazon Redshift  
+C. Amazon DynamoDB  
+D. Amazon ElastiCache  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Redshift is a petabyte-scale columnar data warehouse optimized for complex analytic queries
+- Option A: RDS is for transactional OLTP workloads
+- Option C: DynamoDB is a key-value NoSQL database
+- Option D: ElastiCache is an in-memory cache
+- Ghi nhớ (VI): Data warehouse, phân tích phức tạp = Redshift.
+
+**References:** Amazon Redshift
+</details>
+
+---
+
+### Question 103
+A business team wants interactive dashboards and visualizations built from data in S3, Athena and Redshift without managing servers. Which service should be used?
+
+A. Amazon QuickSight  
+B. AWS Glue  
+C. Amazon EMR  
+D. Amazon Kinesis Data Streams  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- QuickSight is a serverless business intelligence service for dashboards and visualizations
+- Option B: Glue is for ETL and the data catalog
+- Option C: EMR runs big data frameworks
+- Option D: Data Streams ingests streaming data
+- Ghi nhớ (VI): Dashboard BI = QuickSight.
+
+**References:** Amazon QuickSight
+</details>
+
+---
+
+### Question 104
+A company wants to build a central data lake in S3 with fine-grained, centrally managed access control to databases, tables and columns. Which service should be used?
+
+A. AWS Lake Formation  
+B. AWS WAF  
+C. Amazon Cognito  
+D. AWS Backup  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Lake Formation simplifies building a data lake and provides centralized fine-grained permissions on top of the Glue Data Catalog
+- Option B: WAF filters web traffic
+- Option C: Cognito handles app user identity
+- Option D: Backup manages backups
+- Ghi nhớ (VI): Phân quyền chi tiết cho data lake = Lake Formation.
+
+**References:** AWS Lake Formation
+</details>
+
+---
+
+### Question 105
+A company needs to ingest and analyze real-time streaming data with multiple consumers that can replay data from the last 7 days. Which service should be used?
+
+A. Amazon Kinesis Data Streams  
+B. Amazon SQS standard queue  
+C. Amazon SNS  
+D. AWS DataSync  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Kinesis Data Streams provides ordered, replayable streams with retention from 24 hours up to 365 days, and multiple consumers can read the same data
+- Option B: SQS deletes messages after processing and supports no replay
+- Option C: SNS pushes notifications and does not store streams
+- Option D: DataSync transfers files
+- Ghi nhớ (VI): Stream thời gian thực, nhiều consumer, phát lại = Kinesis Data Streams.
+
+**References:** Amazon Kinesis Data Streams
+</details>
+
+---
+
 ## Summary
 
 ### Key Concepts Tested:

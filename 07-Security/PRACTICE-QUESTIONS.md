@@ -1966,6 +1966,206 @@ D. Amazon Cognito
 
 ---
 
+### Question 101
+A company must encrypt S3 data using keys it controls, rotate the keys automatically each year, and audit every use of the key. Which option meets this?
+
+A. SSE-S3  
+B. SSE-KMS using an AWS KMS customer managed key with automatic rotation enabled  
+C. Storing data unencrypted in a private bucket  
+D. SSE-S3 with a bucket policy  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Customer managed KMS keys give control over the key policy, optional automatic annual rotation, and every use is logged in AWS CloudTrail
+- Option A: SSE-S3 keys are managed entirely by S3 and give no key-level control or audit
+- Option C: No encryption does not meet the requirement
+- Option D: A bucket policy does not provide key control
+- Ghi nhớ (VI): Muốn kiểm soát và audit khóa = SSE-KMS với customer managed key.
+
+**References:** AWS KMS, S3 server-side encryption
+</details>
+
+---
+
+### Question 102
+An application needs database credentials that are rotated automatically on a schedule without code changes to the rotation logic. Which service should be used?
+
+A. AWS Secrets Manager  
+B. Amazon S3  
+C. AWS Config  
+D. Amazon CloudWatch  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Secrets Manager stores secrets and can rotate them automatically, with built-in support for Amazon RDS credentials
+- Option B: S3 is object storage and does not rotate secrets
+- Option C: Config tracks resource configuration
+- Option D: CloudWatch monitors metrics and logs
+- Ghi nhớ (VI): Tự động xoay vòng mật khẩu DB = Secrets Manager (Parameter Store không tự rotate).
+
+**References:** AWS Secrets Manager
+</details>
+
+---
+
+### Question 103
+A public web application behind an Application Load Balancer must be protected against SQL injection and cross-site scripting attacks. Which service should be used?
+
+A. AWS Shield Standard  
+B. AWS WAF  
+C. Amazon GuardDuty  
+D. Amazon Inspector  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- AWS WAF filters Layer 7 HTTP(S) requests using rules such as managed rule sets for SQL injection and XSS and can be attached to ALB, CloudFront and API Gateway
+- Option A: Shield Standard protects against common network and transport layer DDoS
+- Option C: GuardDuty detects threats and does not filter requests
+- Option D: Inspector scans for vulnerabilities
+- Ghi nhớ (VI): SQL injection, XSS ở tầng ứng dụng = WAF.
+
+**References:** AWS WAF
+</details>
+
+---
+
+### Question 104
+A company wants advanced DDoS protection with access to a 24/7 response team and cost protection for scaling charges during an attack. Which service should it use?
+
+A. AWS Shield Standard  
+B. AWS Shield Advanced  
+C. AWS WAF only  
+D. Amazon Macie  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Shield Advanced adds enhanced DDoS detection, the AWS Shield Response Team and cost protection for attack-related scaling
+- Option A: Shield Standard is automatic and free and has no response team
+- Option C: WAF alone does not provide DDoS response support
+- Option D: Macie discovers sensitive data in S3
+- Ghi nhớ (VI): DDoS nâng cao + đội hỗ trợ = Shield Advanced.
+
+**References:** AWS Shield Advanced
+</details>
+
+---
+
+### Question 105
+A security team wants continuous detection of compromised EC2 instances, unusual API calls and cryptocurrency mining, by analyzing CloudTrail, VPC Flow Logs and DNS logs. Which service should be used?
+
+A. Amazon Macie  
+B. Amazon GuardDuty  
+C. AWS Config  
+D. AWS Artifact  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- GuardDuty is an intelligent threat detection service that analyzes CloudTrail, VPC Flow Logs and DNS logs
+- Option A: Macie finds sensitive data in S3
+- Option C: Config records configuration changes and compliance
+- Option D: Artifact provides compliance reports
+- Ghi nhớ (VI): Phát hiện mối đe dọa/hành vi bất thường = GuardDuty.
+
+**References:** Amazon GuardDuty
+</details>
+
+---
+
+### Question 106
+A company wants automated vulnerability scanning of its EC2 instances, container images in Amazon ECR and Lambda functions. Which service should be used?
+
+A. Amazon Inspector  
+B. Amazon GuardDuty  
+C. AWS WAF  
+D. Amazon Detective  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Amazon Inspector continuously scans EC2 instances, ECR images and Lambda functions for software vulnerabilities and network exposure
+- Option B: GuardDuty detects active threats, not software vulnerabilities
+- Option C: WAF filters web requests
+- Option D: Detective investigates the root cause of findings
+- Ghi nhớ (VI): Quét lỗ hổng phần mềm = Inspector.
+
+**References:** Amazon Inspector
+</details>
+
+---
+
+### Question 107
+A compliance team must find credit card numbers and other sensitive personal data stored across many S3 buckets. Which service should be used?
+
+A. Amazon Macie  
+B. Amazon Inspector  
+C. AWS Shield  
+D. AWS KMS  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Macie uses machine learning and pattern matching to discover and classify sensitive data such as PII and financial data in S3
+- Option B: Inspector scans for software vulnerabilities
+- Option C: Shield is for DDoS protection
+- Option D: KMS manages encryption keys and does not classify data
+- Ghi nhớ (VI): Tìm dữ liệu nhạy cảm (PII, thẻ tín dụng) trong S3 = Macie.
+
+**References:** Amazon Macie
+</details>
+
+---
+
+### Question 108
+A company wants to ensure that all requests to an S3 bucket use HTTPS only. What should be done?
+
+A. Enable versioning  
+B. Add a bucket policy that denies requests when aws:SecureTransport is false  
+C. Enable S3 Transfer Acceleration  
+D. Attach an IAM role to the bucket  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- A bucket policy with a Deny on the condition aws:SecureTransport = false blocks unencrypted HTTP requests
+- Option A: Versioning protects against overwrites and does not enforce HTTPS
+- Option C: Transfer Acceleration speeds up transfers
+- Option D: Buckets do not have IAM roles attached
+- Ghi nhớ (VI): Bắt buộc HTTPS = Deny khi aws:SecureTransport = false.
+
+**References:** S3 bucket policies, aws:SecureTransport
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 25  

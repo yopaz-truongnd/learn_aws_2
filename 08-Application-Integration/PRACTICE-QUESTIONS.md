@@ -1777,6 +1777,181 @@ D. AWS Glue Streaming
 
 ---
 
+### Question 101
+When an order is placed, three independent systems (billing, shipping, analytics) must each process the event reliably and separately. Which design is BEST?
+
+A. One SQS queue read by all three systems  
+B. An SNS topic with an SQS queue subscribed for each system  
+C. Three Lambda functions polling a DynamoDB table  
+D. An ALB sending the request to three instances  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- SNS to SQS fanout publishes once and delivers a copy to each queue, so every consumer processes independently and durably
+- Option A: A single queue delivers each message to only one consumer
+- Option C: Polling a table is inefficient and not event driven
+- Option D: A load balancer sends each request to one target
+- Ghi nhớ (VI): 1 sự kiện, nhiều hệ thống xử lý độc lập = SNS + SQS (fan-out).
+
+**References:** Amazon SNS, Amazon SQS fanout
+</details>
+
+---
+
+### Question 102
+An application requires that messages be processed in the exact order they are sent, exactly once. Which service fits?
+
+A. Amazon SQS standard queue  
+B. Amazon SQS FIFO queue  
+C. Amazon SNS standard topic  
+D. Amazon Kinesis Data Firehose  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- FIFO queues guarantee ordering and exactly-once processing (message group IDs preserve order within a group)
+- Option A: Standard queues provide at-least-once delivery and best-effort ordering
+- Option C: SNS standard topics do not guarantee order
+- Option D: Firehose delivers streaming data to destinations
+- Ghi nhớ (VI): Đúng thứ tự + không trùng = SQS FIFO.
+
+**References:** Amazon SQS FIFO queues
+</details>
+
+---
+
+### Question 103
+Some SQS messages repeatedly fail processing and block the team from investigating them. What should be configured?
+
+A. Increase the message retention period  
+B. A dead-letter queue (DLQ) with a maximum receive count  
+C. Switch to a FIFO queue  
+D. Enable long polling  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- After the configured number of failed receives SQS moves the message to a dead-letter queue so it can be inspected separately
+- Option A: Retention does not isolate failing messages
+- Option C: FIFO does not solve poison messages
+- Option D: Long polling reduces empty responses
+- Ghi nhớ (VI): Tin nhắn lỗi lặp lại = Dead-letter queue.
+
+**References:** SQS dead-letter queues
+</details>
+
+---
+
+### Question 104
+Messages in an SQS queue are being processed twice because processing takes longer than expected. What should be changed?
+
+A. Increase the visibility timeout  
+B. Decrease the retention period  
+C. Enable a DLQ only  
+D. Use a smaller batch size  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- While a consumer processes a message it is hidden for the visibility timeout; if processing takes longer the message reappears and is processed again, so increase the timeout
+- Option B: Retention controls how long messages are kept
+- Option C: A DLQ collects failing messages and does not prevent duplicates
+- Option D: Batch size does not fix the timeout mismatch
+- Ghi nhớ (VI): Xử lý lâu hơn visibility timeout => bị xử lý lại; tăng visibility timeout.
+
+**References:** SQS visibility timeout
+</details>
+
+---
+
+### Question 105
+A workflow must call several Lambda functions in sequence with branching logic, retries and error handling, and visual tracking of each execution. Which service should be used?
+
+A. Amazon SQS  
+B. AWS Step Functions  
+C. Amazon SNS  
+D. AWS Batch  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Step Functions orchestrates serverless workflows with state machines, built-in retries, error handling and a visual execution history
+- Option A: SQS decouples components but does not orchestrate
+- Option C: SNS delivers notifications
+- Option D: AWS Batch runs batch computing jobs
+- Ghi nhớ (VI): Điều phối nhiều bước, retry, rẽ nhánh = Step Functions.
+
+**References:** AWS Step Functions
+</details>
+
+---
+
+### Question 106
+A Lambda function must run every night at 2 AM without any servers. Which service should trigger it?
+
+A. Amazon EventBridge scheduled rule  
+B. Amazon SQS  
+C. AWS Direct Connect  
+D. Amazon Route 53  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- EventBridge can run a rule or scheduler on a cron or rate schedule and invoke Lambda
+- Option B: SQS queues messages and does not schedule
+- Option C: Direct Connect is a network connection
+- Option D: Route 53 is DNS
+- Ghi nhớ (VI): Chạy theo lịch = EventBridge (cron).
+
+**References:** Amazon EventBridge
+</details>
+
+---
+
+### Question 107
+A company wants to load streaming clickstream data into Amazon S3 and Amazon Redshift in near real time without writing or managing consumer applications. Which service should be used?
+
+A. Amazon Kinesis Data Streams with custom consumers  
+B. Amazon Kinesis Data Firehose  
+C. Amazon SQS  
+D. AWS Glue crawler  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Kinesis Data Firehose is fully managed and delivers streaming data to S3, Redshift, OpenSearch and other destinations with optional transformation
+- Option A: Data Streams needs custom consumers to be written and managed
+- Option C: SQS is for message queuing, not streaming delivery
+- Option D: A crawler discovers schemas
+- Ghi nhớ (VI): Đẩy stream vào S3/Redshift không cần code consumer = Firehose.
+
+**References:** Amazon Kinesis Data Firehose
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 46  

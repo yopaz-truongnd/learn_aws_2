@@ -871,6 +871,135 @@ E. Viewing billing information
 
 ---
 
+### Question 101
+A company wants developers to create IAM roles for their applications, but those roles must never be able to grant more than Amazon S3 and Amazon DynamoDB access. What should the company do?
+
+A. Attach a permissions boundary that allows only S3 and DynamoDB to the developers and require it when they create roles  
+B. Attach an identity-based policy to the roles that grants S3 and DynamoDB access  
+C. Create a resource-based policy on each S3 bucket  
+D. Enable MFA for every developer  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- A permissions boundary sets the MAXIMUM permissions an IAM entity can have, so delegated role creation stays inside that limit
+- Effective permissions are the intersection of the identity policy and the boundary
+- Option B: An identity policy grants permissions but does not cap what others can create
+- Option C: Resource-based policies control access to one resource, not what developers can delegate
+- Option D: MFA verifies identity and does not limit permissions
+- Ghi nhớ (VI): Permissions boundary = trần quyền; tự nó không cấp quyền nào.
+
+**References:** IAM Permissions Boundaries
+</details>
+
+---
+
+### Question 102
+A security team must ensure that no account in an AWS Organization can turn off AWS CloudTrail, even for account administrators. What is the BEST solution?
+
+A. Attach an IAM policy in every account  
+B. Apply a Service Control Policy (SCP) that denies cloudtrail:StopLogging and cloudtrail:DeleteTrail  
+C. Create an AWS Config rule to detect stopped trails  
+D. Enable Amazon GuardDuty  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- SCPs are preventive guardrails applied at the organization, OU or account level and cannot be overridden by account administrators
+- An explicit Deny in an SCP blocks the action even if an IAM policy allows it
+- SCPs do not grant permissions and do not affect the management account
+- Option A: Account admins can change IAM policies in their own account
+- Option C: Config rules are detective, they report after the fact and do not prevent
+- Option D: GuardDuty detects threats and does not block API calls
+- Ghi nhớ (VI): Muốn CẤM ở cấp tổ chức = SCP. Config/CloudTrail/GuardDuty chỉ phát hiện.
+
+**References:** Service Control Policies, AWS Organizations
+</details>
+
+---
+
+### Question 103
+An AWS Lambda function in Account A must read objects from an S3 bucket in Account B without using long-term credentials. What is the MOST secure solution?
+
+A. Create an IAM user in Account B and store its access keys in the Lambda environment variables  
+B. Create an IAM role in Account B that trusts the Lambda execution role in Account A, and have the function assume the role  
+C. Make the S3 bucket public  
+D. Copy the objects to Account A every night  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Cross-account access uses a role in the target account with a trust policy for the calling principal
+- The function calls sts:AssumeRole and receives temporary credentials
+- Option A: Long-term access keys in environment variables are a security risk
+- Option C: Public buckets expose data to everyone
+- Option D: Copying data adds cost and delay and is not access control
+- Ghi nhớ (VI): Cross-account = role + trust policy + AssumeRole, không dùng access key dài hạn.
+
+**References:** IAM cross-account roles, AWS STS
+</details>
+
+---
+
+### Question 104
+A company has 500 employees in a corporate Active Directory. They need single sign-on to several AWS accounts and applications, without creating IAM users in each account. Which service should be used?
+
+A. Create IAM users in every account  
+B. Amazon Cognito user pools  
+C. AWS IAM Identity Center connected to Active Directory  
+D. AWS STS GetSessionToken  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- IAM Identity Center provides workforce SSO to multiple AWS accounts and can use Active Directory or an external IdP as the identity source
+- Option A: This does not scale and creates credentials to manage
+- Option B: Cognito is for customers of your own web and mobile apps
+- Option D: GetSessionToken is used for MFA-protected API calls by existing IAM users
+- Ghi nhớ (VI): Nhân viên công ty SSO nhiều account = IAM Identity Center.
+
+**References:** AWS IAM Identity Center
+</details>
+
+---
+
+### Question 105
+A mobile app must let end users sign up, sign in with social identity providers such as Google, and then access AWS resources. Which service is designed for this?
+
+A. AWS IAM Identity Center  
+B. Amazon Cognito  
+C. AWS Directory Service  
+D. AWS Organizations  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Amazon Cognito provides user pools (sign-up and sign-in, social and SAML federation) and identity pools (temporary AWS credentials)
+- Option A: IAM Identity Center is for your workforce
+- Option C: Directory Service provides managed Active Directory
+- Option D: Organizations manages multiple AWS accounts
+- Ghi nhớ (VI): Người dùng app (khách hàng) = Cognito; nhân viên = IAM Identity Center.
+
+**References:** Amazon Cognito
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 20  

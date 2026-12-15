@@ -1035,6 +1035,158 @@ D. Amazon DynamoDB
 
 ---
 
+### Question 101
+A company runs a nightly image-processing batch job that is fault tolerant and can be interrupted and restarted. Which purchasing option is the MOST cost-effective?
+
+A. On-Demand Instances  
+B. Spot Instances  
+C. 3-year Standard Reserved Instances  
+D. Dedicated Hosts  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Spot Instances offer up to about 90% discount for spare capacity and suit fault-tolerant, flexible, interruptible workloads
+- Option A: On-Demand costs more and has no commitment benefit here
+- Option C: Reserved Instances suit steady, predictable usage, not a nightly job
+- Option D: Dedicated Hosts are for licensing or compliance needs and are the most expensive
+- Ghi nhớ (VI): Chịu được gián đoạn, batch = Spot; ổn định lâu dài = Reserved/Savings Plans.
+
+**References:** Amazon EC2 Spot Instances
+</details>
+
+---
+
+### Question 102
+A high performance computing (HPC) application needs the lowest possible network latency and highest throughput between its EC2 instances. Which placement group strategy should be used?
+
+A. Cluster  
+B. Spread  
+C. Partition  
+D. No placement group is needed  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- A cluster placement group packs instances close together in one AZ for low latency and high network throughput
+- Option B: Spread places instances on distinct hardware to reduce correlated failure
+- Option C: Partition separates groups of instances onto different racks for large distributed systems
+- Option D: Without a placement group latency is not optimized
+- Ghi nhớ (VI): Cluster = nhanh; Spread = tách phần cứng (tối đa 7/AZ); Partition = big data (Hadoop, Cassandra).
+
+**References:** EC2 Placement Groups
+</details>
+
+---
+
+### Question 103
+A company runs five critical EC2 instances and wants each one on separate underlying hardware so a single hardware failure affects only one instance. Which placement strategy should be used?
+
+A. Cluster placement group  
+B. Spread placement group  
+C. Default placement with Auto Scaling  
+D. Dedicated Instances  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- A spread placement group places each instance on distinct racks with separate power and network
+- Limit: up to 7 running instances per AZ per group
+- Option A: Cluster does the opposite and groups instances together
+- Option C: Default placement does not guarantee separate hardware
+- Option D: Dedicated Instances provide single-tenant hardware but not separation between your own instances
+- Ghi nhớ (VI): Ít instance quan trọng cần tách rack = Spread.
+
+**References:** EC2 Placement Groups
+</details>
+
+---
+
+### Question 104
+A gaming company needs a load balancer that handles millions of TCP requests per second with ultra-low latency and provides a static IP address per Availability Zone. Which should it use?
+
+A. Application Load Balancer  
+B. Network Load Balancer  
+C. Classic Load Balancer  
+D. Gateway Load Balancer  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Network Load Balancer works at Layer 4, handles millions of requests with ultra-low latency and supports static IPs and Elastic IPs per AZ
+- Option A: ALB works at Layer 7 (HTTP/HTTPS) and has no static IPs
+- Option C: Classic Load Balancer is legacy
+- Option D: Gateway Load Balancer deploys third-party virtual appliances
+- Ghi nhớ (VI): Static IP + TCP + hiệu năng cao = NLB; HTTP và định tuyến theo path = ALB.
+
+**References:** Elastic Load Balancing
+</details>
+
+---
+
+### Question 105
+An Auto Scaling group must keep the average CPU utilization of its instances at about 50% with the least configuration effort. Which scaling policy should be used?
+
+A. Simple scaling  
+B. Step scaling  
+C. Target tracking scaling  
+D. Scheduled scaling  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- Target tracking adjusts capacity automatically to keep a chosen metric near a target value, like a thermostat
+- Option A: Simple scaling needs manually defined alarms and cooldowns
+- Option B: Step scaling needs manually defined step adjustments
+- Option D: Scheduled scaling changes capacity at set times for predictable load
+- Ghi nhớ (VI): Giữ CPU quanh một mức = Target tracking.
+
+**References:** Amazon EC2 Auto Scaling policies
+</details>
+
+---
+
+### Question 106
+A containerized job runs for up to 45 minutes and the company does not want to manage servers. Which solution fits BEST?
+
+A. AWS Lambda with the timeout raised to 45 minutes  
+B. Amazon ECS with the AWS Fargate launch type  
+C. A self-managed Kubernetes cluster on EC2  
+D. Amazon EC2 Reserved Instances  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Fargate runs containers without managing servers and has no 15-minute limit
+- AWS Lambda has a maximum timeout of 15 minutes
+- Option A: Lambda cannot be configured above 15 minutes
+- Option C: A self-managed cluster requires managing nodes
+- Option D: EC2 requires managing servers
+- Ghi nhớ (VI): Lambda tối đa 15 phút; tác vụ dài, không muốn quản lý server = Fargate.
+
+**References:** AWS Fargate, AWS Lambda limits
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 28  

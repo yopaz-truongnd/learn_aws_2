@@ -536,6 +536,106 @@ D. Repurchase
 
 ---
 
+### Question 101
+A company must transfer 200 TB of data to AWS, but its internet bandwidth is limited and the transfer would take months. Which solution is MOST appropriate?
+
+A. AWS DataSync over the internet  
+B. AWS Snowball Edge devices  
+C. An S3 multipart upload  
+D. AWS Direct Connect ordered this week  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Snowball Edge physically ships storage devices to move tens to hundreds of terabytes offline in days
+- Option A: DataSync over a slow link would still take too long
+- Option C: Multipart upload does not fix limited bandwidth
+- Option D: Direct Connect takes weeks to provision
+- Ghi nhớ (VI): Dữ liệu rất lớn, mạng yếu = Snowball.
+
+**References:** AWS Snow Family
+</details>
+
+---
+
+### Question 102
+A company is migrating an on-premises Oracle database to Amazon Aurora PostgreSQL. Which combination of services should be used?
+
+A. AWS DMS only  
+B. AWS Schema Conversion Tool (SCT) and AWS DMS  
+C. AWS DataSync  
+D. AWS Snowcone  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- For heterogeneous migrations SCT converts the schema and code, and DMS migrates the data with ongoing replication
+- Option A: DMS alone does not convert the schema between different engines
+- Option C: DataSync moves files
+- Option D: Snowcone is an edge device for data transfer
+- Ghi nhớ (VI): Khác loại DB (Oracle sang Aurora PostgreSQL) = SCT + DMS.
+
+**References:** AWS DMS, AWS SCT
+</details>
+
+---
+
+### Question 103
+A company wants to automatically and securely transfer data from on-premises NFS file servers to Amazon S3 and Amazon EFS on a schedule over the network. Which service should it use?
+
+A. AWS DataSync  
+B. AWS Snowball  
+C. Amazon Kinesis  
+D. AWS Transfer Family  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- DataSync is an online data transfer service that automates and accelerates moving data between on-premises storage and AWS storage
+- Option B: Snowball is for offline transfer
+- Option C: Kinesis is for streaming data
+- Option D: Transfer Family offers SFTP and FTPS endpoints to S3 or EFS
+- Ghi nhớ (VI): Đồng bộ file online theo lịch = DataSync.
+
+**References:** AWS DataSync
+</details>
+
+---
+
+### Question 104
+A company wants to perform a lift-and-shift migration of its on-premises servers to EC2 with minimal downtime and minimal changes. Which service should it use?
+
+A. AWS Application Migration Service  
+B. Amazon Aurora  
+C. AWS Glue  
+D. AWS Lambda  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- AWS Application Migration Service replicates servers continuously and cuts over to EC2 with minimal downtime
+- Option B: Aurora is a database
+- Option C: Glue is an ETL service
+- Option D: Lambda is serverless compute
+- Ghi nhớ (VI): Lift-and-shift server = Application Migration Service.
+
+**References:** AWS Application Migration Service
+</details>
+
+---
+
 ## Summary
 
 ### Key Concepts Tested:

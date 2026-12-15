@@ -526,6 +526,132 @@ D. Import logs into Elasticsearch
 
 ---
 
+### Question 101
+A team notices that memory utilization of its EC2 instances does not appear in Amazon CloudWatch. What should they do?
+
+A. Enable detailed monitoring  
+B. Install and configure the CloudWatch agent on the instances  
+C. Enable VPC Flow Logs  
+D. Create a CloudTrail trail  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- EC2 does not publish memory or disk-usage metrics by default because the hypervisor cannot see inside the OS
+- The CloudWatch agent collects custom metrics such as memory and logs
+- Option A: Detailed monitoring only changes the interval to 1 minute for default metrics
+- Option C: Flow Logs capture network traffic
+- Option D: CloudTrail records API calls
+- Ghi nhớ (VI): Bộ nhớ EC2 không có sẵn = cài CloudWatch agent.
+
+**References:** Amazon CloudWatch agent
+</details>
+
+---
+
+### Question 102
+An administrator needs to find out which IAM user deleted a security group and when. Which service provides this information?
+
+A. Amazon CloudWatch Metrics  
+B. AWS CloudTrail  
+C. AWS Trusted Advisor  
+D. Amazon Inspector  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- CloudTrail records AWS API calls, including who made the call, when and from where
+- Option A: CloudWatch Metrics shows performance numbers
+- Option C: Trusted Advisor gives best-practice recommendations
+- Option D: Inspector scans for vulnerabilities
+- Ghi nhớ (VI): Ai làm gì, lúc nào = CloudTrail.
+
+**References:** AWS CloudTrail
+</details>
+
+---
+
+### Question 103
+Administrators need shell access to EC2 instances in private subnets without opening port 22, using bastion hosts or managing SSH keys, and with session activity logged. What should be used?
+
+A. AWS Systems Manager Session Manager  
+B. A bastion host in a public subnet  
+C. Amazon Inspector  
+D. AWS Direct Connect  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Session Manager gives browser or CLI shell access through IAM permissions, with no inbound ports, and can log sessions to S3 or CloudWatch Logs
+- Option B: A bastion host needs open ports and key management
+- Option C: Inspector is a scanner
+- Option D: Direct Connect is a network link
+- Ghi nhớ (VI): Vào EC2 không mở cổng 22, có log = Session Manager.
+
+**References:** AWS Systems Manager Session Manager
+</details>
+
+---
+
+### Question 104
+A company wants to continuously check that all EBS volumes are encrypted and be alerted about non-compliant resources. Which service should be used?
+
+A. AWS Config with a managed rule  
+B. Amazon CloudWatch dashboards  
+C. AWS X-Ray  
+D. Amazon Route 53  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- AWS Config evaluates resource configurations against rules (for example encrypted-volumes) and reports compliance
+- Option B: Dashboards only visualize metrics
+- Option C: X-Ray traces application requests
+- Option D: Route 53 is DNS
+- Ghi nhớ (VI): Kiểm tra cấu hình tuân thủ liên tục = AWS Config.
+
+**References:** AWS Config rules
+</details>
+
+---
+
+### Question 105
+A company wants an alarm whenever the word ERROR appears in application logs stored in CloudWatch Logs. What should be configured?
+
+A. A CloudWatch Logs metric filter and a CloudWatch alarm  
+B. A CloudTrail trail  
+C. An S3 event notification  
+D. A Route 53 health check  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- A metric filter turns matching log patterns into a CloudWatch metric, and an alarm can notify through SNS
+- Option B: CloudTrail records API activity, not application logs
+- Option C: S3 events relate to bucket objects
+- Option D: Health checks monitor endpoints
+- Ghi nhớ (VI): Cảnh báo theo từ khóa trong log = metric filter + alarm.
+
+**References:** CloudWatch Logs metric filters
+</details>
+
+---
+
 ## Summary
 
 ### Key Concepts Tested:

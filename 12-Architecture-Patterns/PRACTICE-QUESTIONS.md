@@ -546,6 +546,131 @@ D. Use Spot Instances
 
 ---
 
+### Question 101
+A company wants a disaster recovery strategy with the core data replicated and minimal resources running, accepting that it takes tens of minutes to scale up the full environment. Which strategy is this?
+
+A. Backup and restore  
+B. Pilot light  
+C. Warm standby  
+D. Multi-site active/active  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Pilot light keeps core components (such as the database) replicated and running, with application tiers switched off until a disaster
+- Option A: Backup and restore has the longest recovery time
+- Option C: Warm standby runs a scaled-down full environment for faster recovery
+- Option D: Active/active runs full capacity in multiple places at the highest cost
+- Ghi nhớ (VI): Chi phí thấp đến cao: backup-restore, pilot light, warm standby, multi-site.
+
+**References:** Disaster Recovery strategies
+</details>
+
+---
+
+### Question 102
+A business-critical application requires near-zero downtime and near-zero data loss during a Regional failure. Cost is not the main concern. Which DR strategy fits?
+
+A. Backup and restore  
+B. Pilot light  
+C. Multi-site active/active  
+D. Cold standby  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- Multi-site active/active runs the full workload in multiple Regions, so traffic continues with almost no downtime
+- Option A: Backup and restore recovers in hours
+- Option B: Pilot light needs time to scale
+- Option D: Cold standby requires a long recovery
+- Ghi nhớ (VI): RTO/RPO gần bằng 0 = Multi-site active/active.
+
+**References:** Disaster Recovery strategies
+</details>
+
+---
+
+### Question 103
+A company wants to host a static website for a global audience with the lowest cost, high availability and minimal operations. Which architecture is BEST?
+
+A. EC2 instances behind an Application Load Balancer  
+B. Amazon S3 static website hosting with Amazon CloudFront  
+C. A single large EC2 instance with Elastic IP  
+D. Amazon RDS  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- S3 provides highly durable static hosting and CloudFront caches content at edge locations worldwide for low latency and cost
+- Option A: EC2 and an ALB cost more and need management
+- Option C: A single instance is a single point of failure
+- Option D: RDS is a database, not a web host
+- Ghi nhớ (VI): Website tĩnh toàn cầu rẻ nhất = S3 + CloudFront.
+
+**References:** Static website hosting on S3 with CloudFront
+</details>
+
+---
+
+### Question 104
+A web tier receives sudden traffic spikes and a backend tier processes orders slowly. The company wants to avoid losing orders and scale workers automatically. Which design is BEST?
+
+A. Web tier calls the backend synchronously  
+B. Place an SQS queue between tiers and scale the worker Auto Scaling group on queue depth  
+C. Increase the web instance size  
+D. Use a single bigger backend instance  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- An SQS queue decouples tiers, buffers spikes and prevents message loss, while workers scale based on queue length
+- Option A: Synchronous calls fail or time out during spikes
+- Option C: Scaling up the web tier does not fix the backend
+- Option D: A single instance is a bottleneck and single point of failure
+- Ghi nhớ (VI): Đỉnh tải, không mất đơn hàng = SQS ở giữa + Auto Scaling theo độ dài queue.
+
+**References:** Decoupling with Amazon SQS
+</details>
+
+---
+
+### Question 105
+A startup wants a backend for a mobile app that automatically scales to zero, has no servers to manage, and stores JSON items. Which architecture fits?
+
+A. EC2 and RDS  
+B. Amazon API Gateway, AWS Lambda and Amazon DynamoDB  
+C. Elastic Beanstalk with Reserved Instances  
+D. A self-managed Kubernetes cluster  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- API Gateway, Lambda and DynamoDB are fully serverless, scale automatically and charge by usage
+- Option A: EC2 and RDS require capacity management
+- Option C: Beanstalk with Reserved Instances still runs servers
+- Option D: Kubernetes needs cluster management
+- Ghi nhớ (VI): Không quản lý server, tự co giãn = API Gateway + Lambda + DynamoDB.
+
+**References:** Serverless architectures on AWS
+</details>
+
+---
+
 ## Summary
 
 ### Key Concepts Tested:

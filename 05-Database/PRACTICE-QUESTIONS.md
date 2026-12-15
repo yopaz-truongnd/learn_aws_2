@@ -845,6 +845,183 @@ D. Amazon DynamoDB
 
 ---
 
+### Question 101
+A company runs a production Amazon RDS for MySQL database and needs automatic failover to a standby in another Availability Zone with no data loss. What should be configured?
+
+A. A Read Replica in the same AZ  
+B. A Multi-AZ deployment  
+C. Daily manual snapshots  
+D. An Amazon ElastiCache cluster  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Multi-AZ keeps a synchronously replicated standby in another AZ and fails over automatically
+- Option A: Read Replicas use asynchronous replication and are for scaling reads
+- Option C: Snapshots allow recovery but not automatic failover
+- Option D: ElastiCache is a caching layer
+- Ghi nhớ (VI): Multi-AZ = chịu lỗi (HA); Read Replica = tăng đọc.
+
+**References:** Amazon RDS Multi-AZ
+</details>
+
+---
+
+### Question 102
+Reporting queries on an RDS database are slowing down the production application. How can the load be offloaded with the LEAST change?
+
+A. Enable Multi-AZ and send reports to the standby  
+B. Create a Read Replica and point the reporting queries to it  
+C. Increase the retention of automated backups  
+D. Move the data to Amazon S3 Glacier  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Read Replicas serve read traffic using asynchronous replication, and can also be created in another Region
+- Option A: The Multi-AZ standby cannot be used for reads in a standard RDS Multi-AZ instance deployment
+- Option C: Backups do not offload queries
+- Option D: Glacier is archival and cannot run queries directly
+- Ghi nhớ (VI): Tách truy vấn báo cáo ra khỏi DB chính = Read Replica.
+
+**References:** Amazon RDS Read Replicas
+</details>
+
+---
+
+### Question 103
+A company needs a disaster recovery database in another Region with an RPO of about one second, a recovery time under a minute, and low-latency local reads in that Region. Which solution fits BEST?
+
+A. Copy RDS snapshots to another Region every hour  
+B. An RDS Read Replica in another Region that is promoted manually  
+C. Amazon Aurora Global Database  
+D. AWS DMS with ongoing replication to a self-managed database  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- Aurora Global Database replicates across Regions with typical lag under a second using dedicated infrastructure and can fail over in under a minute
+- The secondary Region serves local low-latency reads
+- Option A: Hourly snapshot copy gives an RPO of up to an hour
+- Option B: Manual promotion is slower and replication is less performant
+- Option D: A self-managed target adds operational overhead
+- Ghi nhớ (VI): DR đa Region, RPO ~1 giây = Aurora Global Database.
+
+**References:** Amazon Aurora Global Database
+</details>
+
+---
+
+### Question 104
+Many AWS Lambda functions open connections to an RDS database and during traffic spikes the database runs out of connections. What should a solutions architect recommend?
+
+A. Increase the Lambda memory  
+B. Use Amazon RDS Proxy  
+C. Switch to a larger Availability Zone  
+D. Enable S3 Transfer Acceleration  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- RDS Proxy pools and shares database connections, reducing connection storms from Lambda and improving failover time
+- Option A: Memory does not change the number of database connections
+- Option C: Availability Zones are not sized
+- Option D: Transfer Acceleration is an S3 feature
+- Ghi nhớ (VI): Lambda làm cạn kết nối DB = RDS Proxy.
+
+**References:** Amazon RDS Proxy
+</details>
+
+---
+
+### Question 105
+A new application has unpredictable, spiky traffic and the team does not want to plan capacity for its Amazon DynamoDB table. Which capacity mode should be used?
+
+A. Provisioned capacity with Auto Scaling disabled  
+B. On-demand capacity  
+C. Reserved capacity  
+D. Global Tables  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- On-demand mode scales automatically to serve requests and you pay per request, which suits unpredictable workloads
+- Option A: Fixed provisioned capacity can throttle during spikes
+- Option C: Reserved capacity is a discount for steady, predictable usage
+- Option D: Global Tables provide multi-Region replication, not capacity planning
+- Ghi nhớ (VI): Lưu lượng khó đoán = DynamoDB on-demand.
+
+**References:** Amazon DynamoDB capacity modes
+</details>
+
+---
+
+### Question 106
+A read-heavy DynamoDB application needs response times in microseconds without changing its application logic significantly. What should be added?
+
+A. Amazon DynamoDB Accelerator (DAX)  
+B. DynamoDB Streams  
+C. Amazon Aurora read replicas  
+D. AWS Global Accelerator  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- DAX is a fully managed in-memory cache for DynamoDB that reduces read latency from milliseconds to microseconds and is API-compatible
+- Option B: Streams capture item changes for processing
+- Option C: Aurora replicas are unrelated to DynamoDB
+- Option D: Global Accelerator improves network path performance to endpoints
+- Ghi nhớ (VI): Đọc DynamoDB nhanh cỡ micro giây = DAX.
+
+**References:** Amazon DynamoDB Accelerator
+</details>
+
+---
+
+### Question 107
+A company must encrypt an existing unencrypted Amazon RDS database. What is the correct approach?
+
+A. Modify the DB instance and enable encryption in place  
+B. Take a snapshot, copy the snapshot with encryption enabled, and restore a new DB instance from the encrypted copy  
+C. Enable S3 default encryption  
+D. Create a Read Replica and encrypt it later  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Encryption at rest cannot be turned on for an existing unencrypted instance
+- The standard method is snapshot, encrypted copy, then restore
+- Option A: In-place encryption is not supported
+- Option C: S3 settings do not affect RDS
+- Option D: A replica of an unencrypted instance cannot be encrypted separately
+- Ghi nhớ (VI): DB chưa mã hóa muốn mã hóa = snapshot, copy có mã hóa, restore.
+
+**References:** Encrypting Amazon RDS resources
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 22  
