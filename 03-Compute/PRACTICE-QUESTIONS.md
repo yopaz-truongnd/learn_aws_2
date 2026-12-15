@@ -1187,6 +1187,181 @@ D. Amazon EC2 Reserved Instances
 
 ---
 
+### Question 201
+A company wants EC2 instances for an application with a long initialization time to resume quickly with their in-memory state preserved after being stopped. What should be used?
+
+A. Stop and start the instance  
+B. EC2 Hibernate  
+C. Use an instance store volume  
+D. Terminate and relaunch  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- Hibernate saves the contents of RAM to the encrypted EBS root volume, and on start the instance resumes with its memory state and processes
+- Option A: A normal stop loses the RAM contents
+- Option C: Instance store data is lost when the instance stops
+- Option D: Termination loses everything
+- Ghi nhớ (VI): Giữ nguyên trạng thái RAM khi dừng = Hibernate.
+
+**References:** Amazon EC2 Hibernate
+</details>
+
+---
+
+### Question 202
+A company must use existing per-socket server-bound software licenses on AWS and needs visibility into physical sockets and cores. Which option should it choose?
+
+A. Shared tenancy On-Demand  
+B. Lambda  
+C. Spot Instances  
+D. Dedicated Hosts  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: D**
+
+**Explanation:**
+- Dedicated Hosts give a physical server dedicated to you and visibility into sockets and cores, which allows bring-your-own-license (BYOL) models
+- Option A: Shared tenancy gives no host-level visibility
+- Option B: Lambda abstracts servers away
+- Option C: Spot instances run on shared capacity that can be interrupted
+- Ghi nhớ (VI): BYOL theo socket/core = Dedicated Hosts.
+
+**References:** EC2 Dedicated Hosts
+</details>
+
+---
+
+### Question 203
+A latency-sensitive Lambda function suffers from cold starts after periods of inactivity. How can the cold starts be reduced?
+
+A. Move the function to a VPC  
+B. Reduce reserved concurrency to zero  
+C. Reduce the function timeout  
+D. Configure provisioned concurrency  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: D**
+
+**Explanation:**
+- Provisioned concurrency keeps a number of execution environments initialized and ready to respond in double-digit milliseconds, at an additional cost
+- Option A: VPC attachment does not remove cold starts
+- Option B: Reserved concurrency of zero would stop the function from running
+- Option C: The timeout does not affect initialization
+- Ghi nhớ (VI): Giảm cold start = Provisioned Concurrency (có phí); reserved concurrency miễn phí.
+
+**References:** Lambda provisioned concurrency
+</details>
+
+---
+
+### Question 204
+An Auto Scaling group behind an Application Load Balancer keeps instances that pass EC2 status checks but fail the application health check. What should be changed?
+
+A. Disable cross-zone load balancing  
+B. Increase the maximum size  
+C. Enable ELB health checks for the Auto Scaling group  
+D. Use a larger instance type  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- By default the group uses only EC2 status checks; enabling the ELB health check type lets Auto Scaling replace instances that the load balancer marks unhealthy
+- Option A: Cross-zone settings do not change health checks
+- Option B: Maximum size does not affect health replacement
+- Option D: Instance size does not fix an unhealthy application
+- Ghi nhớ (VI): ASG chỉ biết EC2 status check; bật ELB health check để thay instance lỗi ứng dụng.
+
+**References:** Auto Scaling health checks
+</details>
+
+---
+
+### Question 205
+A development team wants to upload its web application code and have AWS handle provisioning, load balancing, Auto Scaling and monitoring, while still allowing access to the underlying resources. Which service fits?
+
+A. AWS Elastic Beanstalk  
+B. AWS Direct Connect  
+C. Amazon Lightsail only  
+D. Amazon Athena  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Elastic Beanstalk is a PaaS: you upload code and it provisions and manages EC2, load balancers and Auto Scaling for you
+- Option B: Direct Connect is a network connection
+- Option C: Lightsail targets simple virtual servers and small apps and is not the standard answer
+- Option D: Athena queries data in S3
+- Ghi nhớ (VI): Tải code lên, AWS lo hạ tầng = Elastic Beanstalk.
+
+**References:** AWS Elastic Beanstalk
+</details>
+
+---
+
+### Question 206
+A company needs to run thousands of batch computing jobs, with AWS provisioning the right amount of compute based on job requirements and queue. Which service should be used?
+
+A. Amazon Cognito  
+B. AWS Batch  
+C. AWS WAF  
+D. Amazon CloudFront  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:**
+- AWS Batch plans, schedules and runs batch jobs on EC2 or Fargate, including Spot capacity, and provisions compute dynamically
+- Option A: Cognito manages user identity
+- Option C: WAF is a web application firewall
+- Option D: CloudFront is a CDN
+- Ghi nhớ (VI): Hàng nghìn job batch = AWS Batch.
+
+**References:** AWS Batch
+</details>
+
+---
+
+### Question 207
+A company hosts several microservices behind one Application Load Balancer and wants /api requests sent to one set of servers and /images requests to another. What feature should be used?
+
+A. Cross-zone load balancing  
+B. Connection draining  
+C. Sticky sessions  
+D. Path-based routing with listener rules and target groups  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: D**
+
+**Explanation:**
+- ALB listener rules can route requests by path or host to different target groups
+- Option A: Cross-zone spreads traffic across AZs
+- Option B: Connection draining finishes in-flight requests before deregistration
+- Option C: Sticky sessions keep a user on the same target
+- Ghi nhớ (VI): Phân luồng theo đường dẫn /api, /images = ALB path-based routing.
+
+**References:** Application Load Balancer routing
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 28  

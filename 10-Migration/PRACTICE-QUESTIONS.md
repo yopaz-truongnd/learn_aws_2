@@ -636,6 +636,156 @@ D. AWS Lambda
 
 ---
 
+### Question 201
+Before migrating, a company needs to discover its on-premises servers, collect configuration and utilization data and map application dependencies. Which service should be used?
+
+A. AWS Snowball  
+B. AWS Direct Connect  
+C. AWS Application Discovery Service  
+D. Amazon Aurora  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- Application Discovery Service collects server configuration, utilization and dependency data to plan migrations and feeds AWS Migration Hub
+- Option A: Snowball transfers data offline
+- Option B: Direct Connect is a network link
+- Option D: Aurora is a database
+- Ghi nhớ (VI): Khám phá server và phụ thuộc trước khi di chuyển = Application Discovery Service.
+
+**References:** AWS Application Discovery Service
+</details>
+
+---
+
+### Question 202
+A company must move 100 PB of data to AWS from its data center. Which service is designed for exabyte-scale transfer?
+
+A. AWS DataSync over the internet  
+B. AWS Snowcone  
+C. AWS Snowmobile  
+D. S3 Transfer Acceleration  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- Snowmobile is a truck-sized shipping container that transfers up to 100 PB per trip for exabyte-scale migrations
+- Option A: The internet would take far too long at this scale
+- Option B: Snowcone holds only a few terabytes
+- Option D: Transfer Acceleration still depends on network bandwidth
+- Ghi nhớ (VI): Hàng chục PB trở lên = Snowmobile.
+
+**References:** AWS Snow Family
+</details>
+
+---
+
+### Question 203
+A company's partners upload files using SFTP. The company wants to replace its on-premises SFTP server with a managed service that stores files in Amazon S3. Which service should it use?
+
+A. Amazon Kinesis  
+B. AWS Storage Gateway Volume Gateway  
+C. AWS Transfer Family  
+D. AWS DataSync  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- AWS Transfer Family offers managed SFTP, FTPS and FTP endpoints that store data in S3 or EFS
+- Option A: Kinesis is for streaming
+- Option B: Volume Gateway presents block storage
+- Option D: DataSync transfers data between storage systems but does not provide an SFTP endpoint
+- Ghi nhớ (VI): SFTP vào S3 = Transfer Family.
+
+**References:** AWS Transfer Family
+</details>
+
+---
+
+### Question 204
+A company migrates a production database with AWS DMS and needs the source database to remain operational with minimal downtime until cutover. What should be configured?
+
+A. Exporting to CSV files weekly  
+B. Stopping the source database during migration  
+C. A one-time full load only  
+D. Full load plus ongoing replication (change data capture)  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: D**
+
+**Explanation:**
+- DMS can perform a full load and then keep the target synchronized with change data capture so cutover downtime is short
+- Option A: Weekly exports leave a large gap
+- Option B: Stopping the source causes downtime
+- Option C: A one-time load leaves the target behind after it finishes
+- Ghi nhớ (VI): Di chuyển DB gần như không gián đoạn = full load + CDC.
+
+**References:** AWS DMS change data capture
+</details>
+
+---
+
+### Question 205
+A company moves its self-managed MySQL database to Amazon RDS for MySQL without changing the application architecture, to reduce administration. Which migration strategy is this?
+
+A. Replatform  
+B. Rehost  
+C. Refactor  
+D. Retire  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Replatform (lift, tinker and shift) makes small optimizations, such as moving to a managed database, without changing the core architecture
+- Option B: Rehost is a pure lift-and-shift with no changes
+- Option C: Refactor re-architects the application, for example to serverless
+- Option D: Retire decommissions the application
+- Ghi nhớ (VI): Rehost = nguyên xi; Replatform = chỉnh nhẹ (lên RDS); Refactor = thiết kế lại.
+
+**References:** 6 Rs of migration
+</details>
+
+---
+
+### Question 206
+A company wants to build a data-driven business case with an estimate of the cost of running its on-premises servers on AWS before it commits to migrating. Which service should be used?
+
+A. AWS Migration Evaluator  
+B. AWS Direct Connect  
+C. AWS Snowball  
+D. Amazon Aurora  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Migration Evaluator analyzes on-premises usage and produces a right-sized cost projection and business case for AWS
+- Option B: Direct Connect is a network link
+- Option C: Snowball transfers data offline
+- Option D: Aurora is a database
+- Ghi nhớ (VI): Dự toán chi phí/business case trước khi di chuyển = Migration Evaluator.
+
+**References:** AWS Migration Evaluator
+</details>
+
+---
+
 ## Summary
 
 ### Key Concepts Tested:

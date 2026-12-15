@@ -989,6 +989,248 @@ window.QUESTIONS = [
   ]
  },
  {
+  "id": "01-201",
+  "q": "Which statement BEST describes an AWS Availability Zone?",
+  "options": {
+   "A": "A global network of caching locations",
+   "B": "A logical grouping of AWS accounts",
+   "C": "One or more discrete data centers with redundant power, networking and connectivity in an AWS Region",
+   "D": "A single physical server in an AWS data center"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• An Availability Zone is one or more discrete data centers, physically separate within a Region, with independent power, cooling and networking\n• Deploying across multiple AZs protects against a single data center failure\n• Option A: That describes Edge Locations used by CloudFront\n• Option B: That describes AWS Organizations\n• Option D: An AZ is far larger than a single server\n• Ghi nhớ (VI): AZ = một hoặc nhiều data center tách biệt trong một Region; dùng nhiều AZ để chịu lỗi.",
+  "module": "AWS Fundamentals",
+  "multi": false,
+  "why": [
+   "Deploying across multiple AZs protects against a single data center failure.",
+   "Ghi nhớ (VI): AZ = một hoặc nhiều data center tách biệt trong một Region.",
+   "Dùng nhiều AZ để chịu lỗi."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "That describes Edge Locations used by CloudFront."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "That describes AWS Organizations."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "An AZ is far larger than a single server."
+   }
+  ]
+ },
+ {
+  "id": "01-202",
+  "q": "A company runs production workloads and needs 24/7 phone, email and chat access to Cloud Support Engineers plus the full set of AWS Trusted Advisor checks, at a moderate cost. Which AWS Support plan is the LOWEST-cost option that meets this?",
+  "options": {
+   "A": "Business",
+   "B": "Basic",
+   "C": "Developer",
+   "D": "Enterprise"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• The Business plan provides 24/7 phone, email and chat access to Cloud Support Engineers and the full set of Trusted Advisor checks\n• It is the lowest tier suitable for production workloads\n• Option B: Basic has no technical support and limited Trusted Advisor checks\n• Option C: Developer offers business-hours email support only\n• Option D: Enterprise meets the need but costs more and is not the lowest-cost option\n• Ghi nhớ (VI): Production + hỗ trợ 24/7 + đủ Trusted Advisor = Business; có TAM riêng = Enterprise.",
+  "module": "AWS Fundamentals",
+  "multi": false,
+  "why": [
+   "It is the lowest tier suitable for production workloads.",
+   "Ghi nhớ (VI): Production + hỗ trợ 24/7 + đủ Trusted Advisor = Business.",
+   "Có TAM riêng = Enterprise."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Basic has no technical support and limited Trusted Advisor checks."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Developer offers business-hours email support only."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Enterprise meets the need but costs more and is not the lowest-cost option."
+   }
+  ]
+ },
+ {
+  "id": "01-203",
+  "q": "An auditor asks the company for AWS's SOC and PCI compliance reports. Where can the company download them on demand?",
+  "options": {
+   "A": "AWS Artifact",
+   "B": "Amazon Inspector",
+   "C": "AWS Trusted Advisor",
+   "D": "AWS Config"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• AWS Artifact is a self-service portal for on-demand access to AWS compliance reports and agreements\n• Option B: Inspector scans workloads for vulnerabilities\n• Option C: Trusted Advisor provides best-practice recommendations\n• Option D: Config tracks your own resource configurations\n• Ghi nhớ (VI): Báo cáo tuân thủ của AWS (SOC, PCI) = AWS Artifact.",
+  "module": "AWS Fundamentals",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Báo cáo tuân thủ của AWS (SOC, PCI) = AWS Artifact."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Inspector scans workloads for vulnerabilities."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Trusted Advisor provides best-practice recommendations."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Config tracks your own resource configurations."
+   }
+  ]
+ },
+ {
+  "id": "01-204",
+  "q": "A company wants a personalized view of AWS service events that may affect its own resources, such as a scheduled maintenance for an EC2 instance. Which service should it use?",
+  "options": {
+   "A": "AWS Health Dashboard",
+   "B": "AWS Trusted Advisor",
+   "C": "Amazon CloudWatch",
+   "D": "AWS CloudTrail"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• The AWS Health Dashboard shows the health of AWS services and events that specifically affect your resources, and can trigger notifications through EventBridge\n• Option B: Trusted Advisor gives best-practice checks\n• Option C: CloudWatch monitors your metrics and logs\n• Option D: CloudTrail records API calls\n• Ghi nhớ (VI): Sự cố/bảo trì của AWS ảnh hưởng tài nguyên của bạn = AWS Health Dashboard.",
+  "module": "AWS Fundamentals",
+  "multi": false,
+  "why": [
+   "The AWS Health Dashboard shows the health of AWS services and events that specifically affect your resources, and can trigger notifications through EventBridge.",
+   "Ghi nhớ (VI): Sự cố/bảo trì của AWS ảnh hưởng tài nguyên của bạn = AWS Health Dashboard."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Trusted Advisor gives best-practice checks."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "CloudWatch monitors your metrics and logs."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "CloudTrail records API calls."
+   }
+  ]
+ },
+ {
+  "id": "01-206",
+  "q": "A company wants a free, structured review of its workload against the six Well-Architected pillars with improvement guidance. Which tool should it use?",
+  "options": {
+   "A": "AWS Snowball",
+   "B": "AWS Cost Explorer",
+   "C": "AWS Systems Manager",
+   "D": "AWS Well-Architected Tool"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• The AWS Well-Architected Tool lets you define a workload, answer questions per pillar, and receive prioritized improvement guidance\n• Option A: Snowball moves data offline\n• Option B: Cost Explorer analyzes spending\n• Option C: Systems Manager manages operations on resources\n• Ghi nhớ (VI): Đánh giá workload theo 6 trụ cột = Well-Architected Tool.",
+  "module": "AWS Fundamentals",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Đánh giá workload theo 6 trụ cột = Well-Architected Tool."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Snowball moves data offline."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Cost Explorer analyzes spending."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Systems Manager manages operations on resources."
+   }
+  ]
+ },
+ {
+  "id": "01-207",
+  "q": "Which task can ONLY be performed with the AWS account root user credentials?",
+  "options": {
+   "A": "Launching an EC2 instance",
+   "B": "Closing the AWS account",
+   "C": "Creating an IAM user",
+   "D": "Creating an S3 bucket"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• Some tasks require the root user, such as closing the account, changing the account name or email, and changing the support plan\n• Daily tasks should use IAM users or roles\n• Option A: EC2 instances can be launched with IAM permissions\n• Option C: IAM administrators can create IAM users\n• Option D: Buckets can be created with IAM permissions\n• Ghi nhớ (VI): Chỉ root mới đóng được account; việc hàng ngày không dùng root.",
+  "module": "AWS Fundamentals",
+  "multi": false,
+  "why": [
+   "Some tasks require the root user, such as closing the account, changing the account name or email, and changing the support plan.",
+   "Daily tasks should use IAM users or roles.",
+   "Ghi nhớ (VI): Chỉ root mới đóng được account.",
+   "Việc hàng ngày không dùng root."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "EC2 instances can be launched with IAM permissions."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "IAM administrators can create IAM users."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Buckets can be created with IAM permissions."
+   }
+  ]
+ },
+ {
   "id": "02-1",
   "q": "An application running on Amazon EC2 instances needs to access objects in an Amazon S3 bucket. What is the MOST secure way to grant this access?",
   "options": {
@@ -1899,6 +2141,243 @@ window.QUESTIONS = [
      "D"
     ],
     "t": "Organizations manages multiple AWS accounts."
+   }
+  ]
+ },
+ {
+  "id": "02-201",
+  "q": "An IAM user has an identity policy that allows s3:DeleteObject on a bucket, but a bucket policy contains an explicit Deny for s3:DeleteObject for that user. What is the result?",
+  "options": {
+   "A": "The delete is allowed if the user has MFA",
+   "B": "The result depends on which policy was created first",
+   "C": "The delete is allowed because the identity policy allows it",
+   "D": "The delete is denied because an explicit Deny always overrides an Allow"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• IAM policy evaluation: everything is denied by default, an explicit Allow grants access, and an explicit Deny always overrides any Allow\n• Option A: MFA does not override an explicit Deny\n• Option B: Creation order is irrelevant\n• Option C: An Allow cannot override an explicit Deny\n• Ghi nhớ (VI): Explicit Deny > Allow > Implicit Deny.",
+  "module": "IAM",
+  "multi": false,
+  "why": [
+   "IAM policy evaluation: everything is denied by default, an explicit Allow grants access, and an explicit Deny always overrides any Allow.",
+   "Ghi nhớ (VI): Explicit Deny > Allow > Implicit Deny."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "MFA does not override an explicit Deny."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Creation order is irrelevant."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "An Allow cannot override an explicit Deny."
+   }
+  ]
+ },
+ {
+  "id": "02-202",
+  "q": "A security team wants to identify S3 buckets, IAM roles and KMS keys that are shared with external accounts or the public. Which service should be used?",
+  "options": {
+   "A": "AWS Shield",
+   "B": "Amazon Inspector",
+   "C": "IAM Access Analyzer",
+   "D": "Amazon Detective"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• IAM Access Analyzer analyzes resource policies and reports resources that are accessible from outside your account or organization\n• Option A: Shield protects against DDoS\n• Option B: Inspector scans for vulnerabilities\n• Option D: Detective investigates findings and root causes\n• Ghi nhớ (VI): Tìm tài nguyên đang chia sẻ ra ngoài = IAM Access Analyzer.",
+  "module": "IAM",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Tìm tài nguyên đang chia sẻ ra ngoài = IAM Access Analyzer."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Shield protects against DDoS."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Inspector scans for vulnerabilities."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Detective investigates findings and root causes."
+   }
+  ]
+ },
+ {
+  "id": "02-203",
+  "q": "A Lambda function needs to write items to a DynamoDB table. What is the recommended way to grant the permission?",
+  "options": {
+   "A": "Attach an IAM execution role with DynamoDB permissions to the function",
+   "B": "Make the table public",
+   "C": "Use the root account",
+   "D": "Embed IAM user access keys in the function code"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Lambda assumes its execution role to get temporary credentials, so no secrets are stored in code\n• Option B: DynamoDB tables cannot be made public like that and it would be insecure\n• Option C: Root should never be used for applications\n• Option D: Embedded keys can leak\n• Ghi nhớ (VI): Lambda truy cập dịch vụ khác qua execution role.",
+  "module": "IAM",
+  "multi": false,
+  "why": [
+   "Lambda assumes its execution role to get temporary credentials, so no secrets are stored in code.",
+   "Ghi nhớ (VI): Lambda truy cập dịch vụ khác qua execution role."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "DynamoDB tables cannot be made public like that and it would be insecure."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Root should never be used for applications."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Embedded keys can leak."
+   }
+  ]
+ },
+ {
+  "id": "02-204",
+  "q": "An auditor needs a list of all IAM users showing the status of their passwords, access keys and MFA devices. Which feature provides this?",
+  "options": {
+   "A": "AWS Config timeline",
+   "B": "CloudTrail event history",
+   "C": "IAM credential report",
+   "D": "IAM Access Advisor only"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• The IAM credential report lists all users in the account and the status of their credentials, including password age, access key age and MFA\n• Option A: Config shows configuration history\n• Option B: CloudTrail shows API activity\n• Option D: Access Advisor shows last accessed services per entity, not a full credential list\n• Ghi nhớ (VI): Danh sách credential/MFA của mọi user = Credential report.",
+  "module": "IAM",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Danh sách credential/MFA của mọi user = Credential report."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Config shows configuration history."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "CloudTrail shows API activity."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Access Advisor shows last accessed services per entity, not a full credential list."
+   }
+  ]
+ },
+ {
+  "id": "02-205",
+  "q": "A company wants to allow users to manage their own IAM credentials only when they have signed in with MFA. How can this be enforced?",
+  "options": {
+   "A": "Place the users in a private subnet",
+   "B": "Enable CloudTrail",
+   "C": "Add a condition on aws:MultiFactorAuthPresent in the IAM policy",
+   "D": "Use an S3 bucket policy"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• The global condition key aws:MultiFactorAuthPresent lets a policy allow or deny actions depending on whether the request was authenticated with MFA\n• Option A: Subnets do not apply to IAM users\n• Option B: CloudTrail only logs activity\n• Option D: A bucket policy controls S3 access only\n• Ghi nhớ (VI): Bắt buộc MFA trong policy = điều kiện aws:MultiFactorAuthPresent.",
+  "module": "IAM",
+  "multi": false,
+  "why": [
+   "The global condition key aws:MultiFactorAuthPresent lets a policy allow or deny actions depending on whether the request was authenticated with MFA.",
+   "Ghi nhớ (VI): Bắt buộc MFA trong policy = điều kiện aws:MultiFactorAuthPresent."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Subnets do not apply to IAM users."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "CloudTrail only logs activity."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "A bucket policy controls S3 access only."
+   }
+  ]
+ },
+ {
+  "id": "02-206",
+  "q": "A mobile app needs temporary AWS credentials for users who authenticated with a web identity provider such as Google. Which API call supports this?",
+  "options": {
+   "A": "GetSessionToken",
+   "B": "CreateAccessKey",
+   "C": "AttachRolePolicy",
+   "D": "AssumeRoleWithWebIdentity"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• AssumeRoleWithWebIdentity returns temporary credentials for users authenticated through an OIDC or web identity provider (Cognito identity pools wrap this)\n• Option A: GetSessionToken is for IAM users that need MFA-protected credentials\n• Option B: CreateAccessKey creates long-term keys\n• Option C: AttachRolePolicy attaches a policy to a role\n• Ghi nhớ (VI): Đăng nhập Google/Facebook rồi lấy credential tạm = AssumeRoleWithWebIdentity.",
+  "module": "IAM",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Đăng nhập Google/Facebook rồi lấy credential tạm = AssumeRoleWithWebIdentity."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "GetSessionToken is for IAM users that need MFA-protected credentials."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "CreateAccessKey creates long-term keys."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "AttachRolePolicy attaches a policy to a role."
    }
   ]
  },
@@ -3070,6 +3549,287 @@ window.QUESTIONS = [
   ]
  },
  {
+  "id": "03-201",
+  "q": "A company wants EC2 instances for an application with a long initialization time to resume quickly with their in-memory state preserved after being stopped. What should be used?",
+  "options": {
+   "A": "Stop and start the instance",
+   "B": "EC2 Hibernate",
+   "C": "Use an instance store volume",
+   "D": "Terminate and relaunch"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• Hibernate saves the contents of RAM to the encrypted EBS root volume, and on start the instance resumes with its memory state and processes\n• Option A: A normal stop loses the RAM contents\n• Option C: Instance store data is lost when the instance stops\n• Option D: Termination loses everything\n• Ghi nhớ (VI): Giữ nguyên trạng thái RAM khi dừng = Hibernate.",
+  "module": "Compute",
+  "multi": false,
+  "why": [
+   "Hibernate saves the contents of RAM to the encrypted EBS root volume, and on start the instance resumes with its memory state and processes.",
+   "Ghi nhớ (VI): Giữ nguyên trạng thái RAM khi dừng = Hibernate."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "A normal stop loses the RAM contents."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Instance store data is lost when the instance stops."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Termination loses everything."
+   }
+  ]
+ },
+ {
+  "id": "03-202",
+  "q": "A company must use existing per-socket server-bound software licenses on AWS and needs visibility into physical sockets and cores. Which option should it choose?",
+  "options": {
+   "A": "Shared tenancy On-Demand",
+   "B": "Lambda",
+   "C": "Spot Instances",
+   "D": "Dedicated Hosts"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• Dedicated Hosts give a physical server dedicated to you and visibility into sockets and cores, which allows bring-your-own-license (BYOL) models\n• Option A: Shared tenancy gives no host-level visibility\n• Option B: Lambda abstracts servers away\n• Option C: Spot instances run on shared capacity that can be interrupted\n• Ghi nhớ (VI): BYOL theo socket/core = Dedicated Hosts.",
+  "module": "Compute",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): BYOL theo socket/core = Dedicated Hosts."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Shared tenancy gives no host-level visibility."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Lambda abstracts servers away."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Spot instances run on shared capacity that can be interrupted."
+   }
+  ]
+ },
+ {
+  "id": "03-203",
+  "q": "A latency-sensitive Lambda function suffers from cold starts after periods of inactivity. How can the cold starts be reduced?",
+  "options": {
+   "A": "Move the function to a VPC",
+   "B": "Reduce reserved concurrency to zero",
+   "C": "Reduce the function timeout",
+   "D": "Configure provisioned concurrency"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• Provisioned concurrency keeps a number of execution environments initialized and ready to respond in double-digit milliseconds, at an additional cost\n• Option A: VPC attachment does not remove cold starts\n• Option B: Reserved concurrency of zero would stop the function from running\n• Option C: The timeout does not affect initialization\n• Ghi nhớ (VI): Giảm cold start = Provisioned Concurrency (có phí); reserved concurrency miễn phí.",
+  "module": "Compute",
+  "multi": false,
+  "why": [
+   "Provisioned concurrency keeps a number of execution environments initialized and ready to respond in double-digit milliseconds, at an additional cost.",
+   "Ghi nhớ (VI): Giảm cold start = Provisioned Concurrency (có phí)",
+   "Reserved concurrency miễn phí."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "VPC attachment does not remove cold starts."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Reserved concurrency of zero would stop the function from running."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "The timeout does not affect initialization."
+   }
+  ]
+ },
+ {
+  "id": "03-204",
+  "q": "An Auto Scaling group behind an Application Load Balancer keeps instances that pass EC2 status checks but fail the application health check. What should be changed?",
+  "options": {
+   "A": "Disable cross-zone load balancing",
+   "B": "Increase the maximum size",
+   "C": "Enable ELB health checks for the Auto Scaling group",
+   "D": "Use a larger instance type"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• By default the group uses only EC2 status checks; enabling the ELB health check type lets Auto Scaling replace instances that the load balancer marks unhealthy\n• Option A: Cross-zone settings do not change health checks\n• Option B: Maximum size does not affect health replacement\n• Option D: Instance size does not fix an unhealthy application\n• Ghi nhớ (VI): ASG chỉ biết EC2 status check; bật ELB health check để thay instance lỗi ứng dụng.",
+  "module": "Compute",
+  "multi": false,
+  "why": [
+   "By default the group uses only EC2 status checks.",
+   "Enabling the ELB health check type lets Auto Scaling replace instances that the load balancer marks unhealthy.",
+   "Ghi nhớ (VI): ASG chỉ biết EC2 status check.",
+   "Bật ELB health check để thay instance lỗi ứng dụng."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Cross-zone settings do not change health checks."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Maximum size does not affect health replacement."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Instance size does not fix an unhealthy application."
+   }
+  ]
+ },
+ {
+  "id": "03-205",
+  "q": "A development team wants to upload its web application code and have AWS handle provisioning, load balancing, Auto Scaling and monitoring, while still allowing access to the underlying resources. Which service fits?",
+  "options": {
+   "A": "AWS Elastic Beanstalk",
+   "B": "AWS Direct Connect",
+   "C": "Amazon Lightsail only",
+   "D": "Amazon Athena"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Elastic Beanstalk is a PaaS: you upload code and it provisions and manages EC2, load balancers and Auto Scaling for you\n• Option B: Direct Connect is a network connection\n• Option C: Lightsail targets simple virtual servers and small apps and is not the standard answer\n• Option D: Athena queries data in S3\n• Ghi nhớ (VI): Tải code lên, AWS lo hạ tầng = Elastic Beanstalk.",
+  "module": "Compute",
+  "multi": false,
+  "why": [
+   "Elastic Beanstalk is a PaaS: you upload code and it provisions and manages EC2, load balancers and Auto Scaling for you.",
+   "Ghi nhớ (VI): Tải code lên, AWS lo hạ tầng = Elastic Beanstalk."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Direct Connect is a network connection."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Lightsail targets simple virtual servers and small apps and is not the standard answer."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Athena queries data in S3."
+   }
+  ]
+ },
+ {
+  "id": "03-206",
+  "q": "A company needs to run thousands of batch computing jobs, with AWS provisioning the right amount of compute based on job requirements and queue. Which service should be used?",
+  "options": {
+   "A": "Amazon Cognito",
+   "B": "AWS Batch",
+   "C": "AWS WAF",
+   "D": "Amazon CloudFront"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• AWS Batch plans, schedules and runs batch jobs on EC2 or Fargate, including Spot capacity, and provisions compute dynamically\n• Option A: Cognito manages user identity\n• Option C: WAF is a web application firewall\n• Option D: CloudFront is a CDN\n• Ghi nhớ (VI): Hàng nghìn job batch = AWS Batch.",
+  "module": "Compute",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Hàng nghìn job batch = AWS Batch."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Cognito manages user identity."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "WAF is a web application firewall."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "CloudFront is a CDN."
+   }
+  ]
+ },
+ {
+  "id": "03-207",
+  "q": "A company hosts several microservices behind one Application Load Balancer and wants /api requests sent to one set of servers and /images requests to another. What feature should be used?",
+  "options": {
+   "A": "Cross-zone load balancing",
+   "B": "Connection draining",
+   "C": "Sticky sessions",
+   "D": "Path-based routing with listener rules and target groups"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• ALB listener rules can route requests by path or host to different target groups\n• Option A: Cross-zone spreads traffic across AZs\n• Option B: Connection draining finishes in-flight requests before deregistration\n• Option C: Sticky sessions keep a user on the same target\n• Ghi nhớ (VI): Phân luồng theo đường dẫn /api, /images = ALB path-based routing.",
+  "module": "Compute",
+  "multi": false,
+  "why": [
+   "ALB listener rules can route requests by path or host to different target groups.",
+   "Ghi nhớ (VI): Phân luồng theo đường dẫn /api, /images = ALB path-based routing."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Cross-zone spreads traffic across AZs."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Connection draining finishes in-flight requests before deregistration."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Sticky sessions keep a user on the same target."
+   }
+  ]
+ },
+ {
   "id": "04-1",
   "q": "A company needs to store frequently accessed data with the lowest latency and highest throughput. Cost is not the primary concern. Which S3 storage class should be used?",
   "options": {
@@ -4056,6 +4816,302 @@ window.QUESTIONS = [
      "D"
     ],
     "t": "A bucket policy can be changed by an administrator."
+   }
+  ]
+ },
+ {
+  "id": "04-201",
+  "q": "A company wants to give a customer temporary permission to download a private object from S3 without creating an IAM user. What should be used?",
+  "options": {
+   "A": "Enable MFA Delete",
+   "B": "Make the bucket public",
+   "C": "Share the root credentials",
+   "D": "Generate an S3 pre-signed URL with an expiry"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• A pre-signed URL grants time-limited access to a specific object using the permissions of the identity that created it\n• Option A: MFA Delete protects against deletion\n• Option B: A public bucket exposes everything\n• Option C: Root credentials must never be shared\n• Ghi nhớ (VI): Chia sẻ tạm thời một object riêng tư = pre-signed URL.",
+  "module": "Storage",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Chia sẻ tạm thời một object riêng tư = pre-signed URL."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Pre-signed URL grants time-limited access to a specific object using the permissions of the identity that created it."
+   },
+   {
+    "l": [
+     "A"
+    ],
+    "t": "MFA Delete protects against deletion."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "A public bucket exposes everything."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Root credentials must never be shared."
+   }
+  ]
+ },
+ {
+  "id": "04-202",
+  "q": "Users around the world upload large files to a single S3 bucket in us-east-1, and uploads from distant locations are slow. Which feature improves upload speed?",
+  "options": {
+   "A": "S3 Lifecycle",
+   "B": "S3 Transfer Acceleration",
+   "C": "S3 Versioning",
+   "D": "S3 Object Lock"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• Transfer Acceleration routes uploads to the nearest edge location and then over the AWS backbone to the bucket\n• Option A: Lifecycle moves or expires objects\n• Option C: Versioning keeps object versions\n• Option D: Object Lock provides WORM protection\n• Ghi nhớ (VI): Upload xa, chậm = Transfer Acceleration.",
+  "module": "Storage",
+  "multi": false,
+  "why": [
+   "Transfer Acceleration routes uploads to the nearest edge location and then over the AWS backbone to the bucket.",
+   "Ghi nhớ (VI): Upload xa, chậm = Transfer Acceleration."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Lifecycle moves or expires objects."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Versioning keeps object versions."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Object Lock provides WORM protection."
+   }
+  ]
+ },
+ {
+  "id": "04-203",
+  "q": "An application must upload files up to 8 GB to S3 reliably and be able to resume interrupted uploads. What should be used?",
+  "options": {
+   "A": "S3 Batch Operations",
+   "B": "S3 multipart upload",
+   "C": "A single PUT request",
+   "D": "S3 Select"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• A single PUT is limited to 5 GB, so multipart upload is required for larger objects and recommended above 100 MB\n• Parts can be uploaded in parallel and retried individually\n• Option A: Batch Operations performs bulk actions on existing objects\n• Option C: A single PUT cannot exceed 5 GB\n• Option D: S3 Select queries data inside objects\n• Ghi nhớ (VI): File lớn hơn 5 GB bắt buộc multipart upload.",
+  "module": "Storage",
+  "multi": false,
+  "why": [
+   "Parts can be uploaded in parallel and retried individually.",
+   "Ghi nhớ (VI): File lớn hơn 5 GB bắt buộc multipart upload."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Single PUT is limited to 5 GB, so multipart upload is required for larger objects and recommended above 100 MB."
+   },
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Batch Operations performs bulk actions on existing objects."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "A single PUT cannot exceed 5 GB."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "S3 Select queries data inside objects."
+   }
+  ]
+ },
+ {
+  "id": "04-204",
+  "q": "A company wants on-premises applications to store files through NFS or SMB while the data is stored durably in Amazon S3 with a local cache for frequently used files. Which service should be used?",
+  "options": {
+   "A": "AWS Snowball Edge",
+   "B": "Amazon FSx for Lustre",
+   "C": "AWS Storage Gateway File Gateway",
+   "D": "Amazon EBS"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• File Gateway presents NFS/SMB file shares backed by S3 and keeps recently used data in a local cache\n• Option A: Snowball Edge is for offline transfer and edge compute\n• Option B: FSx for Lustre is for HPC inside AWS\n• Option D: EBS attaches to EC2 instances only\n• Ghi nhớ (VI): File on-premises (NFS/SMB) lưu vào S3 + cache = File Gateway.",
+  "module": "Storage",
+  "multi": false,
+  "why": [
+   "File Gateway presents NFS/SMB file shares backed by S3 and keeps recently used data in a local cache.",
+   "Ghi nhớ (VI): File on-premises (NFS/SMB) lưu vào S3 + cache = File Gateway."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Snowball Edge is for offline transfer and edge compute."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "FSx for Lustre is for HPC inside AWS."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "EBS attaches to EC2 instances only."
+   }
+  ]
+ },
+ {
+  "id": "04-205",
+  "q": "A company needs a disaster recovery copy of its EBS volumes in another AWS Region. What is the MOST appropriate approach?",
+  "options": {
+   "A": "Use instance store replication",
+   "B": "Copy EBS snapshots to the other Region",
+   "C": "Enable Multi-AZ for the volume",
+   "D": "Attach the volume to an instance in another Region"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• EBS snapshots are stored in S3 and can be copied across Regions, then restored as new volumes there\n• Option A: Instance store has no replication\n• Option C: EBS has no Multi-AZ setting; a volume lives in a single AZ\n• Option D: Volumes cannot be attached across Regions\n• Ghi nhớ (VI): Sao lưu EBS sang Region khác = copy snapshot.",
+  "module": "Storage",
+  "multi": false,
+  "why": [
+   "EBS snapshots are stored in S3 and can be copied across Regions, then restored as new volumes there.",
+   "Ghi nhớ (VI): Sao lưu EBS sang Region khác = copy snapshot."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Instance store has no replication."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "EBS has no Multi-AZ setting."
+   },
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Volume lives in a single AZ."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Volumes cannot be attached across Regions."
+   }
+  ]
+ },
+ {
+  "id": "04-206",
+  "q": "A company wants to centrally define backup schedules and retention for EBS, RDS, DynamoDB and EFS across accounts. Which service should be used?",
+  "options": {
+   "A": "AWS DataSync",
+   "B": "Amazon Macie",
+   "C": "Amazon S3 Lifecycle",
+   "D": "AWS Backup"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• AWS Backup centralizes and automates backup policies across many AWS services and accounts\n• Option A: DataSync moves data between storage systems\n• Option B: Macie discovers sensitive data\n• Option C: Lifecycle manages S3 object transitions\n• Ghi nhớ (VI): Sao lưu tập trung nhiều dịch vụ = AWS Backup.",
+  "module": "Storage",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Sao lưu tập trung nhiều dịch vụ = AWS Backup."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "DataSync moves data between storage systems."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Macie discovers sensitive data."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Lifecycle manages S3 object transitions."
+   }
+  ]
+ },
+ {
+  "id": "04-207",
+  "q": "Thumbnails can be regenerated from the original images at any time, are rarely accessed, and the company wants the lowest storage cost while accepting the data lives in one AZ. Which S3 storage class fits?",
+  "options": {
+   "A": "S3 Standard-IA",
+   "B": "S3 Standard",
+   "C": "S3 One Zone-IA",
+   "D": "S3 Glacier Deep Archive"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• One Zone-IA is cheaper than Standard-IA for infrequently accessed data that can be recreated, because it stores data in a single AZ\n• Option A: Standard-IA stores across multiple AZs at a higher price\n• Option B: Standard is the most expensive option here\n• Option D: Deep Archive has long retrieval times unsuitable for quick access\n• Ghi nhớ (VI): Dữ liệu tái tạo được, ít truy cập, rẻ nhất = One Zone-IA.",
+  "module": "Storage",
+  "multi": false,
+  "why": [
+   "One Zone-IA is cheaper than Standard-IA for infrequently accessed data that can be recreated, because it stores data in a single AZ.",
+   "Ghi nhớ (VI): Dữ liệu tái tạo được, ít truy cập, rẻ nhất = One Zone-IA."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Standard-IA stores across multiple AZs at a higher price."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Standard is the most expensive option here."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Deep Archive has long retrieval times unsuitable for quick access."
    }
   ]
  },
@@ -5096,6 +6152,285 @@ window.QUESTIONS = [
   ]
  },
  {
+  "id": "05-201",
+  "q": "An application has a highly variable and unpredictable relational database workload and the team wants capacity to scale automatically in fine-grained increments. Which service fits BEST?",
+  "options": {
+   "A": "Amazon RDS with a fixed instance size",
+   "B": "Amazon EC2 with a self-managed MySQL",
+   "C": "Amazon Aurora Serverless v2",
+   "D": "Amazon Redshift"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Aurora Serverless v2 scales capacity up and down automatically in small increments to match demand\n• Option A: A fixed size does not adapt to variable load\n• Option B: Self-managed databases need manual capacity and administration\n• Option D: Redshift is a data warehouse\n• Ghi nhớ (VI): CSDL quan hệ, tải biến động = Aurora Serverless.",
+  "module": "Database",
+  "multi": false,
+  "why": [
+   "Aurora Serverless v2 scales capacity up and down automatically in small increments to match demand.",
+   "Ghi nhớ (VI): CSDL quan hệ, tải biến động = Aurora Serverless."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "A fixed size does not adapt to variable load."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Self-managed databases need manual capacity and administration."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Redshift is a data warehouse."
+   }
+  ]
+ },
+ {
+  "id": "05-202",
+  "q": "A DynamoDB table stores session items that should be deleted automatically after 24 hours at no extra cost. What should be used?",
+  "options": {
+   "A": "A scheduled Lambda that scans the table",
+   "B": "DynamoDB Time to Live (TTL)",
+   "C": "DynamoDB Streams",
+   "D": "DAX"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• TTL deletes expired items automatically in the background at no additional charge\n• Option A: A scan-and-delete function consumes read and write capacity and costs more\n• Option C: Streams capture changes but do not delete items\n• Option D: DAX is a cache\n• Ghi nhớ (VI): Tự xóa item hết hạn miễn phí = DynamoDB TTL.",
+  "module": "Database",
+  "multi": false,
+  "why": [
+   "TTL deletes expired items automatically in the background at no additional charge.",
+   "Ghi nhớ (VI): Tự xóa item hết hạn miễn phí = DynamoDB TTL."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "A scan-and-delete function consumes read and write capacity and costs more."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Streams capture changes but do not delete items."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "DAX is a cache."
+   }
+  ]
+ },
+ {
+  "id": "05-203",
+  "q": "A company wants an AWS Lambda function to run every time an item in a DynamoDB table is inserted or modified. What should be configured?",
+  "options": {
+   "A": "An RDS read replica",
+   "B": "A CloudFront distribution",
+   "C": "DynamoDB Streams with a Lambda trigger",
+   "D": "DynamoDB Accelerator"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• DynamoDB Streams records item-level changes in order, and Lambda can be invoked as a stream consumer\n• Option A: Read replicas belong to RDS\n• Option B: CloudFront is a CDN\n• Option D: DAX is a cache and does not trigger code\n• Ghi nhớ (VI): Phản ứng khi item thay đổi = DynamoDB Streams + Lambda.",
+  "module": "Database",
+  "multi": false,
+  "why": [
+   "DynamoDB Streams records item-level changes in order, and Lambda can be invoked as a stream consumer.",
+   "Ghi nhớ (VI): Phản ứng khi item thay đổi = DynamoDB Streams + Lambda."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Read replicas belong to RDS."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "CloudFront is a CDN."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "DAX is a cache and does not trigger code."
+   }
+  ]
+ },
+ {
+  "id": "05-204",
+  "q": "A social networking application needs a database optimized for storing and querying highly connected relationships (friends of friends) with millisecond latency. Which service should be used?",
+  "options": {
+   "A": "Amazon RDS for MySQL",
+   "B": "Amazon Neptune",
+   "C": "Amazon DynamoDB",
+   "D": "Amazon Redshift"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• Amazon Neptune is a fully managed graph database designed for highly connected datasets\n• Option A: Relational joins across many relationship levels are slow\n• Option C: DynamoDB is a key-value store, not optimized for graph traversals\n• Option D: Redshift is a data warehouse\n• Ghi nhớ (VI): Dữ liệu quan hệ dạng đồ thị = Neptune.",
+  "module": "Database",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Dữ liệu quan hệ dạng đồ thị = Neptune."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Relational joins across many relationship levels are slow."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "DynamoDB is a key-value store, not optimized for graph traversals."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Redshift is a data warehouse."
+   }
+  ]
+ },
+ {
+  "id": "05-205",
+  "q": "A company wants to migrate its MongoDB workload to AWS with minimal application changes using a fully managed database. Which service should it use?",
+  "options": {
+   "A": "Amazon Aurora PostgreSQL",
+   "B": "Amazon Redshift",
+   "C": "Amazon Timestream",
+   "D": "Amazon DocumentDB (with MongoDB compatibility)"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• DocumentDB is a managed document database that is compatible with MongoDB APIs\n• Option A: Aurora PostgreSQL is relational\n• Option B: Redshift is a data warehouse\n• Option C: Timestream is for time-series data\n• Ghi nhớ (VI): Chuyển MongoDB sang AWS = DocumentDB.",
+  "module": "Database",
+  "multi": false,
+  "why": [
+   "DocumentDB is a managed document database that is compatible with MongoDB APIs.",
+   "Ghi nhớ (VI): Chuyển MongoDB sang AWS = DocumentDB."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Aurora PostgreSQL is relational."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Redshift is a data warehouse."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Timestream is for time-series data."
+   }
+  ]
+ },
+ {
+  "id": "05-206",
+  "q": "An administrator accidentally deleted rows in an RDS database 10 minutes ago and wants to restore the data to the state just before the deletion. What should be used?",
+  "options": {
+   "A": "A Multi-AZ failover",
+   "B": "A manual snapshot taken last month",
+   "C": "A read replica promotion",
+   "D": "Point-in-time restore from automated backups"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• Automated backups with transaction logs allow restoring to any second within the retention period (up to 35 days) into a new DB instance\n• Option A: Failover does not undo deletions since the standby is synchronized\n• Option B: A monthly snapshot would lose a month of data\n• Option C: A replica copies the deletion as well\n• Ghi nhớ (VI): Khôi phục về thời điểm trước khi xóa = Point-in-time restore.",
+  "module": "Database",
+  "multi": false,
+  "why": [
+   "Automated backups with transaction logs allow restoring to any second within the retention period (up to 35 days) into a new DB instance.",
+   "Ghi nhớ (VI): Khôi phục về thời điểm trước khi xóa = Point-in-time restore."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Failover does not undo deletions since the standby is synchronized."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "A monthly snapshot would lose a month of data."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "A replica copies the deletion as well."
+   }
+  ]
+ },
+ {
+  "id": "05-207",
+  "q": "A stateless web tier running on many EC2 instances must keep user session data so any instance can serve any user. Which solution fits BEST?",
+  "options": {
+   "A": "Store sessions on instance store volumes",
+   "B": "Store sessions in local instance memory",
+   "C": "Store sessions in Amazon ElastiCache or DynamoDB",
+   "D": "Use sticky sessions only"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Externalizing session state to ElastiCache (Redis) or DynamoDB keeps instances stateless and allows scaling and replacement without losing sessions\n• Option A: Instance store is local and temporary\n• Option B: Local memory is lost when an instance is replaced and is not shared\n• Option D: Sticky sessions tie a user to one instance and lose the session if it fails\n• Ghi nhớ (VI): Web stateless: lưu session ở ElastiCache/DynamoDB.",
+  "module": "Database",
+  "multi": false,
+  "why": [
+   "Externalizing session state to ElastiCache (Redis) or DynamoDB keeps instances stateless and allows scaling and replacement without losing sessions.",
+   "Ghi nhớ (VI): Web stateless: lưu session ở ElastiCache/DynamoDB."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Instance store is local and temporary."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Local memory is lost when an instance is replaced and is not shared."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Sticky sessions tie a user to one instance and lose the session if it fails."
+   }
+  ]
+ },
+ {
   "id": "06-1",
   "q": "A company wants to create an isolated network in AWS where they can launch resources. Which AWS service should they use?",
   "options": {
@@ -6059,6 +7394,284 @@ window.QUESTIONS = [
      "D"
     ],
     "t": "Peering connects VPCs, not on-premises."
+   }
+  ]
+ },
+ {
+  "id": "06-201",
+  "q": "EC2 instances in a private subnet need outbound-only internet access over IPv6 and must not be reachable from the internet. What should be used?",
+  "options": {
+   "A": "An internet gateway",
+   "B": "A virtual private gateway",
+   "C": "An egress-only internet gateway",
+   "D": "A NAT Gateway"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• An egress-only internet gateway allows outbound IPv6 traffic and blocks inbound connections initiated from the internet\n• Option A: An internet gateway allows inbound traffic too\n• Option B: A virtual private gateway is for VPN connections\n• Option D: NAT Gateways are used for IPv4\n• Ghi nhớ (VI): IPv6 chỉ cho đi ra = Egress-only IGW (NAT dùng cho IPv4).",
+  "module": "Networking",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): IPv6 chỉ cho đi ra = Egress-only IGW (NAT dùng cho IPv4)."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "An internet gateway allows inbound traffic too."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "A virtual private gateway is for VPN connections."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "NAT Gateways are used for IPv4."
+   }
+  ]
+ },
+ {
+  "id": "06-202",
+  "q": "VPC A is peered with VPC B, and VPC B is peered with VPC C. Can instances in VPC A reach VPC C through the peering connections?",
+  "options": {
+   "A": "Yes, peering is transitive",
+   "B": "Yes, if the CIDR ranges overlap",
+   "C": "Yes, but only with IPv6",
+   "D": "No, VPC peering is not transitive"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• VPC peering does not support transitive routing, so A needs its own peering with C or a Transit Gateway should be used\n• Option A: Peering is non-transitive\n• Option B: Peering cannot be created between VPCs with overlapping CIDRs\n• Option C: IPv6 does not change the rule\n• Ghi nhớ (VI): VPC peering không bắc cầu; nhiều VPC dùng Transit Gateway.",
+  "module": "Networking",
+  "multi": false,
+  "why": [
+   "VPC peering does not support transitive routing, so A needs its own peering with C or a Transit Gateway should be used.",
+   "Ghi nhớ (VI): VPC peering không bắc cầu.",
+   "Nhiều VPC dùng Transit Gateway."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Peering is non-transitive."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Peering cannot be created between VPCs with overlapping CIDRs."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "IPv6 does not change the rule."
+   }
+  ]
+ },
+ {
+  "id": "06-203",
+  "q": "A security team wants to see which source IP addresses were accepted or rejected when connecting to instances in a VPC. Which feature should be enabled?",
+  "options": {
+   "A": "Amazon Inspector",
+   "B": "AWS Shield Advanced",
+   "C": "VPC Flow Logs",
+   "D": "AWS CloudTrail data events"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• VPC Flow Logs capture information about the IP traffic going to and from network interfaces, including accept or reject decisions\n• Option A: Inspector scans for vulnerabilities\n• Option B: Shield protects against DDoS\n• Option D: CloudTrail records API calls and not packet-level traffic\n• Ghi nhớ (VI): Xem traffic được chấp nhận/từ chối theo IP = VPC Flow Logs.",
+  "module": "Networking",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Xem traffic được chấp nhận/từ chối theo IP = VPC Flow Logs."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Inspector scans for vulnerabilities."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Shield protects against DDoS."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "CloudTrail records API calls and not packet-level traffic."
+   }
+  ]
+ },
+ {
+  "id": "06-204",
+  "q": "A company has an application using TCP and UDP with users around the world. It needs static anycast IP addresses, fast Regional failover and routing over the AWS global network. Which service should be used?",
+  "options": {
+   "A": "AWS Global Accelerator",
+   "B": "AWS Direct Connect",
+   "C": "Amazon Route 53 weighted routing",
+   "D": "Amazon CloudFront"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Global Accelerator provides two static anycast IP addresses, routes users to the nearest healthy endpoint over the AWS backbone and supports TCP and UDP\n• Option B: Direct Connect is a dedicated link from on-premises\n• Option C: Route 53 uses DNS and has no static anycast IPs\n• Option D: CloudFront caches HTTP content at edge locations\n• Ghi nhớ (VI): Static IP anycast, TCP/UDP, failover nhanh = Global Accelerator; cache nội dung = CloudFront.",
+  "module": "Networking",
+  "multi": false,
+  "why": [
+   "Global Accelerator provides two static anycast IP addresses, routes users to the nearest healthy endpoint over the AWS backbone and supports TCP and UDP.",
+   "Ghi nhớ (VI): Static IP anycast, TCP/UDP, failover nhanh = Global Accelerator.",
+   "Cache nội dung = CloudFront."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Direct Connect is a dedicated link from on-premises."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Route 53 uses DNS and has no static anycast IPs."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "CloudFront caches HTTP content at edge locations."
+   }
+  ]
+ },
+ {
+  "id": "06-205",
+  "q": "A company wants internal hostnames such as db.corp.internal to resolve only inside its VPCs. Which Route 53 feature should be used?",
+  "options": {
+   "A": "Route 53 health checks",
+   "B": "Geolocation routing",
+   "C": "A public hosted zone",
+   "D": "A private hosted zone"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• A private hosted zone holds DNS records that are resolvable only from the VPCs associated with it\n• Option A: Health checks monitor endpoints\n• Option B: Geolocation routing relates to user location\n• Option C: A public hosted zone answers queries from the internet\n• Ghi nhớ (VI): DNS nội bộ trong VPC = Private hosted zone.",
+  "module": "Networking",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): DNS nội bộ trong VPC = Private hosted zone."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Health checks monitor endpoints."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Geolocation routing relates to user location."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "A public hosted zone answers queries from the internet."
+   }
+  ]
+ },
+ {
+  "id": "06-206",
+  "q": "A company distributes paid video content with CloudFront and must restrict access to authenticated paying customers only. What should be used?",
+  "options": {
+   "A": "S3 Transfer Acceleration",
+   "B": "CloudFront signed URLs or signed cookies",
+   "C": "Route 53 failover routing",
+   "D": "A security group on CloudFront"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• Signed URLs and signed cookies let CloudFront serve private content only to users with a valid signature\n• Option A: Transfer Acceleration speeds uploads\n• Option C: Failover routing is for availability\n• Option D: CloudFront has no security groups\n• Ghi nhớ (VI): Nội dung trả phí qua CloudFront = signed URL/cookie.",
+  "module": "Networking",
+  "multi": false,
+  "why": [
+   "Signed URLs and signed cookies let CloudFront serve private content only to users with a valid signature.",
+   "Ghi nhớ (VI): Nội dung trả phí qua CloudFront = signed URL/cookie."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Transfer Acceleration speeds uploads."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Failover routing is for availability."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "CloudFront has no security groups."
+   }
+  ]
+ },
+ {
+  "id": "06-207",
+  "q": "A company needs to filter outbound traffic from its VPC to allow only specific domain names, using managed stateful inspection at the VPC level. Which service should be used?",
+  "options": {
+   "A": "AWS Network Firewall",
+   "B": "Amazon Macie",
+   "C": "AWS Shield Standard",
+   "D": "Security groups"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• AWS Network Firewall provides stateful inspection, intrusion prevention and domain-based filtering for VPC traffic\n• Option B: Macie discovers sensitive data\n• Option C: Shield Standard handles DDoS\n• Option D: Security groups filter by IP, port and protocol, not by domain name\n• Ghi nhớ (VI): Lọc theo tên miền ở mức VPC = Network Firewall.",
+  "module": "Networking",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Lọc theo tên miền ở mức VPC = Network Firewall."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Macie discovers sensitive data."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Shield Standard handles DDoS."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Security groups filter by IP, port and protocol, not by domain name."
    }
   ]
  },
@@ -7709,6 +9322,287 @@ window.QUESTIONS = [
   ]
  },
  {
+  "id": "07-201",
+  "q": "A company must meet a requirement for FIPS 140-2 Level 3 validated hardware and wants exclusive, single-tenant control of its encryption keys. Which service should be used?",
+  "options": {
+   "A": "AWS Secrets Manager",
+   "B": "AWS Certificate Manager",
+   "C": "AWS CloudHSM",
+   "D": "AWS KMS with AWS managed keys"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• CloudHSM provides dedicated hardware security modules (FIPS 140-2 Level 3) where the customer has exclusive control of the keys\n• Option A: Secrets Manager stores secrets\n• Option B: ACM manages TLS certificates\n• Option D: KMS uses shared, managed HSMs and AWS managed keys give no control\n• Ghi nhớ (VI): HSM riêng, toàn quyền kiểm soát khóa = CloudHSM.",
+  "module": "Security",
+  "multi": false,
+  "why": [
+   "CloudHSM provides dedicated hardware security modules (FIPS 140-2 Level 3) where the customer has exclusive control of the keys.",
+   "Ghi nhớ (VI): HSM riêng, toàn quyền kiểm soát khóa = CloudHSM."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Secrets Manager stores secrets."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "ACM manages TLS certificates."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "KMS uses shared, managed HSMs and AWS managed keys give no control."
+   }
+  ]
+ },
+ {
+  "id": "07-202",
+  "q": "A company wants to provision a public TLS certificate for its Application Load Balancer and CloudFront distribution that renews automatically at no extra cost. Which service should be used?",
+  "options": {
+   "A": "AWS Certificate Manager (ACM)",
+   "B": "AWS KMS",
+   "C": "AWS Secrets Manager",
+   "D": "AWS WAF"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• ACM provisions, manages and deploys public TLS certificates for integrated services, and public certificates are free and renew automatically\n• Option B: KMS manages encryption keys\n• Option C: Secrets Manager stores secrets\n• Option D: WAF filters web requests\n• Ghi nhớ (VI): Chứng chỉ TLS miễn phí, tự gia hạn cho ALB/CloudFront = ACM.",
+  "module": "Security",
+  "multi": false,
+  "why": [
+   "ACM provisions, manages and deploys public TLS certificates for integrated services, and public certificates are free and renew automatically.",
+   "Ghi nhớ (VI): Chứng chỉ TLS miễn phí, tự gia hạn cho ALB/CloudFront = ACM."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "KMS manages encryption keys."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Secrets Manager stores secrets."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "WAF filters web requests."
+   }
+  ]
+ },
+ {
+  "id": "07-203",
+  "q": "A security team wants a single place to aggregate and prioritize security findings from GuardDuty, Inspector and Macie and to check compliance with standards such as CIS. Which service should be used?",
+  "options": {
+   "A": "AWS Backup",
+   "B": "AWS X-Ray",
+   "C": "Amazon CloudWatch Logs",
+   "D": "AWS Security Hub"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• Security Hub aggregates findings from AWS security services and runs automated compliance checks against standards\n• Option A: Backup manages backups\n• Option B: X-Ray traces application requests\n• Option C: CloudWatch Logs stores logs\n• Ghi nhớ (VI): Gom cảnh báo bảo mật nhiều dịch vụ = Security Hub.",
+  "module": "Security",
+  "multi": false,
+  "why": [
+   "Security Hub aggregates findings from AWS security services and runs automated compliance checks against standards.",
+   "Ghi nhớ (VI): Gom cảnh báo bảo mật nhiều dịch vụ = Security Hub."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Backup manages backups."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "X-Ray traces application requests."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "CloudWatch Logs stores logs."
+   }
+  ]
+ },
+ {
+  "id": "07-204",
+  "q": "A company wants to centrally manage AWS WAF rules, Shield Advanced protections and security group policies across all accounts in its AWS Organization. Which service should be used?",
+  "options": {
+   "A": "AWS Artifact",
+   "B": "AWS Config",
+   "C": "AWS Firewall Manager",
+   "D": "Amazon Inspector"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Firewall Manager centrally configures and enforces firewall rules across accounts and resources in an Organization\n• Option A: Artifact provides compliance reports\n• Option B: Config records configuration and compliance\n• Option D: Inspector scans for vulnerabilities\n• Ghi nhớ (VI): Quản lý WAF/Shield/SG tập trung đa account = Firewall Manager.",
+  "module": "Security",
+  "multi": false,
+  "why": [
+   "Firewall Manager centrally configures and enforces firewall rules across accounts and resources in an Organization.",
+   "Ghi nhớ (VI): Quản lý WAF/Shield/SG tập trung đa account = Firewall Manager."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Artifact provides compliance reports."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Config records configuration and compliance."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Inspector scans for vulnerabilities."
+   }
+  ]
+ },
+ {
+  "id": "07-205",
+  "q": "A company wants to ensure that no S3 bucket in the account can ever be made public, even by mistake. What should be enabled?",
+  "options": {
+   "A": "S3 Requester Pays",
+   "B": "S3 Block Public Access at the account level",
+   "C": "S3 Versioning",
+   "D": "S3 Transfer Acceleration"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• Block Public Access overrides ACLs and bucket policies that would grant public access and can be set for the whole account\n• Option A: Requester Pays shifts transfer costs to the requester\n• Option C: Versioning protects against overwrites\n• Option D: Transfer Acceleration speeds transfers\n• Ghi nhớ (VI): Chặn bucket public toàn account = Block Public Access.",
+  "module": "Security",
+  "multi": false,
+  "why": [
+   "Block Public Access overrides ACLs and bucket policies that would grant public access and can be set for the whole account.",
+   "Ghi nhớ (VI): Chặn bucket public toàn account = Block Public Access."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Requester Pays shifts transfer costs to the requester."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Versioning protects against overwrites."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Transfer Acceleration speeds transfers."
+   }
+  ]
+ },
+ {
+  "id": "07-206",
+  "q": "A company must encrypt a 100 MB file using AWS KMS. Direct KMS encryption supports only small payloads. What is the recommended approach?",
+  "options": {
+   "A": "Split the file into 4 KB pieces and call Encrypt for each one",
+   "B": "Envelope encryption: generate a data key with KMS, encrypt the data locally with it, and store the encrypted data key with the data",
+   "C": "Skip encryption",
+   "D": "Use SSL only"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• Envelope encryption uses a data key to encrypt large data, and the KMS key encrypts that data key\n• The KMS Encrypt API is limited to 4 KB of data\n• Option A: This is impractical, slow and costly\n• Option C: Skipping encryption fails the requirement\n• Option D: SSL protects data in transit, not at rest\n• Ghi nhớ (VI): Dữ liệu lớn = envelope encryption (data key mã hóa dữ liệu, KMS key mã hóa data key).",
+  "module": "Security",
+  "multi": false,
+  "why": [
+   "Envelope encryption uses a data key to encrypt large data, and the KMS key encrypts that data key.",
+   "The KMS Encrypt API is limited to 4 KB of data.",
+   "Ghi nhớ (VI): Dữ liệu lớn = envelope encryption (data key mã hóa dữ liệu, KMS key mã hóa data key)."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "This is impractical, slow and costly."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Skipping encryption fails the requirement."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "SSL protects data in transit, not at rest."
+   }
+  ]
+ },
+ {
+  "id": "07-207",
+  "q": "An auditor must be able to prove that CloudTrail log files have not been modified or deleted after delivery. What should be enabled?",
+  "options": {
+   "A": "S3 Transfer Acceleration",
+   "B": "VPC Flow Logs",
+   "C": "CloudTrail log file integrity validation",
+   "D": "CloudWatch dashboards"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Log file integrity validation creates signed digest files so you can verify that logs were not changed after delivery\n• Option A: Transfer Acceleration does not protect logs\n• Option B: Flow Logs capture network traffic\n• Option D: Dashboards only display metrics\n• Ghi nhớ (VI): Chứng minh log CloudTrail không bị sửa = log file integrity validation.",
+  "module": "Security",
+  "multi": false,
+  "why": [
+   "Log file integrity validation creates signed digest files so you can verify that logs were not changed after delivery.",
+   "Ghi nhớ (VI): Chứng minh log CloudTrail không bị sửa = log file integrity validation."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Transfer Acceleration does not protect logs."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Flow Logs capture network traffic."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Dashboards only display metrics."
+   }
+  ]
+ },
+ {
   "id": "08-1",
   "q": "A microservices architecture needs asynchronous communication where multiple services must process the same message independently. Which AWS service is MOST appropriate?",
   "options": {
@@ -8866,6 +10760,285 @@ window.QUESTIONS = [
   ]
  },
  {
+  "id": "08-201",
+  "q": "A company is migrating an on-premises application that uses JMS and ActiveMQ message brokers and wants to avoid rewriting the messaging code. Which service should be used?",
+  "options": {
+   "A": "Amazon MQ",
+   "B": "Amazon SQS",
+   "C": "Amazon Kinesis",
+   "D": "AWS Step Functions"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Amazon MQ is a managed broker for ActiveMQ and RabbitMQ that supports standard protocols such as JMS, AMQP and MQTT, so applications can migrate with little change\n• Option B: SQS uses a proprietary API and would require code changes\n• Option C: Kinesis is for streaming data\n• Option D: Step Functions orchestrates workflows\n• Ghi nhớ (VI): Di chuyển JMS/ActiveMQ không sửa code = Amazon MQ.",
+  "module": "Application Integration",
+  "multi": false,
+  "why": [
+   "Amazon MQ is a managed broker for ActiveMQ and RabbitMQ that supports standard protocols such as JMS, AMQP and MQTT, so applications can migrate with little change.",
+   "Ghi nhớ (VI): Di chuyển JMS/ActiveMQ không sửa code = Amazon MQ."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "SQS uses a proprietary API and would require code changes."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Kinesis is for streaming data."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Step Functions orchestrates workflows."
+   }
+  ]
+ },
+ {
+  "id": "08-202",
+  "q": "An application polls an SQS queue constantly and receives many empty responses, increasing cost. How can the number of empty responses be reduced?",
+  "options": {
+   "A": "Enable long polling",
+   "B": "Increase the message size",
+   "C": "Use a FIFO queue",
+   "D": "Reduce the visibility timeout"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Long polling waits up to 20 seconds for messages to arrive, reducing empty responses and API calls\n• Option B: Message size is unrelated\n• Option C: FIFO queues do not remove empty receives\n• Option D: Visibility timeout does not affect polling frequency\n• Ghi nhớ (VI): Giảm phản hồi rỗng, giảm chi phí = long polling.",
+  "module": "Application Integration",
+  "multi": false,
+  "why": [
+   "Long polling waits up to 20 seconds for messages to arrive, reducing empty responses and API calls.",
+   "Ghi nhớ (VI): Giảm phản hồi rỗng, giảm chi phí = long polling."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Message size is unrelated."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "FIFO queues do not remove empty receives."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Visibility timeout does not affect polling frequency."
+   }
+  ]
+ },
+ {
+  "id": "08-203",
+  "q": "Several subscribers share one SNS topic, but each should receive only messages for its own order type. How can this be achieved without creating separate topics?",
+  "options": {
+   "A": "SNS subscription filter policies",
+   "B": "Lambda concurrency limits",
+   "C": "SQS long polling",
+   "D": "S3 event notifications"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• A filter policy on each subscription delivers only messages whose attributes match\n• Option B: Concurrency limits do not filter messages\n• Option C: Long polling concerns SQS receives\n• Option D: S3 events relate to bucket objects\n• Ghi nhớ (VI): Mỗi subscriber chỉ nhận loại tin riêng = filter policy.",
+  "module": "Application Integration",
+  "multi": false,
+  "why": [
+   "A filter policy on each subscription delivers only messages whose attributes match.",
+   "Ghi nhớ (VI): Mỗi subscriber chỉ nhận loại tin riêng = filter policy."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Concurrency limits do not filter messages."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Long polling concerns SQS receives."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "S3 events relate to bucket objects."
+   }
+  ]
+ },
+ {
+  "id": "08-204",
+  "q": "A company exposes an API through Amazon API Gateway and wants to limit each customer to a specific number of requests per second and track usage per customer. What should be configured?",
+  "options": {
+   "A": "Usage plans and API keys",
+   "B": "WAF only",
+   "C": "S3 Lifecycle rules",
+   "D": "VPC peering"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Usage plans define throttling and quota limits and are associated with API keys that identify each customer\n• Option B: WAF filters malicious requests but is not a usage-plan mechanism\n• Option C: Lifecycle rules apply to S3\n• Option D: Peering is a network feature\n• Ghi nhớ (VI): Giới hạn theo khách hàng = usage plan + API key.",
+  "module": "Application Integration",
+  "multi": false,
+  "why": [
+   "Usage plans define throttling and quota limits and are associated with API keys that identify each customer.",
+   "Ghi nhớ (VI): Giới hạn theo khách hàng = usage plan + API key."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "WAF filters malicious requests but is not a usage-plan mechanism."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Lifecycle rules apply to S3."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Peering is a network feature."
+   }
+  ]
+ },
+ {
+  "id": "08-205",
+  "q": "A mobile application needs a managed GraphQL API that can fetch data from multiple sources such as DynamoDB and Lambda, with real-time subscriptions. Which service should be used?",
+  "options": {
+   "A": "Amazon Route 53",
+   "B": "AWS Batch",
+   "C": "AWS AppSync",
+   "D": "Amazon SQS"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• AppSync is a managed GraphQL service with real-time subscriptions and offline data synchronization\n• Option A: Route 53 is DNS\n• Option B: Batch runs batch jobs\n• Option D: SQS is a message queue\n• Ghi nhớ (VI): GraphQL được quản lý = AppSync.",
+  "module": "Application Integration",
+  "multi": false,
+  "why": [
+   "AppSync is a managed GraphQL service with real-time subscriptions and offline data synchronization.",
+   "Ghi nhớ (VI): GraphQL được quản lý = AppSync."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Route 53 is DNS."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Batch runs batch jobs."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "SQS is a message queue."
+   }
+  ]
+ },
+ {
+  "id": "08-206",
+  "q": "An application writes order events to Kinesis Data Streams and needs all events for the same customer to be processed in order. What should be used?",
+  "options": {
+   "A": "Use a random partition key",
+   "B": "Use a separate stream for each event",
+   "C": "Use the customer ID as the partition key",
+   "D": "Disable shards"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Records with the same partition key go to the same shard, where order is preserved\n• Option A: A random key spreads records across shards and loses per-customer ordering\n• Option B: That is impractical and unnecessary\n• Option D: Streams cannot work without shards\n• Ghi nhớ (VI): Giữ thứ tự theo khách hàng = dùng customer ID làm partition key.",
+  "module": "Application Integration",
+  "multi": false,
+  "why": [
+   "Records with the same partition key go to the same shard, where order is preserved.",
+   "Ghi nhớ (VI): Giữ thứ tự theo khách hàng = dùng customer ID làm partition key."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "A random key spreads records across shards and loses per-customer ordering."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "That is impractical and unnecessary."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Streams cannot work without shards."
+   }
+  ]
+ },
+ {
+  "id": "08-207",
+  "q": "An application needs a message queue with nearly unlimited throughput where occasional duplicate messages and out-of-order delivery are acceptable. Which option fits?",
+  "options": {
+   "A": "SQS standard queue",
+   "B": "Kinesis with one shard",
+   "C": "SQS FIFO queue",
+   "D": "Amazon MQ single broker"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• SQS standard queues support nearly unlimited transactions per second with at-least-once delivery and best-effort ordering\n• Option B: One shard limits throughput\n• Option C: FIFO queues have throughput limits and are for strict ordering\n• Option D: A single broker is a scaling and availability limit\n• Ghi nhớ (VI): Thông lượng gần như không giới hạn, chấp nhận trùng/lệch thứ tự = SQS standard.",
+  "module": "Application Integration",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Thông lượng gần như không giới hạn, chấp nhận trùng/lệch thứ tự = SQS standard."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "One shard limits throughput."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "FIFO queues have throughput limits and are for strict ordering."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "A single broker is a scaling and availability limit."
+   }
+  ]
+ },
+ {
   "id": "09-1",
   "q": "A company wants to monitor the memory utilization of its EC2 instances and trigger an alarm when memory usage exceeds 80%. Which combination of actions should the solutions architect take?",
   "options": {
@@ -9597,6 +11770,244 @@ window.QUESTIONS = [
   ]
  },
  {
+  "id": "09-201",
+  "q": "A microservices application behind API Gateway and Lambda has intermittent slow responses. The team wants to trace requests across services and find the bottleneck. Which service should be used?",
+  "options": {
+   "A": "Amazon Macie",
+   "B": "AWS Artifact",
+   "C": "AWS Config",
+   "D": "AWS X-Ray"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• X-Ray traces requests as they travel through distributed components and shows service maps and latency\n• Option A: Macie discovers sensitive data\n• Option B: Artifact provides compliance reports\n• Option C: Config tracks configuration changes\n• Ghi nhớ (VI): Truy vết request qua nhiều service = X-Ray.",
+  "module": "Monitoring",
+  "multi": false,
+  "why": [
+   "X-Ray traces requests as they travel through distributed components and shows service maps and latency.",
+   "Ghi nhớ (VI): Truy vết request qua nhiều service = X-Ray."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Macie discovers sensitive data."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Artifact provides compliance reports."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Config tracks configuration changes."
+   }
+  ]
+ },
+ {
+  "id": "09-202",
+  "q": "A company wants to automate operating system patching for a fleet of EC2 instances within defined maintenance windows. Which service should be used?",
+  "options": {
+   "A": "AWS Systems Manager Patch Manager",
+   "B": "AWS WAF",
+   "C": "Amazon Route 53",
+   "D": "Amazon GuardDuty"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Patch Manager automates patching of managed instances using patch baselines and maintenance windows\n• Option B: WAF filters web requests\n• Option C: Route 53 is DNS\n• Option D: GuardDuty detects threats\n• Ghi nhớ (VI): Tự động vá OS = Systems Manager Patch Manager.",
+  "module": "Monitoring",
+  "multi": false,
+  "why": [
+   "Patch Manager automates patching of managed instances using patch baselines and maintenance windows.",
+   "Ghi nhớ (VI): Tự động vá OS = Systems Manager Patch Manager."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "WAF filters web requests."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Route 53 is DNS."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "GuardDuty detects threats."
+   }
+  ]
+ },
+ {
+  "id": "09-203",
+  "q": "A team wants an SNS notification whenever any EC2 instance changes state to stopped. What should be configured?",
+  "options": {
+   "A": "An Amazon EventBridge rule for EC2 instance state-change notifications that targets SNS",
+   "B": "A CloudTrail trail only",
+   "C": "An S3 event notification",
+   "D": "A Route 53 health check"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• EventBridge receives EC2 state-change events and can send them to targets such as SNS or Lambda\n• Option B: A trail records events but does not send notifications by itself\n• Option C: S3 events relate to objects\n• Option D: Health checks monitor endpoints\n• Ghi nhớ (VI): Phản ứng với sự kiện AWS (EC2 stopped) = EventBridge rule.",
+  "module": "Monitoring",
+  "multi": false,
+  "why": [
+   "EventBridge receives EC2 state-change events and can send them to targets such as SNS or Lambda.",
+   "Ghi nhớ (VI): Phản ứng với sự kiện AWS (EC2 stopped) = EventBridge rule."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "A trail records events but does not send notifications by itself."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "S3 events relate to objects."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Health checks monitor endpoints."
+   }
+  ]
+ },
+ {
+  "id": "09-204",
+  "q": "A company with many AWS accounts wants one CloudTrail trail that logs events for all accounts in its organization into a central S3 bucket. What should be created?",
+  "options": {
+   "A": "A CloudWatch dashboard",
+   "B": "A trail in each account manually, with no central bucket",
+   "C": "An organization trail from the management account",
+   "D": "An AWS Config aggregator only"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• An organization trail logs events for all member accounts and delivers them to one S3 bucket\n• Option A: Dashboards do not record API activity\n• Option B: Manual trails are harder to manage and keep consistent\n• Option D: A Config aggregator collects configuration data, not API logs\n• Ghi nhớ (VI): Một trail cho cả tổ chức = organization trail.",
+  "module": "Monitoring",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Một trail cho cả tổ chức = organization trail."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Dashboards do not record API activity."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Manual trails are harder to manage and keep consistent."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "A Config aggregator collects configuration data, not API logs."
+   }
+  ]
+ },
+ {
+  "id": "09-205",
+  "q": "A company wants to detect when an infrastructure stack deployed with CloudFormation has been changed manually outside the template. Which feature should be used?",
+  "options": {
+   "A": "VPC peering",
+   "B": "CloudFormation drift detection",
+   "C": "AWS WAF",
+   "D": "Amazon Inspector"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• Drift detection compares the actual resource configuration with the expected template configuration and reports differences\n• Option A: Peering connects VPCs\n• Option C: WAF filters web traffic\n• Option D: Inspector scans for vulnerabilities\n• Ghi nhớ (VI): Phát hiện thay đổi thủ công so với template = drift detection.",
+  "module": "Monitoring",
+  "multi": false,
+  "why": [
+   "Drift detection compares the actual resource configuration with the expected template configuration and reports differences.",
+   "Ghi nhớ (VI): Phát hiện thay đổi thủ công so với template = drift detection."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Peering connects VPCs."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "WAF filters web traffic."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Inspector scans for vulnerabilities."
+   }
+  ]
+ },
+ {
+  "id": "09-206",
+  "q": "A company wants to continuously test its public website and API endpoints from outside AWS and be alerted if they stop responding. Which feature should be used?",
+  "options": {
+   "A": "S3 Lifecycle",
+   "B": "CloudWatch Synthetics canaries",
+   "C": "AWS Config rules",
+   "D": "AWS Backup"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• CloudWatch Synthetics runs scripted canaries on a schedule to monitor endpoints and APIs and raises alarms on failures\n• Option A: Lifecycle manages S3 objects\n• Option C: Config rules evaluate resource configuration\n• Option D: Backup manages backups\n• Ghi nhớ (VI): Giả lập người dùng kiểm tra endpoint = CloudWatch Synthetics.",
+  "module": "Monitoring",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Giả lập người dùng kiểm tra endpoint = CloudWatch Synthetics."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Lifecycle manages S3 objects."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Config rules evaluate resource configuration."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Backup manages backups."
+   }
+  ]
+ },
+ {
   "id": "10-1",
   "q": "A company wants to migrate a large on-premises application to AWS quickly with minimal changes. The application runs on virtual machines and must be operational within 2 weeks. Which migration strategy should be used?",
   "options": {
@@ -10272,6 +12683,246 @@ window.QUESTIONS = [
      "D"
     ],
     "t": "Lambda is serverless compute."
+   }
+  ]
+ },
+ {
+  "id": "10-201",
+  "q": "Before migrating, a company needs to discover its on-premises servers, collect configuration and utilization data and map application dependencies. Which service should be used?",
+  "options": {
+   "A": "AWS Snowball",
+   "B": "AWS Direct Connect",
+   "C": "AWS Application Discovery Service",
+   "D": "Amazon Aurora"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Application Discovery Service collects server configuration, utilization and dependency data to plan migrations and feeds AWS Migration Hub\n• Option A: Snowball transfers data offline\n• Option B: Direct Connect is a network link\n• Option D: Aurora is a database\n• Ghi nhớ (VI): Khám phá server và phụ thuộc trước khi di chuyển = Application Discovery Service.",
+  "module": "Migration",
+  "multi": false,
+  "why": [
+   "Application Discovery Service collects server configuration, utilization and dependency data to plan migrations and feeds AWS Migration Hub.",
+   "Ghi nhớ (VI): Khám phá server và phụ thuộc trước khi di chuyển = Application Discovery Service."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Snowball transfers data offline."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Direct Connect is a network link."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Aurora is a database."
+   }
+  ]
+ },
+ {
+  "id": "10-202",
+  "q": "A company must move 100 PB of data to AWS from its data center. Which service is designed for exabyte-scale transfer?",
+  "options": {
+   "A": "AWS DataSync over the internet",
+   "B": "AWS Snowcone",
+   "C": "AWS Snowmobile",
+   "D": "S3 Transfer Acceleration"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Snowmobile is a truck-sized shipping container that transfers up to 100 PB per trip for exabyte-scale migrations\n• Option A: The internet would take far too long at this scale\n• Option B: Snowcone holds only a few terabytes\n• Option D: Transfer Acceleration still depends on network bandwidth\n• Ghi nhớ (VI): Hàng chục PB trở lên = Snowmobile.",
+  "module": "Migration",
+  "multi": false,
+  "why": [
+   "Snowmobile is a truck-sized shipping container that transfers up to 100 PB per trip for exabyte-scale migrations.",
+   "Ghi nhớ (VI): Hàng chục PB trở lên = Snowmobile."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "The internet would take far too long at this scale."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Snowcone holds only a few terabytes."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Transfer Acceleration still depends on network bandwidth."
+   }
+  ]
+ },
+ {
+  "id": "10-203",
+  "q": "A company's partners upload files using SFTP. The company wants to replace its on-premises SFTP server with a managed service that stores files in Amazon S3. Which service should it use?",
+  "options": {
+   "A": "Amazon Kinesis",
+   "B": "AWS Storage Gateway Volume Gateway",
+   "C": "AWS Transfer Family",
+   "D": "AWS DataSync"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• AWS Transfer Family offers managed SFTP, FTPS and FTP endpoints that store data in S3 or EFS\n• Option A: Kinesis is for streaming\n• Option B: Volume Gateway presents block storage\n• Option D: DataSync transfers data between storage systems but does not provide an SFTP endpoint\n• Ghi nhớ (VI): SFTP vào S3 = Transfer Family.",
+  "module": "Migration",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): SFTP vào S3 = Transfer Family."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Kinesis is for streaming."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Volume Gateway presents block storage."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "DataSync transfers data between storage systems but does not provide an SFTP endpoint."
+   }
+  ]
+ },
+ {
+  "id": "10-204",
+  "q": "A company migrates a production database with AWS DMS and needs the source database to remain operational with minimal downtime until cutover. What should be configured?",
+  "options": {
+   "A": "Exporting to CSV files weekly",
+   "B": "Stopping the source database during migration",
+   "C": "A one-time full load only",
+   "D": "Full load plus ongoing replication (change data capture)"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• DMS can perform a full load and then keep the target synchronized with change data capture so cutover downtime is short\n• Option A: Weekly exports leave a large gap\n• Option B: Stopping the source causes downtime\n• Option C: A one-time load leaves the target behind after it finishes\n• Ghi nhớ (VI): Di chuyển DB gần như không gián đoạn = full load + CDC.",
+  "module": "Migration",
+  "multi": false,
+  "why": [
+   "DMS can perform a full load and then keep the target synchronized with change data capture so cutover downtime is short.",
+   "Ghi nhớ (VI): Di chuyển DB gần như không gián đoạn = full load + CDC."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Weekly exports leave a large gap."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Stopping the source causes downtime."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "A one-time load leaves the target behind after it finishes."
+   }
+  ]
+ },
+ {
+  "id": "10-205",
+  "q": "A company moves its self-managed MySQL database to Amazon RDS for MySQL without changing the application architecture, to reduce administration. Which migration strategy is this?",
+  "options": {
+   "A": "Replatform",
+   "B": "Rehost",
+   "C": "Refactor",
+   "D": "Retire"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Replatform (lift, tinker and shift) makes small optimizations, such as moving to a managed database, without changing the core architecture\n• Option B: Rehost is a pure lift-and-shift with no changes\n• Option C: Refactor re-architects the application, for example to serverless\n• Option D: Retire decommissions the application\n• Ghi nhớ (VI): Rehost = nguyên xi; Replatform = chỉnh nhẹ (lên RDS); Refactor = thiết kế lại.",
+  "module": "Migration",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Rehost = nguyên xi.",
+   "Replatform = chỉnh nhẹ (lên RDS)",
+   "Refactor = thiết kế lại."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Rehost is a pure lift-and-shift with no changes."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Refactor re-architects the application, for example to serverless."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Retire decommissions the application."
+   }
+  ]
+ },
+ {
+  "id": "10-206",
+  "q": "A company wants to build a data-driven business case with an estimate of the cost of running its on-premises servers on AWS before it commits to migrating. Which service should be used?",
+  "options": {
+   "A": "AWS Migration Evaluator",
+   "B": "AWS Direct Connect",
+   "C": "AWS Snowball",
+   "D": "Amazon Aurora"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Migration Evaluator analyzes on-premises usage and produces a right-sized cost projection and business case for AWS\n• Option B: Direct Connect is a network link\n• Option C: Snowball transfers data offline\n• Option D: Aurora is a database\n• Ghi nhớ (VI): Dự toán chi phí/business case trước khi di chuyển = Migration Evaluator.",
+  "module": "Migration",
+  "multi": false,
+  "why": [
+   "Migration Evaluator analyzes on-premises usage and produces a right-sized cost projection and business case for AWS.",
+   "Ghi nhớ (VI): Dự toán chi phí/business case trước khi di chuyển = Migration Evaluator."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Direct Connect is a network link."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Snowball transfers data offline."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Aurora is a database."
    }
   ]
  },
@@ -11089,6 +13740,245 @@ window.QUESTIONS = [
   ]
  },
  {
+  "id": "11-201",
+  "q": "A company stores raw data in S3 and wants to automatically discover the schema and populate a metadata catalog so Athena can query it. Which Glue component should be used?",
+  "options": {
+   "A": "AWS Glue crawler and Data Catalog",
+   "B": "AWS Glue DataBrew only",
+   "C": "Amazon Redshift snapshot",
+   "D": "AWS Batch"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• A Glue crawler scans data sources, infers schemas and creates tables in the Glue Data Catalog that Athena, EMR and Redshift Spectrum can use\n• Option B: DataBrew is a visual data preparation tool\n• Option C: Snapshots are backups\n• Option D: Batch runs batch jobs\n• Ghi nhớ (VI): Tự khám phá schema, tạo catalog = Glue crawler + Data Catalog.",
+  "module": "Analytics",
+  "multi": false,
+  "why": [
+   "A Glue crawler scans data sources, infers schemas and creates tables in the Glue Data Catalog that Athena, EMR and Redshift Spectrum can use.",
+   "Ghi nhớ (VI): Tự khám phá schema, tạo catalog = Glue crawler + Data Catalog."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "DataBrew is a visual data preparation tool."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Snapshots are backups."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Batch runs batch jobs."
+   }
+  ]
+ },
+ {
+  "id": "11-202",
+  "q": "A company needs to process streaming data in real time to compute rolling metrics using SQL or Apache Flink. Which service should be used?",
+  "options": {
+   "A": "Amazon QuickSight",
+   "B": "AWS Glue crawler",
+   "C": "Amazon Athena",
+   "D": "Amazon Managed Service for Apache Flink (formerly Kinesis Data Analytics)"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• Managed Service for Apache Flink analyzes streaming data in real time with SQL or Flink applications\n• Option A: QuickSight is a BI tool\n• Option B: A crawler discovers schemas\n• Option C: Athena queries data at rest in S3\n• Ghi nhớ (VI): Xử lý stream thời gian thực bằng SQL/Flink = Managed Flink (trước là Kinesis Data Analytics).",
+  "module": "Analytics",
+  "multi": false,
+  "why": [
+   "Managed Service for Apache Flink analyzes streaming data in real time with SQL or Flink applications.",
+   "Ghi nhớ (VI): Xử lý stream thời gian thực bằng SQL/Flink = Managed Flink (trước là Kinesis Data Analytics)."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "QuickSight is a BI tool."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "A crawler discovers schemas."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Athena queries data at rest in S3."
+   }
+  ]
+ },
+ {
+  "id": "11-203",
+  "q": "A company needs to search and analyze large volumes of application logs with full-text search and visualize them in dashboards. Which service should be used?",
+  "options": {
+   "A": "AWS Glue",
+   "B": "Amazon RDS",
+   "C": "Amazon SQS",
+   "D": "Amazon OpenSearch Service"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• OpenSearch Service supports log analytics, full-text search and dashboards (OpenSearch Dashboards)\n• Option A: Glue is an ETL service\n• Option B: RDS is a relational database\n• Option C: SQS is a queue\n• Ghi nhớ (VI): Tìm kiếm full-text và phân tích log = OpenSearch.",
+  "module": "Analytics",
+  "multi": false,
+  "why": [
+   "OpenSearch Service supports log analytics, full-text search and dashboards (OpenSearch Dashboards)",
+   "Ghi nhớ (VI): Tìm kiếm full-text và phân tích log = OpenSearch."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Glue is an ETL service."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "RDS is a relational database."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "SQS is a queue."
+   }
+  ]
+ },
+ {
+  "id": "11-204",
+  "q": "A company wants to run Apache Spark and Hadoop jobs for large-scale data processing on a managed cluster. Which service should be used?",
+  "options": {
+   "A": "Amazon Athena",
+   "B": "AWS Lambda",
+   "C": "Amazon Neptune",
+   "D": "Amazon EMR"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• Amazon EMR is a managed big data platform for Spark, Hadoop, Hive and other frameworks\n• Option A: Athena runs interactive SQL queries and not Spark clusters\n• Option B: Lambda has execution time limits\n• Option C: Neptune is a graph database\n• Ghi nhớ (VI): Spark/Hadoop = EMR.",
+  "module": "Analytics",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Spark/Hadoop = EMR."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Athena runs interactive SQL queries and not Spark clusters."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Lambda has execution time limits."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Neptune is a graph database."
+   }
+  ]
+ },
+ {
+  "id": "11-205",
+  "q": "A company has a Redshift data warehouse and wants to query exabytes of data in S3 without loading it into Redshift. What should be used?",
+  "options": {
+   "A": "AWS Snowball",
+   "B": "AWS Direct Connect",
+   "C": "Amazon Redshift Spectrum",
+   "D": "Amazon ElastiCache"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Redshift Spectrum lets Redshift run SQL queries directly against data in S3\n• Option A: Snowball transfers data\n• Option B: Direct Connect is a network link\n• Option D: ElastiCache is a cache\n• Ghi nhớ (VI): Query S3 từ Redshift không cần nạp dữ liệu = Redshift Spectrum.",
+  "module": "Analytics",
+  "multi": false,
+  "why": [
+   "Redshift Spectrum lets Redshift run SQL queries directly against data in S3.",
+   "Ghi nhớ (VI): Query S3 từ Redshift không cần nạp dữ liệu = Redshift Spectrum."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Snowball transfers data."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Direct Connect is a network link."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "ElastiCache is a cache."
+   }
+  ]
+ },
+ {
+  "id": "11-206",
+  "q": "A company runs Apache Kafka on-premises and wants a fully managed service on AWS that keeps the existing Kafka APIs and applications working without code changes. Which service should be used?",
+  "options": {
+   "A": "Amazon Managed Streaming for Apache Kafka (MSK)",
+   "B": "Amazon SQS",
+   "C": "Amazon SNS",
+   "D": "Amazon Kinesis Data Streams"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• Amazon MSK runs Apache Kafka as a managed service, compatible with existing Kafka clients and tools\n• Option B: SQS is a message queue\n• Option C: SNS is a pub/sub notification service\n• Option D: Kinesis uses its own APIs and would require changes\n• Ghi nhớ (VI): Kafka có sẵn muốn chuyển lên AWS không sửa code = MSK.",
+  "module": "Analytics",
+  "multi": false,
+  "why": [
+   "Amazon MSK runs Apache Kafka as a managed service, compatible with existing Kafka clients and tools.",
+   "Ghi nhớ (VI): Kafka có sẵn muốn chuyển lên AWS không sửa code = MSK."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "SQS is a message queue."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "SNS is a pub/sub notification service."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Kinesis uses its own APIs and would require changes."
+   }
+  ]
+ },
+ {
   "id": "12-1",
   "q": "A company needs to deploy a web application that can handle unpredictable traffic spikes and minimize operational overhead. The application should scale automatically and use a pay-per-use pricing model. Which architecture is MOST appropriate?",
   "options": {
@@ -11866,6 +14756,286 @@ window.QUESTIONS = [
   ]
  },
  {
+  "id": "12-201",
+  "q": "Management states that after a disaster the application may be unavailable for at most 2 hours, and at most 15 minutes of data may be lost. Which statement is correct?",
+  "options": {
+   "A": "RPO is 2 hours and RTO is 15 minutes",
+   "B": "Both RTO and RPO are 2 hours",
+   "C": "RTO is 2 hours and RPO is 15 minutes",
+   "D": "RTO and RPO are 15 minutes"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• RTO (recovery time objective) is the maximum acceptable downtime, and RPO (recovery point objective) is the maximum acceptable amount of data loss measured in time\n• Option A: The definitions are swapped\n• Option B: The data-loss figure is 15 minutes, not 2 hours\n• Option D: The downtime figure is 2 hours, not 15 minutes\n• Ghi nhớ (VI): RTO = thời gian ngừng tối đa; RPO = lượng dữ liệu mất tối đa.",
+  "module": "Architecture Patterns",
+  "multi": false,
+  "why": [
+   "RTO (recovery time objective) is the maximum acceptable downtime, and RPO (recovery point objective) is the maximum acceptable amount of data loss measured in time.",
+   "Ghi nhớ (VI): RTO = thời gian ngừng tối đa.",
+   "RPO = lượng dữ liệu mất tối đa."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "The definitions are swapped."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "The data-loss figure is 15 minutes, not 2 hours."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "The downtime figure is 2 hours, not 15 minutes."
+   }
+  ]
+ },
+ {
+  "id": "12-202",
+  "q": "Photos uploaded to an S3 bucket must be automatically converted into thumbnails without managing servers. Which design fits BEST?",
+  "options": {
+   "A": "A cron job on an always-on EC2 instance",
+   "B": "An RDS trigger",
+   "C": "An S3 event notification that invokes an AWS Lambda function",
+   "D": "A Direct Connect link"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• S3 can invoke Lambda on object creation, giving an event-driven, serverless pipeline that scales automatically\n• Option A: An always-on EC2 instance requires management and cost\n• Option B: RDS triggers do not react to S3 uploads\n• Option D: Direct Connect is a network link\n• Ghi nhớ (VI): S3 upload kích hoạt Lambda = kiến trúc event-driven không server.",
+  "module": "Architecture Patterns",
+  "multi": false,
+  "why": [
+   "S3 can invoke Lambda on object creation, giving an event-driven, serverless pipeline that scales automatically.",
+   "Ghi nhớ (VI): S3 upload kích hoạt Lambda = kiến trúc event-driven không server."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "An always-on EC2 instance requires management and cost."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "RDS triggers do not react to S3 uploads."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Direct Connect is a network link."
+   }
+  ]
+ },
+ {
+  "id": "12-203",
+  "q": "A company wants to release a new version of an application with the ability to roll back instantly, shifting traffic gradually between the old and new environments. Which approach fits BEST?",
+  "options": {
+   "A": "Delete the old environment first",
+   "B": "Deploy directly onto the production servers",
+   "C": "Use a single Availability Zone",
+   "D": "Blue/green deployment with Route 53 weighted routing"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• Blue/green keeps the old (blue) and new (green) environments side by side, and weighted routing shifts traffic gradually and allows an instant rollback\n• Option A: Deleting the old environment removes the rollback option\n• Option B: In-place deployment risks downtime and complex rollback\n• Option C: A single AZ reduces availability\n• Ghi nhớ (VI): Triển khai blue/green + chuyển traffic theo trọng số = rollback tức thì.",
+  "module": "Architecture Patterns",
+  "multi": false,
+  "why": [
+   "Blue/green keeps the old (blue) and new (green) environments side by side, and weighted routing shifts traffic gradually and allows an instant rollback.",
+   "Ghi nhớ (VI): Triển khai blue/green + chuyển traffic theo trọng số = rollback tức thì."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Deleting the old environment removes the rollback option."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "In-place deployment risks downtime and complex rollback."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "A single AZ reduces availability."
+   }
+  ]
+ },
+ {
+  "id": "12-204",
+  "q": "A three-tier web application must remain available if an entire Availability Zone fails. Which design meets this requirement?",
+  "options": {
+   "A": "A single large EC2 instance with an Elastic IP",
+   "B": "Instance store volumes in one AZ",
+   "C": "All servers in one AZ with frequent snapshots",
+   "D": "An Application Load Balancer, an Auto Scaling group across multiple AZs and an RDS Multi-AZ database"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• Spreading the web and application tiers across AZs behind a load balancer, with a Multi-AZ database, removes single points of failure\n• Option A: A single instance is a single point of failure\n• Option B: Instance store data is lost on failure\n• Option C: A single AZ fails as a unit\n• Ghi nhớ (VI): Chịu lỗi cả AZ = ALB + ASG nhiều AZ + RDS Multi-AZ.",
+  "module": "Architecture Patterns",
+  "multi": false,
+  "why": [
+   "Spreading the web and application tiers across AZs behind a load balancer, with a Multi-AZ database, removes single points of failure.",
+   "Ghi nhớ (VI): Chịu lỗi cả AZ = ALB + ASG nhiều AZ + RDS Multi-AZ."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "A single instance is a single point of failure."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Instance store data is lost on failure."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "A single AZ fails as a unit."
+   }
+  ]
+ },
+ {
+  "id": "12-205",
+  "q": "A company needs to run AWS infrastructure and services on-premises for workloads requiring single-digit-millisecond latency to local systems, using the same APIs as in the cloud. Which solution fits?",
+  "options": {
+   "A": "AWS Outposts",
+   "B": "Amazon S3 Transfer Acceleration",
+   "C": "Amazon CloudFront",
+   "D": "AWS Snowball"
+  },
+  "answer": [
+   "A"
+  ],
+  "explanation": "• AWS Outposts brings native AWS infrastructure and services to on-premises locations\n• Option B: Transfer Acceleration speeds S3 uploads\n• Option C: CloudFront is a CDN\n• Option D: Snowball is for data transfer\n• Ghi nhớ (VI): Chạy hạ tầng AWS ngay tại on-premises = Outposts.",
+  "module": "Architecture Patterns",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Chạy hạ tầng AWS ngay tại on-premises = Outposts."
+  ],
+  "others": [
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Transfer Acceleration speeds S3 uploads."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "CloudFront is a CDN."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Snowball is for data transfer."
+   }
+  ]
+ },
+ {
+  "id": "12-206",
+  "q": "A company wants a cost-effective data lake design: raw data lands in Amazon S3, a service catalogs the schema, and analysts query it with SQL without managing servers. Which combination fits?",
+  "options": {
+   "A": "Amazon SQS, SNS and Lambda",
+   "B": "AWS Direct Connect, VPN and Route 53",
+   "C": "Amazon EBS, RDS and EC2",
+   "D": "Amazon S3, AWS Glue Data Catalog and Amazon Athena"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• S3 provides inexpensive durable storage, Glue Data Catalog stores metadata, and Athena runs serverless SQL queries\n• Option A: These are messaging services\n• Option B: These are networking services\n• Option C: These services do not form a serverless analytics stack\n• Ghi nhớ (VI): Data lake rẻ: S3 + Glue Catalog + Athena.",
+  "module": "Architecture Patterns",
+  "multi": false,
+  "why": [
+   "S3 provides inexpensive durable storage, Glue Data Catalog stores metadata, and Athena runs serverless SQL queries.",
+   "Ghi nhớ (VI): Data lake rẻ: S3 + Glue Catalog + Athena."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "These are messaging services."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "These are networking services."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "These services do not form a serverless analytics stack."
+   }
+  ]
+ },
+ {
+  "id": "12-207",
+  "q": "A web application keeps an uploaded user file on the local disk of the instance that handled the request, and users see missing files after scaling events. What is the BEST fix?",
+  "options": {
+   "A": "Disable Auto Scaling",
+   "B": "Store files in instance memory",
+   "C": "Store uploaded files in Amazon S3",
+   "D": "Use larger instances"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Storing user data in S3 keeps instances stateless so they can be added or replaced freely\n• Option A: This sacrifices elasticity\n• Option B: Memory is lost when an instance stops\n• Option D: Larger instances do not solve the state problem\n• Ghi nhớ (VI): Đừng lưu file người dùng trên đĩa instance: dùng S3.",
+  "module": "Architecture Patterns",
+  "multi": false,
+  "why": [
+   "Storing user data in S3 keeps instances stateless so they can be added or replaced freely.",
+   "Ghi nhớ (VI): Đừng lưu file người dùng trên đĩa instance: dùng S3."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "This sacrifices elasticity."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Memory is lost when an instance stops."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Larger instances do not solve the state problem."
+   }
+  ]
+ },
+ {
   "id": "13-1",
   "q": "A company has a web application running on 20 EC2 instances that operate 24/7 with consistent usage. The instances have been running for 2 years and are expected to run for at least 2 more years. What is the MOST cost-effective pricing model?",
   "options": {
@@ -12533,6 +15703,291 @@ window.QUESTIONS = [
      "D"
     ],
     "t": "Shield is DDoS protection."
+   }
+  ]
+ },
+ {
+  "id": "13-201",
+  "q": "A company wants to reduce EC2 cost for a compute-intensive workload that runs on Linux and can be recompiled for Arm. Which instance option gives better price performance?",
+  "options": {
+   "A": "Dedicated Hosts",
+   "B": "Previous generation instances",
+   "C": "Larger x86 instances",
+   "D": "AWS Graviton-based instances"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• Graviton processors are AWS-designed Arm chips that provide better price performance than comparable x86 instances for many workloads\n• Option A: Dedicated Hosts cost more\n• Option B: Older generations usually offer worse price performance\n• Option C: Larger instances increase cost\n• Ghi nhớ (VI): Giảm chi phí tính toán = instance Graviton (Arm).",
+  "module": "Cost Optimization",
+  "multi": false,
+  "why": [
+   "Graviton processors are AWS-designed Arm chips that provide better price performance than comparable x86 instances for many workloads.",
+   "Ghi nhớ (VI): Giảm chi phí tính toán = instance Graviton (Arm)."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Dedicated Hosts cost more."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Older generations usually offer worse price performance."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Larger instances increase cost."
+   }
+  ]
+ },
+ {
+  "id": "13-202",
+  "q": "A company uses gp2 EBS volumes and wants to lower storage cost while setting IOPS independently of volume size. What should it do?",
+  "options": {
+   "A": "Use instance store",
+   "B": "Migrate the volumes to gp3",
+   "C": "Migrate to sc1",
+   "D": "Migrate to io2"
+  },
+  "answer": [
+   "B"
+  ],
+  "explanation": "• gp3 costs less per GB than gp2 and lets you provision IOPS and throughput independently of size\n• Option A: Instance store is not persistent\n• Option C: sc1 is cold HDD and not suitable for general workloads\n• Option D: io2 is more expensive and meant for the most demanding workloads\n• Ghi nhớ (VI): gp3 rẻ hơn gp2 và chỉnh IOPS độc lập.",
+  "module": "Cost Optimization",
+  "multi": false,
+  "why": [
+   "Gp3 costs less per GB than gp2 and lets you provision IOPS and throughput independently of size.",
+   "Ghi nhớ (VI): gp3 rẻ hơn gp2 và chỉnh IOPS độc lập."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Instance store is not persistent."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Sc1 is cold HDD and not suitable for general workloads."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Io2 is more expensive and meant for the most demanding workloads."
+   }
+  ]
+ },
+ {
+  "id": "13-203",
+  "q": "An application serves large files from an S3 bucket to users worldwide and data transfer out of S3 is expensive. How can the cost be reduced and performance improved?",
+  "options": {
+   "A": "Increase the instance size",
+   "B": "Move the bucket to another Region",
+   "C": "Serve the files through Amazon CloudFront",
+   "D": "Use S3 Glacier"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• CloudFront caches content at edge locations, reducing requests to the origin, and data transfer from S3 to CloudFront is not charged\n• Option A: Instance size does not affect data transfer pricing\n• Option B: Moving the bucket does not reduce transfer out\n• Option D: Glacier is for archival data\n• Ghi nhớ (VI): Giảm phí egress từ S3 = đặt CloudFront phía trước.",
+  "module": "Cost Optimization",
+  "multi": false,
+  "why": [
+   "CloudFront caches content at edge locations, reducing requests to the origin, and data transfer from S3 to CloudFront is not charged.",
+   "Ghi nhớ (VI): Giảm phí egress từ S3 = đặt CloudFront phía trước."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Instance size does not affect data transfer pricing."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Moving the bucket does not reduce transfer out."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Glacier is for archival data."
+   }
+  ]
+ },
+ {
+  "id": "13-204",
+  "q": "A function runs only a few times a day for a few seconds. Which compute choice is the MOST cost-effective?",
+  "options": {
+   "A": "A Dedicated Host",
+   "B": "A Reserved Instance",
+   "C": "AWS Lambda",
+   "D": "An EC2 instance running 24/7"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Lambda charges only for requests and execution time, so sporadic workloads cost very little\n• Option A: Dedicated Hosts are expensive\n• Option B: Reserved Instances commit to constant capacity\n• Option D: An always-on instance pays for idle time\n• Ghi nhớ (VI): Chạy thưa thớt = Lambda (trả theo lần chạy).",
+  "module": "Cost Optimization",
+  "multi": false,
+  "why": [
+   "Lambda charges only for requests and execution time, so sporadic workloads cost very little.",
+   "Ghi nhớ (VI): Chạy thưa thớt = Lambda (trả theo lần chạy)."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Dedicated Hosts are expensive."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Reserved Instances commit to constant capacity."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "An always-on instance pays for idle time."
+   }
+  ]
+ },
+ {
+  "id": "13-205",
+  "q": "A company wants to identify idle load balancers, unattached EBS volumes and underutilized EC2 instances that are costing money. Which tool provides these checks?",
+  "options": {
+   "A": "AWS Artifact",
+   "B": "AWS Shield",
+   "C": "AWS Trusted Advisor cost optimization checks",
+   "D": "AWS Direct Connect"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Trusted Advisor inspects the account and flags idle or underutilized resources (the full set of checks requires a Business or Enterprise support plan)\n• Option A: Artifact provides compliance reports\n• Option B: Shield protects from DDoS\n• Option D: Direct Connect is a network link\n• Ghi nhớ (VI): Tìm tài nguyên nhàn rỗi gây tốn tiền = Trusted Advisor.",
+  "module": "Cost Optimization",
+  "multi": false,
+  "why": [
+   "Trusted Advisor inspects the account and flags idle or underutilized resources (the full set of checks requires a Business or Enterprise support plan)",
+   "Ghi nhớ (VI): Tìm tài nguyên nhàn rỗi gây tốn tiền = Trusted Advisor."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Artifact provides compliance reports."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Shield protects from DDoS."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "Direct Connect is a network link."
+   }
+  ]
+ },
+ {
+  "id": "13-206",
+  "q": "Applications upload large files to S3 and many multipart uploads are abandoned, leaving unused parts that incur storage charges. How can this cost be eliminated automatically?",
+  "options": {
+   "A": "Enable versioning",
+   "B": "Enable Transfer Acceleration",
+   "C": "Enable S3 Object Lock",
+   "D": "Add a lifecycle rule to abort incomplete multipart uploads"
+  },
+  "answer": [
+   "D"
+  ],
+  "explanation": "• A lifecycle rule can abort incomplete multipart uploads after a number of days so the stored parts are deleted\n• Option A: Versioning would keep more data\n• Option B: Transfer Acceleration adds cost\n• Option C: Object Lock prevents deletion\n• Ghi nhớ (VI): Dọn phần upload dang dở = lifecycle abort incomplete multipart upload.",
+  "module": "Cost Optimization",
+  "multi": false,
+  "why": [
+   "Ghi nhớ (VI): Dọn phần upload dang dở = lifecycle abort incomplete multipart upload."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Lifecycle rule can abort incomplete multipart uploads after a number of days so the stored parts are deleted."
+   },
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Versioning would keep more data."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Transfer Acceleration adds cost."
+   },
+   {
+    "l": [
+     "C"
+    ],
+    "t": "Object Lock prevents deletion."
+   }
+  ]
+ },
+ {
+  "id": "13-207",
+  "q": "A company wants recommendations on how many Savings Plans to buy based on its past usage. Which tool provides this?",
+  "options": {
+   "A": "Amazon Inspector",
+   "B": "AWS Config",
+   "C": "AWS Cost Explorer Savings Plans recommendations",
+   "D": "AWS X-Ray"
+  },
+  "answer": [
+   "C"
+  ],
+  "explanation": "• Cost Explorer analyzes historical usage and recommends Savings Plans and Reserved Instance purchases\n• Option A: Inspector scans for vulnerabilities\n• Option B: Config tracks configuration\n• Option D: X-Ray traces requests\n• Ghi nhớ (VI): Gợi ý mua Savings Plans theo lịch sử = Cost Explorer.",
+  "module": "Cost Optimization",
+  "multi": false,
+  "why": [
+   "Cost Explorer analyzes historical usage and recommends Savings Plans and Reserved Instance purchases.",
+   "Ghi nhớ (VI): Gợi ý mua Savings Plans theo lịch sử = Cost Explorer."
+  ],
+  "others": [
+   {
+    "l": [
+     "A"
+    ],
+    "t": "Inspector scans for vulnerabilities."
+   },
+   {
+    "l": [
+     "B"
+    ],
+    "t": "Config tracks configuration."
+   },
+   {
+    "l": [
+     "D"
+    ],
+    "t": "X-Ray traces requests."
    }
   ]
  },

@@ -1952,6 +1952,181 @@ D. AWS Glue crawler
 
 ---
 
+### Question 201
+A company is migrating an on-premises application that uses JMS and ActiveMQ message brokers and wants to avoid rewriting the messaging code. Which service should be used?
+
+A. Amazon MQ  
+B. Amazon SQS  
+C. Amazon Kinesis  
+D. AWS Step Functions  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Amazon MQ is a managed broker for ActiveMQ and RabbitMQ that supports standard protocols such as JMS, AMQP and MQTT, so applications can migrate with little change
+- Option B: SQS uses a proprietary API and would require code changes
+- Option C: Kinesis is for streaming data
+- Option D: Step Functions orchestrates workflows
+- Ghi nhớ (VI): Di chuyển JMS/ActiveMQ không sửa code = Amazon MQ.
+
+**References:** Amazon MQ
+</details>
+
+---
+
+### Question 202
+An application polls an SQS queue constantly and receives many empty responses, increasing cost. How can the number of empty responses be reduced?
+
+A. Enable long polling  
+B. Increase the message size  
+C. Use a FIFO queue  
+D. Reduce the visibility timeout  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Long polling waits up to 20 seconds for messages to arrive, reducing empty responses and API calls
+- Option B: Message size is unrelated
+- Option C: FIFO queues do not remove empty receives
+- Option D: Visibility timeout does not affect polling frequency
+- Ghi nhớ (VI): Giảm phản hồi rỗng, giảm chi phí = long polling.
+
+**References:** SQS long polling
+</details>
+
+---
+
+### Question 203
+Several subscribers share one SNS topic, but each should receive only messages for its own order type. How can this be achieved without creating separate topics?
+
+A. SNS subscription filter policies  
+B. Lambda concurrency limits  
+C. SQS long polling  
+D. S3 event notifications  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- A filter policy on each subscription delivers only messages whose attributes match
+- Option B: Concurrency limits do not filter messages
+- Option C: Long polling concerns SQS receives
+- Option D: S3 events relate to bucket objects
+- Ghi nhớ (VI): Mỗi subscriber chỉ nhận loại tin riêng = filter policy.
+
+**References:** SNS message filtering
+</details>
+
+---
+
+### Question 204
+A company exposes an API through Amazon API Gateway and wants to limit each customer to a specific number of requests per second and track usage per customer. What should be configured?
+
+A. Usage plans and API keys  
+B. WAF only  
+C. S3 Lifecycle rules  
+D. VPC peering  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Usage plans define throttling and quota limits and are associated with API keys that identify each customer
+- Option B: WAF filters malicious requests but is not a usage-plan mechanism
+- Option C: Lifecycle rules apply to S3
+- Option D: Peering is a network feature
+- Ghi nhớ (VI): Giới hạn theo khách hàng = usage plan + API key.
+
+**References:** API Gateway usage plans
+</details>
+
+---
+
+### Question 205
+A mobile application needs a managed GraphQL API that can fetch data from multiple sources such as DynamoDB and Lambda, with real-time subscriptions. Which service should be used?
+
+A. Amazon Route 53  
+B. AWS Batch  
+C. AWS AppSync  
+D. Amazon SQS  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- AppSync is a managed GraphQL service with real-time subscriptions and offline data synchronization
+- Option A: Route 53 is DNS
+- Option B: Batch runs batch jobs
+- Option D: SQS is a message queue
+- Ghi nhớ (VI): GraphQL được quản lý = AppSync.
+
+**References:** AWS AppSync
+</details>
+
+---
+
+### Question 206
+An application writes order events to Kinesis Data Streams and needs all events for the same customer to be processed in order. What should be used?
+
+A. Use a random partition key  
+B. Use a separate stream for each event  
+C. Use the customer ID as the partition key  
+D. Disable shards  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- Records with the same partition key go to the same shard, where order is preserved
+- Option A: A random key spreads records across shards and loses per-customer ordering
+- Option B: That is impractical and unnecessary
+- Option D: Streams cannot work without shards
+- Ghi nhớ (VI): Giữ thứ tự theo khách hàng = dùng customer ID làm partition key.
+
+**References:** Kinesis Data Streams partition keys
+</details>
+
+---
+
+### Question 207
+An application needs a message queue with nearly unlimited throughput where occasional duplicate messages and out-of-order delivery are acceptable. Which option fits?
+
+A. SQS standard queue  
+B. Kinesis with one shard  
+C. SQS FIFO queue  
+D. Amazon MQ single broker  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- SQS standard queues support nearly unlimited transactions per second with at-least-once delivery and best-effort ordering
+- Option B: One shard limits throughput
+- Option C: FIFO queues have throughput limits and are for strict ordering
+- Option D: A single broker is a scaling and availability limit
+- Ghi nhớ (VI): Thông lượng gần như không giới hạn, chấp nhận trùng/lệch thứ tự = SQS standard.
+
+**References:** Amazon SQS standard queues
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 46  

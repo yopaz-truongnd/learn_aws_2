@@ -1000,6 +1000,156 @@ D. AWS Organizations
 
 ---
 
+### Question 201
+An IAM user has an identity policy that allows s3:DeleteObject on a bucket, but a bucket policy contains an explicit Deny for s3:DeleteObject for that user. What is the result?
+
+A. The delete is allowed if the user has MFA  
+B. The result depends on which policy was created first  
+C. The delete is allowed because the identity policy allows it  
+D. The delete is denied because an explicit Deny always overrides an Allow  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: D**
+
+**Explanation:**
+- IAM policy evaluation: everything is denied by default, an explicit Allow grants access, and an explicit Deny always overrides any Allow
+- Option A: MFA does not override an explicit Deny
+- Option B: Creation order is irrelevant
+- Option C: An Allow cannot override an explicit Deny
+- Ghi nhớ (VI): Explicit Deny > Allow > Implicit Deny.
+
+**References:** IAM policy evaluation logic
+</details>
+
+---
+
+### Question 202
+A security team wants to identify S3 buckets, IAM roles and KMS keys that are shared with external accounts or the public. Which service should be used?
+
+A. AWS Shield  
+B. Amazon Inspector  
+C. IAM Access Analyzer  
+D. Amazon Detective  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- IAM Access Analyzer analyzes resource policies and reports resources that are accessible from outside your account or organization
+- Option A: Shield protects against DDoS
+- Option B: Inspector scans for vulnerabilities
+- Option D: Detective investigates findings and root causes
+- Ghi nhớ (VI): Tìm tài nguyên đang chia sẻ ra ngoài = IAM Access Analyzer.
+
+**References:** IAM Access Analyzer
+</details>
+
+---
+
+### Question 203
+A Lambda function needs to write items to a DynamoDB table. What is the recommended way to grant the permission?
+
+A. Attach an IAM execution role with DynamoDB permissions to the function  
+B. Make the table public  
+C. Use the root account  
+D. Embed IAM user access keys in the function code  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:**
+- Lambda assumes its execution role to get temporary credentials, so no secrets are stored in code
+- Option B: DynamoDB tables cannot be made public like that and it would be insecure
+- Option C: Root should never be used for applications
+- Option D: Embedded keys can leak
+- Ghi nhớ (VI): Lambda truy cập dịch vụ khác qua execution role.
+
+**References:** AWS Lambda execution role
+</details>
+
+---
+
+### Question 204
+An auditor needs a list of all IAM users showing the status of their passwords, access keys and MFA devices. Which feature provides this?
+
+A. AWS Config timeline  
+B. CloudTrail event history  
+C. IAM credential report  
+D. IAM Access Advisor only  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- The IAM credential report lists all users in the account and the status of their credentials, including password age, access key age and MFA
+- Option A: Config shows configuration history
+- Option B: CloudTrail shows API activity
+- Option D: Access Advisor shows last accessed services per entity, not a full credential list
+- Ghi nhớ (VI): Danh sách credential/MFA của mọi user = Credential report.
+
+**References:** IAM credential report
+</details>
+
+---
+
+### Question 205
+A company wants to allow users to manage their own IAM credentials only when they have signed in with MFA. How can this be enforced?
+
+A. Place the users in a private subnet  
+B. Enable CloudTrail  
+C. Add a condition on aws:MultiFactorAuthPresent in the IAM policy  
+D. Use an S3 bucket policy  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: C**
+
+**Explanation:**
+- The global condition key aws:MultiFactorAuthPresent lets a policy allow or deny actions depending on whether the request was authenticated with MFA
+- Option A: Subnets do not apply to IAM users
+- Option B: CloudTrail only logs activity
+- Option D: A bucket policy controls S3 access only
+- Ghi nhớ (VI): Bắt buộc MFA trong policy = điều kiện aws:MultiFactorAuthPresent.
+
+**References:** IAM policy conditions, MFA
+</details>
+
+---
+
+### Question 206
+A mobile app needs temporary AWS credentials for users who authenticated with a web identity provider such as Google. Which API call supports this?
+
+A. GetSessionToken  
+B. CreateAccessKey  
+C. AttachRolePolicy  
+D. AssumeRoleWithWebIdentity  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: D**
+
+**Explanation:**
+- AssumeRoleWithWebIdentity returns temporary credentials for users authenticated through an OIDC or web identity provider (Cognito identity pools wrap this)
+- Option A: GetSessionToken is for IAM users that need MFA-protected credentials
+- Option B: CreateAccessKey creates long-term keys
+- Option C: AttachRolePolicy attaches a policy to a role
+- Ghi nhớ (VI): Đăng nhập Google/Facebook rồi lấy credential tạm = AssumeRoleWithWebIdentity.
+
+**References:** AWS STS AssumeRoleWithWebIdentity
+</details>
+
+---
+
 ## Summary
 
 **Total Questions**: 20  
