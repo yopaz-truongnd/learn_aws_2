@@ -787,6 +787,34 @@
       overflow-x: auto;
     }
 
+    /* ── QUIZ MODE (practice questions) ── */
+    .quiz-bar { position: sticky; top: -1px; z-index: 5; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; padding: .7rem 1rem; margin-bottom: 1.2rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; }
+    .quiz-modes { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .quiz-modes button { background: transparent; color: var(--text-secondary); border: 0; padding: .45rem .9rem; cursor: pointer; font-size: .82rem; }
+    .quiz-modes button.active { background: var(--accent); color: #fff; }
+    .quiz-progress { font-size: .85rem; color: var(--text-secondary); }
+    .quiz-btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .5rem 1.1rem; cursor: pointer; font-size: .85rem; font-weight: 600; }
+    .quiz-btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+    .quiz-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .quiz-q { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+    .quiz-q.correct { border-color: var(--success); }
+    .quiz-q.wrong { border-color: var(--danger); }
+    .quiz-q-head { font-size: .75rem; color: var(--accent-light); font-weight: 700; letter-spacing: .04em; margin-bottom: .4rem; }
+    .quiz-q-head .multi { color: var(--warning); margin-left: .5rem; }
+    .quiz-stem p { margin: .3rem 0 .8rem; }
+    .quiz-opt { display: flex; gap: .65rem; align-items: flex-start; padding: .55rem .8rem; margin: .35rem 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+    .quiz-opt:hover { background: var(--bg-hover); }
+    .quiz-opt input { margin-top: .3rem; accent-color: var(--accent); }
+    .quiz-opt .letter { font-weight: 700; color: var(--accent-light); }
+    .quiz-opt.is-correct { border-color: var(--success); background: rgba(52,211,153,.12); }
+    .quiz-opt.is-wrong { border-color: var(--danger); background: rgba(248,113,113,.12); }
+    .quiz-locked .quiz-opt { cursor: default; }
+    .quiz-actions { margin-top: .8rem; display: flex; gap: .6rem; align-items: center; }
+    .quiz-result { font-weight: 700; font-size: .9rem; }
+    .quiz-result.ok { color: var(--success); }
+    .quiz-result.ko { color: var(--danger); }
+    .quiz-expl { margin-top: .8rem; padding: .8rem 1rem; border-left: 3px solid var(--accent); background: var(--bg-secondary); border-radius: 0 8px 8px 0; font-size: .92rem; }
+    .quiz-score { text-align: center; padding: 1.2rem; margin: 1rem 0; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent-glow); font-size: 1.1rem; }
   </style>
 </head>
 <body>
@@ -1840,12 +1868,20 @@
     mdGithubLink.href = 'https://github.com/yopaz-truongnd/learn_aws_2/blob/main/' + filePath;
     updateLangSwitchButton(filePath);
 
+    mdContent.onclick = null;
+    mdContent.onchange = null;
     mdContent.innerHTML = '<div style="text-align:center;padding:5rem 0;color:var(--text-secondary);"><i class="fas fa-spinner fa-spin fa-2x"></i><p style="margin-top:1rem;">Đang tải tài liệu offline...</p></div>';
 
     try {
       const res = await fetch(filePath);
       if (!res.ok) throw new Error('Không thể tải file: ' + res.status + ' ' + res.statusText);
       const text = await res.text();
+
+      if (window.marked && isQuizDoc(filePath)) {
+        renderQuiz(text, filePath);
+        mdBody.scrollTop = 0;
+        return;
+      }
 
       if (window.marked) {
         mdContent.innerHTML = marked.parse(text);
@@ -1885,7 +1921,163 @@
     }
   }
 
+  // ── QUIZ MODE ──
+  function isQuizDoc(p) {
+    return /PRACTICE-QUESTIONS(\.vi)?\.md$/.test(p);
+  }
+
+  function parseQuestions(text) {
+    const out = [];
+    text.split(/^### /m).slice(1).forEach(chunk => {
+      const lines = chunk.split('\n');
+      const title = lines.shift().trim();
+      const optRe = /^([A-F])\.\s+(.*?)\s*$/;
+      const first = lines.findIndex(l => optRe.test(l));
+      if (first < 0) return;
+      const stem = lines.slice(0, first)
+        .filter(l => !/^\*\*(Options|Các lựa chọn):?\*\*/i.test(l.trim()))
+        .join('\n').trim();
+      const options = [];
+      let i = first;
+      for (; i < lines.length; i++) {
+        const m = lines[i].match(optRe);
+        if (!m) break;
+        options.push({ letter: m[1], text: m[2], mark: /✓\s*$/.test(m[2]) });
+      }
+      options.forEach(o => { o.text = o.text.replace(/\s*✓\s*$/, ''); });
+      const rest = lines.slice(i).join('\n');
+      let answers = [], expl = '';
+      const am = rest.match(/\*\*(?:Answer|Đáp án)s?:?\s*([^*\n]*)\*\*/i);
+      if (am) {
+        answers = (am[1].split('(')[0].match(/\b[A-F]\b/g)) || [];
+        expl = rest.replace(/<\/?details>|<summary>.*?<\/summary>/g, '')
+          .replace(/\*\*(?:Answer|Đáp án)s?:?[^*\n]*\*\*/i, '')
+          .replace(/^\s*\*\*(Explanation|Giải thích):?\*\*:?/im, '**$1:**')
+          .replace(/^---\s*$/gm, '').trim();
+      } else {
+        answers = options.filter(o => o.mark).map(o => o.letter);
+        expl = rest.replace(/^---\s*$/gm, '').trim();
+      }
+      if (options.length < 2 || !answers.length) return;
+      out.push({ title, stem, options, answers, expl });
+    });
+    return out;
+  }
+
+  function renderQuiz(text, filePath) {
+    const vi = filePath.endsWith('.vi.md');
+    const T = vi ? {
+      instant: 'Kiểm tra từng câu', exam: 'Làm bài rồi nộp', check: 'Kiểm tra đáp án',
+      submit: 'Nộp bài', retry: 'Làm lại', multi: n => `Chọn ${n} đáp án`, ok: '✅ Chính xác',
+      ko: '❌ Chưa đúng — đáp án: ', done: (a, b) => `Đã trả lời ${a}/${b}`,
+      score: (s, n) => `Kết quả: <b>${s}/${n}</b> câu đúng (${Math.round(s / n * 100)}%)`,
+      raw: 'Xem văn bản gốc', pick: 'Hãy chọn đáp án trước', q: 'Câu'
+    } : {
+      instant: 'Check each question', exam: 'Take test & submit', check: 'Check answer',
+      submit: 'Submit', retry: 'Retry', multi: n => `Choose ${n}`, ok: '✅ Correct',
+      ko: '❌ Incorrect — answer: ', done: (a, b) => `Answered ${a}/${b}`,
+      score: (s, n) => `Score: <b>${s}/${n}</b> correct (${Math.round(s / n * 100)}%)`,
+      raw: 'View raw text', pick: 'Select an answer first', q: 'Question'
+    };
+    const qs = parseQuestions(text);
+    if (!qs.length) { mdContent.innerHTML = marked.parse(text); return; }
+    let mode = 'instant';
+
+    const build = () => {
+      mdContent.innerHTML = `
+        <h1 style="margin-bottom:.6rem;">${(text.match(/^# (.+)$/m) || ['', ''])[1]}</h1>
+        <div class="quiz-bar">
+          <div class="quiz-modes">
+            <button data-mode="instant" class="${mode === 'instant' ? 'active' : ''}">${T.instant}</button>
+            <button data-mode="exam" class="${mode === 'exam' ? 'active' : ''}">${T.exam}</button>
+          </div>
+          <span class="quiz-progress" id="quiz-progress"></span>
+          <span>
+            <button class="quiz-btn ghost" id="quiz-raw">${T.raw}</button>
+            <button class="quiz-btn ghost" id="quiz-retry">${T.retry}</button>
+            ${mode === 'exam' ? `<button class="quiz-btn" id="quiz-submit">${T.submit}</button>` : ''}
+          </span>
+        </div>
+        <div id="quiz-score"></div>
+        <div id="quiz-list"></div>`;
+      const list = mdContent.querySelector('#quiz-list');
+      qs.forEach((q, n) => {
+        const multi = q.answers.length > 1;
+        const div = document.createElement('div');
+        div.className = 'quiz-q';
+        div.dataset.n = n;
+        div.innerHTML = `
+          <div class="quiz-q-head">${T.q} ${n + 1}/${qs.length}${multi ? `<span class="multi">${T.multi(q.answers.length)}</span>` : ''}</div>
+          <div class="quiz-stem">${marked.parse(q.stem)}</div>
+          ${q.options.map(o => `<label class="quiz-opt" data-l="${o.letter}">
+              <input type="${multi ? 'checkbox' : 'radio'}" name="q${n}" value="${o.letter}">
+              <span><span class="letter">${o.letter}.</span> ${marked.parseInline(o.text)}</span></label>`).join('')}
+          <div class="quiz-actions">
+            ${mode === 'instant' ? `<button class="quiz-btn" data-check="${n}">${T.check}</button>` : ''}
+            <span class="quiz-result"></span>
+          </div>
+          <div class="quiz-expl" style="display:none;"></div>`;
+        list.appendChild(div);
+      });
+      updateProgress();
+    };
+
+    const picked = div => [...div.querySelectorAll('input:checked')].map(i => i.value);
+    const updateProgress = () => {
+      const answered = [...mdContent.querySelectorAll('.quiz-q')].filter(d => picked(d).length).length;
+      mdContent.querySelector('#quiz-progress').textContent = T.done(answered, qs.length);
+    };
+
+    // Chấm 1 câu, khóa lựa chọn, hiện giải thích. Trả về true nếu đúng.
+    const grade = (div, showResult = true) => {
+      const q = qs[+div.dataset.n];
+      const sel = picked(div);
+      const ok = sel.length === q.answers.length && sel.every(l => q.answers.includes(l));
+      div.classList.add('quiz-locked', ok ? 'correct' : 'wrong');
+      div.querySelectorAll('.quiz-opt').forEach(l => {
+        const L = l.dataset.l;
+        l.querySelector('input').disabled = true;
+        if (q.answers.includes(L)) l.classList.add('is-correct');
+        else if (sel.includes(L)) l.classList.add('is-wrong');
+      });
+      const res = div.querySelector('.quiz-result');
+      res.className = 'quiz-result ' + (ok ? 'ok' : 'ko');
+      res.textContent = ok ? T.ok : T.ko + q.answers.join(', ');
+      const ex = div.querySelector('.quiz-expl');
+      ex.innerHTML = q.expl ? marked.parse(q.expl) : '';
+      ex.style.display = q.expl ? 'block' : 'none';
+      const btn = div.querySelector('[data-check]');
+      if (btn) btn.style.display = 'none';
+      return ok;
+    };
+
+    mdContent.onclick = e => {
+      const m = e.target.closest('[data-mode]');
+      if (m) { mode = m.dataset.mode; build(); return; }
+      if (e.target.closest('#quiz-retry')) { build(); mdBody.scrollTop = 0; return; }
+      if (e.target.closest('#quiz-raw')) { mdContent.onclick = null; mdContent.onchange = null; mdContent.innerHTML = marked.parse(text); return; }
+      const c = e.target.closest('[data-check]');
+      if (c) {
+        const div = c.closest('.quiz-q');
+        if (!picked(div).length) { div.querySelector('.quiz-result').className = 'quiz-result ko'; div.querySelector('.quiz-result').textContent = T.pick; return; }
+        grade(div);
+        return;
+      }
+      if (e.target.closest('#quiz-submit')) {
+        mdContent.querySelectorAll('.quiz-q:not(.quiz-locked)').forEach(d => grade(d));
+        const total = mdContent.querySelectorAll('.quiz-q.correct').length;
+        mdContent.querySelector('#quiz-score').innerHTML = `<div class="quiz-score">${T.score(total, qs.length)}</div>`;
+        mdContent.querySelector('#quiz-submit').disabled = true;
+        mdBody.scrollTop = 0;
+      }
+    };
+    mdContent.onchange = updateProgress;
+    build();
+  }
+
   function closeReader() {
+    mdContent.onclick = null;
+    mdContent.onchange = null;
     mdReader.style.display = 'none';
     document.body.style.overflow = '';
   }
